@@ -15,12 +15,16 @@ export default function Today({ profile }) {
   const [due, setDue] = useState(null)
   const [moments, setMoments] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [showAll, setShowAll] = useState(false)
   const [error, setError] = useState('')
 
   async function load() {
     try {
       const [d, m, f] = await Promise.all([api.dueCards(), api.moments('pending'), api.moments('failed')])
-      setDue(d); setMoments([...f, ...m])
+      // Newest still-being-made first, then failed, then ready lessons by rank.
+      const preparing = m.filter((x) => !x.lesson)
+      const ready = m.filter((x) => x.lesson)
+      setDue(d); setMoments([...preparing, ...f, ...ready])
     } catch (e) { setError(e.message) }
   }
   useEffect(() => { load() }, [])
@@ -99,9 +103,16 @@ export default function Today({ profile }) {
         </div>
         <div className="mt-3 space-y-3">
           {moments === null ? null : moments.length ? (
-            moments.slice(0, 5).map((m) => (
-              <LessonCard key={m.id} moment={m} onDecide={decide} onRetry={retry} busy={busy} />
-            ))
+            <>
+              {(showAll ? moments : moments.slice(0, 8)).map((m) => (
+                <LessonCard key={m.id} moment={m} onDecide={decide} onRetry={retry} busy={busy} />
+              ))}
+              {!showAll && moments.length > 8 && (
+                <button className="w-full py-2 text-sm text-jjok" onClick={() => setShowAll(true)}>
+                  Show all {moments.length} moments
+                </button>
+              )}
+            </>
           ) : (
             <p className="text-stone">
               No new moments. Say something on your Apple Watch or type it in Capture, and it becomes Korean here.

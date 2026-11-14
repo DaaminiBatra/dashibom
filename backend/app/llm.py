@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections import deque
 
 import httpx
 
@@ -31,6 +32,16 @@ def candidate_models(preferred: str | None = None) -> list[str]:
 
 RETRYABLE = {429, 500, 502, 503, 504}
 
+# Recent calls, for /health/ai and the server logs: (time, model, status, ms)
+RECENT_CALLS: deque = deque(maxlen=30)
+
+
+def _record(model: str, status, started: float) -> None:
+    ms = round((time.perf_counter() - started) * 1000)
+    RECENT_CALLS.append({"at": time.strftime("%H:%M:%S"), "model": model,
+                         "status": status, "ms": ms})
+    print(f"[gemini] {model} -> {status} in {ms} ms", flush=True)
+
 
 def generate(body: dict, api_key: str, preferred: str | None = None,
              timeout: float = 25.0, rounds: int = 2) -> dict:
@@ -46,12 +57,15 @@ def generate(body: dict, api_key: str, preferred: str | None = None,
         if attempt:
             time.sleep(2.0 * attempt)
         for model in candidate_models(preferred):
+            started = time.perf_counter()
             try:
                 r = httpx.post(GEMINI_URL.format(model=model), json=body,
                                headers={"x-goog-api-key": api_key}, timeout=timeout)
             except httpx.HTTPError as e:
+                _record(model, type(e).__name__, started)
                 errors.append(f"{model}: {type(e).__name__}")
                 continue
+            _record(model, r.status_code, started)
             if r.status_code == 200:
                 return r.json()
             if r.status_code == 400 and "thinking" in r.text.lower() and \

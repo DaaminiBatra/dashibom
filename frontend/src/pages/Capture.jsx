@@ -128,7 +128,7 @@ export default function Capture() {
 
       {made && (
         <section className="reveal space-y-2">
-          <p className="text-sm text-stone">Saved. It also waits on Today, so you can capture the next moment now.</p>
+          <p className="text-sm text-stone">Saved. It also waits at the top of Today, so you can capture the next moment now.</p>
           <LessonCard moment={made} />
         </section>
       )}

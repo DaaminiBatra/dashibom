@@ -5,6 +5,8 @@ import { POLITENESS, SpeakButton, toWhom } from '../lib/ui.jsx'
 export default function LessonCard({ moment, onDecide, onRetry, busy }) {
   const [showTrace, setShowTrace] = useState(false)
   const L = moment.lesson || {}
+  const parts = Array.isArray(L.parts) ? L.parts : []
+  const newWords = Array.isArray(L.new_words) ? L.new_words : []
   if (!moment.lesson && moment.status === 'pending') {
     return (
       <article className="rounded-2xl bg-paper p-5 ring-1 ring-line" aria-busy="true">
@@ -21,7 +23,7 @@ export default function LessonCard({ moment, onDecide, onRetry, busy }) {
       <article className="rounded-2xl bg-paper p-5 ring-1 ring-line">
         <p className="text-stone">“{moment.text}”</p>
         <p className="mt-2 text-sm">The tutor couldn’t make this one into Korean yet.</p>
-        {L.error && <p className="mt-1 text-xs text-stone">Reason: {L.error.slice(0, 160)}</p>}
+        {typeof L.error === 'string' && <p className="mt-1 text-xs text-stone">Reason: {L.error.slice(0, 160)}</p>}
         <div className="mt-4 flex gap-2">
           {onRetry && (
             <button disabled={busy} onClick={() => onRetry(moment.id)}
@@ -52,9 +54,9 @@ export default function LessonCard({ moment, onDecide, onRetry, busy }) {
       <p className="text-sm text-stone">{L.romanization}</p>
       <p className="mt-2">{L.meaning}</p>
 
-      {L.parts?.length > 0 && (
+      {parts.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-2">
-          {L.parts.map((p, i) => (
+          {parts.map((p, i) => (
             <li key={i} className="rounded-lg bg-hanji px-2.5 py-1.5 text-sm">
               <span className="ko font-bold">{p.korean}</span>
               <span className="text-stone"> {p.meaning}</span>
@@ -65,7 +67,7 @@ export default function LessonCard({ moment, onDecide, onRetry, busy }) {
       {L.mnemonic && <p className="mt-4 rounded-xl bg-yeondu-soft px-3 py-2 text-sm">{L.mnemonic}</p>}
       <p className="mt-3 text-sm text-stone">
         {POLITENESS[L.politeness] || L.politeness}
-        {L.new_words?.length ? `, new: ${L.new_words.join(', ')}` : ', no new words'}
+        {newWords.length ? `, new: ${newWords.join(', ')}` : ', no new words'}
       </p>
 
       {trace.length > 1 && (

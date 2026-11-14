@@ -132,13 +132,16 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
         draft = llm.json(revise_prompt(draft, problems, target), temperature=0.2)
         llm_ms.append(round((time.perf_counter() - t0) * 1000))
 
+    parts = draft.get("parts")
+    parts = [{"korean": str(p.get("korean", "")), "meaning": str(p.get("meaning", ""))}
+             for p in parts if isinstance(p, dict)] if isinstance(parts, list) else []
     return Lesson(
         korean=korean,
         romanization=str(draft.get("romanization", "")),
         meaning=str(draft.get("meaning", "")),
         politeness=detected or "unknown",
         target_politeness=target,
-        parts=draft.get("parts") or [],
+        parts=parts,
         new_words=new_words,
         mnemonic=str(draft.get("mnemonic", "")),
         note=str(draft.get("note", "")),

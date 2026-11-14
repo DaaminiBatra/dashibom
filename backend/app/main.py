@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import random
+import time
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from zoneinfo import ZoneInfo
@@ -19,7 +20,7 @@ from .auth import current_user, hash_token, new_capture_token, user_from_capture
 from .config import settings
 from .db import DB, eq
 from .lesson import build_lesson
-from .llm import GeminiClient, LLMError, candidate_models
+from .llm import RECENT_CALLS, GeminiClient, LLMError, candidate_models
 
 app = FastAPI(title="Dashibom API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
@@ -87,18 +88,17 @@ _ai_check: dict = {}
 
 @app.get("/health/ai")
 def health_ai():
-    """Checks that the tutor model answers (cached for 10 minutes)."""
-    import time
+    """Checks that the tutor model answers, and shows recent call timings."""
     ttl = 600 if _ai_check.get("result", {}).get("ok") else 30
     if _ai_check and time.time() - _ai_check["at"] < ttl:
-        return _ai_check["result"]
+        return {**_ai_check["result"], "recent_calls": list(RECENT_CALLS)[-12:]}
     try:
         out = get_llm().json('Return {"ok": true} as JSON.', temperature=0)
         result = {"ok": bool(out.get("ok")), "model_candidates": candidate_models()}
     except Exception as e:  # never let the health check itself crash
         result = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
     _ai_check.update(at=time.time(), result=result)
-    return result
+    return {**result, "recent_calls": list(RECENT_CALLS)[-12:]}
 
 
 @app.get("/me")
@@ -288,6 +288,7 @@ def fill_moment(db: DB, llm, user_id: str, moment_id: str) -> None:
     if not m:
         return
     level = _level(ensure_profile(db, user_id))
+    started = time.perf_counter()
     try:
         lesson = build_lesson(m["text"], m["relationship"], known_lemmas_for(db, user_id, level),
                               level_description(level), llm).to_dict()
@@ -300,7 +301,14 @@ def fill_moment(db: DB, llm, user_id: str, moment_id: str) -> None:
         update = {"status": "failed", "lesson": {"error": str(e)}}
     except Exception as e:  # never leave a moment stuck in "preparing"
         update = {"status": "failed", "lesson": {"error": f"{type(e).__name__}: {e}"[:300]}}
-    db.update("moments", {"id": eq(moment_id)}, update)
+    print(f"[moment] {moment_id} -> {update['status']} "
+          f"in {round((time.perf_counter() - started) * 1000)} ms", flush=True)
+    try:
+        db.update("moments", {"id": eq(moment_id)}, update)
+    except Exception as e:  # e.g. the database refused the lesson: still mark it failed
+        print(f"[moment] {moment_id} save failed: {e}", flush=True)
+        db.update("moments", {"id": eq(moment_id)},
+                  {"status": "failed", "lesson": {"error": "Could not save the lesson."}})
 
 
 @app.post("/moments")
