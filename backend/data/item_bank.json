@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "v1-01",
+  "kind": "vocab",
+  "korean": "학교",
+  "meaning": "school",
+  "level": 1
+ },
+ {
+  "id": "v1-02",
+  "kind": "vocab",
+  "korean": "물",
+  "meaning": "water",
+  "level": 1
+ },
+ {
+  "id": "v1-03",
+  "kind": "vocab",
+  "korean": "친구",
+  "meaning": "friend",
+  "level": 1
+ },
+ {
+  "id": "v1-04",
+  "kind": "vocab",
+  "korean": "가족",
+  "meaning": "family",
+  "level": 1
+ },
+ {
+  "id": "v1-05",
+  "kind": "vocab",
+  "korean": "밥",
+  "meaning": "rice / meal",
+  "level": 1
+ },
+ {
+  "id": "v1-06",
+  "kind": "vocab",
+  "korean": "책",
+  "meaning": "book",
+  "level": 1
+ },
+ {
+  "id": "v1-07",
+  "kind": "vocab",
+  "korean": "집",
+  "meaning": "house / home",
+  "level": 1
+ },
+ {
+  "id": "v1-08",
+  "kind": "vocab",
+  "korean": "가다",
+  "meaning": "to go",
+  "level": 1
+ },
+ {
+  "id": "v1-09",
+  "kind": "vocab",
+  "korean": "오다",
+  "meaning": "to come",
+  "level": 1
+ },
+ {
+  "id": "v1-10",
+  "kind": "vocab",
+  "korean": "먹다",
+  "meaning": "to eat",
+  "level": 1
+ },
+ {
+  "id": "v1-11",
+  "kind": "vocab",
+  "korean": "마시다",
+  "meaning": "to drink",
+  "level": 1
+ },
+ {
+  "id": "v1-12",
+  "kind": "vocab",
+  "korean": "보다",
+  "meaning": "to see / watch",
+  "level": 1
+ },
+ {
+  "id": "v1-13",
+  "kind": "vocab",
+  "korean": "좋다",
+  "meaning": "to be good",
+  "level": 1
+ },
+ {
+  "id": "v1-14",
+  "kind": "vocab",
+  "korean": "크다",
+  "meaning": "to be big",
+  "level": 1
+ },
+ {
+  "id": "v1-15",
+  "kind": "vocab",
+  "korean": "작다",
+  "meaning": "to be small",
+  "level": 1
+ },
+ {
+  "id": "v1-16",
+  "kind": "vocab",
+  "korean": "이름",
+  "meaning": "name",
+  "level": 1
+ },
+ {
+  "id": "v1-17",
+  "kind": "vocab",
+  "korean": "시간",
+  "meaning": "time",
+  "level": 1
+ },
+ {
+  "id": "v1-18",
+  "kind": "vocab",
+  "korean": "오늘",
+  "meaning": "today",
+  "level": 1
+ },
+ {
+  "id": "v1-19",
+  "kind": "vocab",
+  "korean": "내일",
+  "meaning": "tomorrow",
+  "level": 1
+ },
+ {
+  "id": "v1-20",
+  "kind": "vocab",
+  "korean": "어제",
+  "meaning": "yesterday",
+  "level": 1
+ },
+ {
+  "id": "v1-21",
+  "kind": "vocab",
+  "korean": "사과",
+  "meaning": "apple",
+  "level": 1
+ },
+ {
+  "id": "v1-22",
+  "kind": "vocab",
+  "korean": "돈",
+  "meaning": "money",
+  "level": 1
+ },
+ {
+  "id": "v1-23",
+  "kind": "vocab",
+  "korean": "사다",
+  "meaning": "to buy",
+  "level": 1
+ },
+ {
+  "id": "v1-24",
+  "kind": "vocab",
+  "korean": "공부하다",
+  "meaning": "to study",
+  "level": 1
+ },
+ {
+  "id": "v1-25",
+  "kind": "vocab",
+  "korean": "일하다",
+  "meaning": "to work",
+  "level": 1
+ },
+ {
+  "id": "v2-01",
+  "kind": "vocab",
+  "korean": "날씨",
+  "meaning": "weather",
+  "level": 2
+ },
+ {
+  "id": "v2-02",
+  "kind": "vocab",
+  "korean": "여행",
+  "meaning": "travel / trip",
+  "level": 2
+ },
+ {
+  "id": "v2-03",
+  "kind": "vocab",
+  "korean": "주말",
+  "meaning": "weekend",
+  "level": 2
+ },
+ {
+  "id": "v2-04",
+  "kind": "vocab",
+  "korean": "약속",
+  "meaning": "appointment / promise",
+  "level": 2
+ },
+ {
+  "id": "v2-05",
+  "kind": "vocab",
+  "korean": "음식",
+  "meaning": "food",
+  "level": 2
+ },
+ {
+  "id": "v2-06",
+  "kind": "vocab",
+  "korean": "영화",
+  "meaning": "movie",
+  "level": 2
+ },
+ {
+  "id": "v2-07",
+  "kind": "vocab",
+  "korean": "병원",
+  "meaning": "hospital",
+  "level": 2
+ },
+ {
+  "id": "v2-08",
+  "kind": "vocab",
+  "korean": "아프다",
+  "meaning": "to be sick / hurt",
+  "level": 2
+ },
+ {
+  "id": "v2-09",
+  "kind": "vocab",
+  "korean": "바쁘다",
+  "meaning": "to be busy",
+  "level": 2
+ },
+ {
+  "id": "v2-10",
+  "kind": "vocab",
+  "korean": "배우다",
+  "meaning": "to learn",
+  "level": 2
+ },
+ {
+  "id": "v2-11",
+  "kind": "vocab",
+  "korean": "가르치다",
+  "meaning": "to teach",
+  "level": 2
+ },
+ {
+  "id": "v2-12",
+  "kind": "vocab",
+  "korean": "기다리다",
+  "meaning": "to wait",
+  "level": 2
+ },
+ {
+  "id": "v2-13",
+  "kind": "vocab",
+  "korean": "만나다",
+  "meaning": "to meet",
+  "level": 2
+ },
+ {
+  "id": "v2-14",
+  "kind": "vocab",
+  "korean": "전화하다",
+  "meaning": "to make a phone call",
+  "level": 2
+ },
+ {
+  "id": "v2-15",
+  "kind": "vocab",
+  "korean": "길",
+  "meaning": "road / way",
+  "level": 2
+ },
+ {
+  "id": "v2-16",
+  "kind": "vocab",
+  "korean": "지하철",
+  "meaning": "subway / metro",
+  "level": 2
+ },
+ {
+  "id": "v2-17",
+  "kind": "vocab",
+  "korean": "버스",
+  "meaning": "bus",
+  "level": 2
+ },
+ {
+  "id": "v2-18",
+  "kind": "vocab",
+  "korean": "가깝다",
+  "meaning": "to be near",
+  "level": 2
+ },
+ {
+  "id": "v2-19",
+  "kind": "vocab",
+  "korean": "멀다",
+  "meaning": "to be far",
+  "level": 2
+ },
+ {
+  "id": "v2-20",
+  "kind": "vocab",
+  "korean": "맵다",
+  "meaning": "to be spicy",
+  "level": 2
+ },
+ {
+  "id": "v2-21",
+  "kind": "vocab",
+  "korean": "선물",
+  "meaning": "gift",
+  "level": 2
+ },
+ {
+  "id": "v2-22",
+  "kind": "vocab",
+  "korean": "생일",
+  "meaning": "birthday",
+  "level": 2
+ },
+ {
+  "id": "v2-23",
+  "kind": "vocab",
+  "korean": "계절",
+  "meaning": "season",
+  "level": 2
+ },
+ {
+  "id": "v2-24",
+  "kind": "vocab",
+  "korean": "옷",
+  "meaning": "clothes",
+  "level": 2
+ },
+ {
+  "id": "v2-25",
+  "kind": "vocab",
+  "korean": "입다",
+  "meaning": "to wear (clothes)",
+  "level": 2
+ },
+ {
+  "id": "v3-01",
+  "kind": "vocab",
+  "korean": "회의",
+  "meaning": "meeting",
+  "level": 3
+ },
+ {
+  "id": "v3-02",
+  "kind": "vocab",
+  "korean": "회사",
+  "meaning": "company",
+  "level": 3
+ },
+ {
+  "id": "v3-03",
+  "kind": "vocab",
+  "korean": "동료",
+  "meaning": "colleague",
+  "level": 3
+ },
+ {
+  "id": "v3-04",
+  "kind": "vocab",
+  "korean": "경험",
+  "meaning": "experience",
+  "level": 3
+ },
+ {
+  "id": "v3-05",
+  "kind": "vocab",
+  "korean": "취미",
+  "meaning": "hobby",
+  "level": 3
+ },
+ {
+  "id": "v3-06",
+  "kind": "vocab",
+  "korean": "건강",
+  "meaning": "health",
+  "level": 3
+ },
+ {
+  "id": "v3-07",
+  "kind": "vocab",
+  "korean": "운동",
+  "meaning": "exercise",
+  "level": 3
+ },
+ {
+  "id": "v3-08",
+  "kind": "vocab",
+  "korean": "준비하다",
+  "meaning": "to prepare",
+  "level": 3
+ },
+ {
+  "id": "v3-09",
+  "kind": "vocab",
+  "korean": "연락하다",
+  "meaning": "to contact",
+  "level": 3
+ },
+ {
+  "id": "v3-10",
+  "kind": "vocab",
+  "korean": "늦다",
+  "meaning": "to be late",
+  "level": 3
+ },
+ {
+  "id": "v3-11",
+  "kind": "vocab",
+  "korean": "빌리다",
+  "meaning": "to borrow",
+  "level": 3
+ },
+ {
+  "id": "v3-12",
+  "kind": "vocab",
+  "korean": "빌려주다",
+  "meaning": "to lend",
+  "level": 3
+ },
+ {
+  "id": "v3-13",
+  "kind": "vocab",
+  "korean": "잃어버리다",
+  "meaning": "to lose (an item)",
+  "level": 3
+ },
+ {
+  "id": "v3-14",
+  "kind": "vocab",
+  "korean": "찾다",
+  "meaning": "to look for / find",
+  "level": 3
+ },
+ {
+  "id": "v3-15",
+  "kind": "vocab",
+  "korean": "고장 나다",
+  "meaning": "to break down",
+  "level": 3
+ },
+ {
+  "id": "v3-16",
+  "kind": "vocab",
+  "korean": "이사하다",
+  "meaning": "to move (house)",
+  "level": 3
+ },
+ {
+  "id": "v3-17",
+  "kind": "vocab",
+  "korean": "결혼하다",
+  "meaning": "to get married",
+  "level": 3
+ },
+ {
+  "id": "v3-18",
+  "kind": "vocab",
+  "korean": "초대하다",
+  "meaning": "to invite",
+  "level": 3
+ },
+ {
+  "id": "v3-19",
+  "kind": "vocab",
+  "korean": "복잡하다",
+  "meaning": "to be crowded / complicated",
+  "level": 3
+ },
+ {
+  "id": "v3-20",
+  "kind": "vocab",
+  "korean": "조용하다",
+  "meaning": "to be quiet",
+  "level": 3
+ },
+ {
+  "id": "v3-21",
+  "kind": "vocab",
+  "korean": "편리하다",
+  "meaning": "to be convenient",
+  "level": 3
+ },
+ {
+  "id": "v3-22",
+  "kind": "vocab",
+  "korean": "걱정하다",
+  "meaning": "to worry",
+  "level": 3
+ },
+ {
+  "id": "v3-23",
+  "kind": "vocab",
+  "korean": "기억하다",
+  "meaning": "to remember",
+  "level": 3
+ },
+ {
+  "id": "v3-24",
+  "kind": "vocab",
+  "korean": "잊어버리다",
+  "meaning": "to forget",
+  "level": 3
+ },
+ {
+  "id": "v3-25",
+  "kind": "vocab",
+  "korean": "부탁하다",
+  "meaning": "to ask a favour",
+  "level": 3
+ },
+ {
+  "id": "v4-01",
+  "kind": "vocab",
+  "korean": "문화",
+  "meaning": "culture",
+  "level": 4
+ },
+ {
+  "id": "v4-02",
+  "kind": "vocab",
+  "korean": "관심",
+  "meaning": "interest",
+  "level": 4
+ },
+ {
+  "id": "v4-03",
+  "kind": "vocab",
+  "korean": "목표",
+  "meaning": "goal",
+  "level": 4
+ },
+ {
+  "id": "v4-04",
+  "kind": "vocab",
+  "korean": "계획",
+  "meaning": "plan",
+  "level": 4
+ },
+ {
+  "id": "v4-05",
+  "kind": "vocab",
+  "korean": "결정하다",
+  "meaning": "to decide",
+  "level": 4
+ },
+ {
+  "id": "v4-06",
+  "kind": "vocab",
+  "korean": "발표하다",
+  "meaning": "to present / announce",
+  "level": 4
+ },
+ {
+  "id": "v4-07",
+  "kind": "vocab",
+  "korean": "설명하다",
+  "meaning": "to explain",
+  "level": 4
+ },
+ {
+  "id": "v4-08",
+  "kind": "vocab",
+  "korean": "비교하다",
+  "meaning": "to compare",
+  "level": 4
+ },
+ {
+  "id": "v4-09",
+  "kind": "vocab",
+  "korean": "참여하다",
+  "meaning": "to participate",
+  "level": 4
+ },
+ {
+  "id": "v4-10",
+  "kind": "vocab",
+  "korean": "노력하다",
+  "meaning": "to make an effort",
+  "level": 4
+ },
+ {
+  "id": "v4-11",
+  "kind": "vocab",
+  "korean": "성공하다",
+  "meaning": "to succeed",
+  "level": 4
+ },
+ {
+  "id": "v4-12",
+  "kind": "vocab",
+  "korean": "실수",
+  "meaning": "mistake",
+  "level": 4
+ },
+ {
+  "id": "v4-13",
+  "kind": "vocab",
+  "korean": "습관",
+  "meaning": "habit",
+  "level": 4
+ },
+ {
+  "id": "v4-14",
+  "kind": "vocab",
+  "korean": "환경",
+  "meaning": "environment",
+  "level": 4
+ },
+ {
+  "id": "v4-15",
+  "kind": "vocab",
+  "korean": "교통",
+  "meaning": "traffic / transport",
+  "level": 4
+ },
+ {
+  "id": "v4-16",
+  "kind": "vocab",
+  "korean": "사고",
+  "meaning": "accident",
+  "level": 4
+ },
+ {
+  "id": "v4-17",
+  "kind": "vocab",
+  "korean": "소식",
+  "meaning": "news (personal)",
+  "level": 4
+ },
+ {
+  "id": "v4-18",
+  "kind": "vocab",
+  "korean": "기회",
+  "meaning": "opportunity",
+  "level": 4
+ },
+ {
+  "id": "v4-19",
+  "kind": "vocab",
+  "korean": "자신감",
+  "meaning": "self-confidence",
+  "level": 4
+ },
+ {
+  "id": "v4-20",
+  "kind": "vocab",
+  "korean": "스트레스",
+  "meaning": "stress",
+  "level": 4
+ },
+ {
+  "id": "v4-21",
+  "kind": "vocab",
+  "korean": "해결하다",
+  "meaning": "to solve",
+  "level": 4
+ },
+ {
+  "id": "v4-22",
+  "kind": "vocab",
+  "korean": "포기하다",
+  "meaning": "to give up",
+  "level": 4
+ },
+ {
+  "id": "v4-23",
+  "kind": "vocab",
+  "korean": "익숙하다",
+  "meaning": "to be familiar / used to",
+  "level": 4
+ },
+ {
+  "id": "v4-24",
+  "kind": "vocab",
+  "korean": "부족하다",
+  "meaning": "to be lacking",
+  "level": 4
+ },
+ {
+  "id": "v4-25",
+  "kind": "vocab",
+  "korean": "필요하다",
+  "meaning": "to be necessary",
+  "level": 4
+ },
+ {
+  "id": "v5-01",
+  "kind": "vocab",
+  "korean": "영향",
+  "meaning": "influence",
+  "level": 5
+ },
+ {
+  "id": "v5-02",
+  "kind": "vocab",
+  "korean": "현상",
+  "meaning": "phenomenon",
+  "level": 5
+ },
+ {
+  "id": "v5-03",
+  "kind": "vocab",
+  "korean": "원인",
+  "meaning": "cause",
+  "level": 5
+ },
+ {
+  "id": "v5-04",
+  "kind": "vocab",
+  "korean": "결과",
+  "meaning": "result",
+  "level": 5
+ },
+ {
+  "id": "v5-05",
+  "kind": "vocab",
+  "korean": "의견",
+  "meaning": "opinion",
+  "level": 5
+ },
+ {
+  "id": "v5-06",
+  "kind": "vocab",
+  "korean": "주장하다",
+  "meaning": "to claim / argue",
+  "level": 5
+ },
+ {
+  "id": "v5-07",
+  "kind": "vocab",
+  "korean": "인정하다",
+  "meaning": "to admit / acknowledge",
+  "level": 5
+ },
+ {
+  "id": "v5-08",
+  "kind": "vocab",
+  "korean": "극복하다",
+  "meaning": "to overcome",
+  "level": 5
+ },
+ {
+  "id": "v5-09",
+  "kind": "vocab",
+  "korean": "유지하다",
+  "meaning": "to maintain",
+  "level": 5
+ },
+ {
+  "id": "v5-10",
+  "kind": "vocab",
+  "korean": "증가하다",
+  "meaning": "to increase",
+  "level": 5
+ },
+ {
+  "id": "v5-11",
+  "kind": "vocab",
+  "korean": "감소하다",
+  "meaning": "to decrease",
+  "level": 5
+ },
+ {
+  "id": "v5-12",
+  "kind": "vocab",
+  "korean": "효과",
+  "meaning": "effect",
+  "level": 5
+ },
+ {
+  "id": "v5-13",
+  "kind": "vocab",
+  "korean": "전통",
+  "meaning": "tradition",
+  "level": 5
+ },
+ {
+  "id": "v5-14",
+  "kind": "vocab",
+  "korean": "사회",
+  "meaning": "society",
+  "level": 5
+ },
+ {
+  "id": "v5-15",
+  "kind": "vocab",
+  "korean": "세대",
+  "meaning": "generation",
+  "level": 5
+ },
+ {
+  "id": "v5-16",
+  "kind": "vocab",
+  "korean": "갈등",
+  "meaning": "conflict",
+  "level": 5
+ },
+ {
+  "id": "v5-17",
+  "kind": "vocab",
+  "korean": "책임",
+  "meaning": "responsibility",
+  "level": 5
+ },
+ {
+  "id": "v5-18",
+  "kind": "vocab",
+  "korean": "적응하다",
+  "meaning": "to adapt",
+  "level": 5
+ },
+ {
+  "id": "v5-19",
+  "kind": "vocab",
+  "korean": "고려하다",
+  "meaning": "to consider",
+  "level": 5
+ },
+ {
+  "id": "v5-20",
+  "kind": "vocab",
+  "korean": "강조하다",
+  "meaning": "to emphasize",
+  "level": 5
+ },
+ {
+  "id": "g1-01",
+  "kind": "grammar",
+  "korean": "-아요/어요",
+  "meaning": "polite present ending",
+  "level": 1
+ },
+ {
+  "id": "g1-02",
+  "kind": "grammar",
+  "korean": "-았어요/었어요",
+  "meaning": "polite past tense",
+  "level": 1
+ },
+ {
+  "id": "g1-03",
+  "kind": "grammar",
+  "korean": "-고 싶다",
+  "meaning": "to want to (do)",
+  "level": 1
+ },
+ {
+  "id": "g1-04",
+  "kind": "grammar",
+  "korean": "-(으)세요",
+  "meaning": "please do (polite request)",
+  "level": 1
+ },
+ {
+  "id": "g1-05",
+  "kind": "grammar",
+  "korean": "-지 않다",
+  "meaning": "negation: not (do)",
+  "level": 1
+ },
+ {
+  "id": "g1-06",
+  "kind": "grammar",
+  "korean": "-(으)러 가다",
+  "meaning": "to go in order to (do)",
+  "level": 1
+ },
+ {
+  "id": "g2-01",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ 거예요",
+  "meaning": "future / will",
+  "level": 2
+ },
+ {
+  "id": "g2-02",
+  "kind": "grammar",
+  "korean": "-고 있다",
+  "meaning": "be doing (progressive)",
+  "level": 2
+ },
+ {
+  "id": "g2-03",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ 수 있다",
+  "meaning": "can / be able to",
+  "level": 2
+ },
+ {
+  "id": "g2-04",
+  "kind": "grammar",
+  "korean": "-아서/어서",
+  "meaning": "because / and then",
+  "level": 2
+ },
+ {
+  "id": "g2-05",
+  "kind": "grammar",
+  "korean": "-(으)면",
+  "meaning": "if / when",
+  "level": 2
+ },
+ {
+  "id": "g2-06",
+  "kind": "grammar",
+  "korean": "-지만",
+  "meaning": "but / although",
+  "level": 2
+ },
+ {
+  "id": "g3-01",
+  "kind": "grammar",
+  "korean": "-(으)ㄴ 적이 있다",
+  "meaning": "have experience of (doing)",
+  "level": 3
+ },
+ {
+  "id": "g3-02",
+  "kind": "grammar",
+  "korean": "-기 때문에",
+  "meaning": "because of (doing)",
+  "level": 3
+ },
+ {
+  "id": "g3-03",
+  "kind": "grammar",
+  "korean": "-아야/어야 하다",
+  "meaning": "have to / must",
+  "level": 3
+ },
+ {
+  "id": "g3-04",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ게요",
+  "meaning": "I will (promise to listener)",
+  "level": 3
+ },
+ {
+  "id": "g3-05",
+  "kind": "grammar",
+  "korean": "-는데",
+  "meaning": "background: and / but (context)",
+  "level": 3
+ },
+ {
+  "id": "g3-06",
+  "kind": "grammar",
+  "korean": "-(으)ㄴ 후에",
+  "meaning": "after (doing)",
+  "level": 3
+ },
+ {
+  "id": "g4-01",
+  "kind": "grammar",
+  "korean": "-게 되다",
+  "meaning": "end up / come to (do)",
+  "level": 4
+ },
+ {
+  "id": "g4-02",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ까 봐",
+  "meaning": "worried that ... might",
+  "level": 4
+ },
+ {
+  "id": "g4-03",
+  "kind": "grammar",
+  "korean": "-는 동안",
+  "meaning": "while / during",
+  "level": 4
+ },
+ {
+  "id": "g4-04",
+  "kind": "grammar",
+  "korean": "-아/어 보니까",
+  "meaning": "having tried it, I found",
+  "level": 4
+ },
+ {
+  "id": "g4-05",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ 뻔하다",
+  "meaning": "almost (did)",
+  "level": 4
+ },
+ {
+  "id": "g4-06",
+  "kind": "grammar",
+  "korean": "-던",
+  "meaning": "retrospective: used to / was",
+  "level": 4
+ },
+ {
+  "id": "g5-01",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ수록",
+  "meaning": "the more ... the more",
+  "level": 5
+ },
+ {
+  "id": "g5-02",
+  "kind": "grammar",
+  "korean": "-는 바람에",
+  "meaning": "because of (unexpected cause)",
+  "level": 5
+ },
+ {
+  "id": "g5-03",
+  "kind": "grammar",
+  "korean": "-(으)ㄴ/는 반면에",
+  "meaning": "on the other hand / whereas",
+  "level": 5
+ },
+ {
+  "id": "g5-04",
+  "kind": "grammar",
+  "korean": "-기 마련이다",
+  "meaning": "be bound to / naturally",
+  "level": 5
+ },
+ {
+  "id": "g5-05",
+  "kind": "grammar",
+  "korean": "-(으)ㄹ 뿐만 아니라",
+  "meaning": "not only ... but also",
+  "level": 5
+ },
+ {
+  "id": "g5-06",
+  "kind": "grammar",
+  "korean": "-다시피",
+  "meaning": "as (you know / see)",
+  "level": 5
+ }
+]
