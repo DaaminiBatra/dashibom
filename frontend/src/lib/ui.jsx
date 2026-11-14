@@ -74,3 +74,13 @@ export function timeAgo(iso) {
   if (d < 2) return 'yesterday'
   return new Date(iso).toLocaleDateString(undefined, { weekday: 'long' })
 }
+
+// Poll a moment until its lesson is ready (or it failed). Gives up after ~3 minutes.
+export async function waitForLesson(api, id, onUpdate) {
+  for (let i = 0; i < 90; i++) {
+    const m = await api.moment(id)
+    if (m.lesson || m.status === 'failed') { onUpdate(m); return m }
+    await new Promise((r) => setTimeout(r, 2000))
+  }
+  return null
+}

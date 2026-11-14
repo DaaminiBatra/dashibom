@@ -33,7 +33,7 @@ RETRYABLE = {429, 500, 502, 503, 504}
 
 
 def generate(body: dict, api_key: str, preferred: str | None = None,
-             timeout: float = 40.0, rounds: int = 2) -> dict:
+             timeout: float = 25.0, rounds: int = 2) -> dict:
     """POST generateContent with fallbacks.
 
     * 404 (model retired)            -> try the next model name
@@ -54,6 +54,15 @@ def generate(body: dict, api_key: str, preferred: str | None = None,
                 continue
             if r.status_code == 200:
                 return r.json()
+            if r.status_code == 400 and "thinking" in r.text.lower() and \
+                    "thinkingConfig" in body.get("generationConfig", {}):
+                # This model doesn't accept the thinking setting: drop it and retry.
+                body = {**body, "generationConfig": {
+                    k: v for k, v in body["generationConfig"].items() if k != "thinkingConfig"}}
+                r = httpx.post(GEMINI_URL.format(model=model), json=body,
+                               headers={"x-goog-api-key": api_key}, timeout=timeout)
+                if r.status_code == 200:
+                    return r.json()
             if r.status_code == 404 or r.status_code in RETRYABLE:
                 errors.append(f"{model}: {r.status_code}")
                 continue
@@ -63,7 +72,7 @@ def generate(body: dict, api_key: str, preferred: str | None = None,
 
 class GeminiClient:
     def __init__(self, api_key: str | None = None, model: str | None = None,
-                 timeout: float = 40.0):
+                 timeout: float = 25.0):
         self.api_key = api_key or settings.gemini_api_key
         self.model = model or settings.gemini_model
         self.timeout = timeout
@@ -74,7 +83,9 @@ class GeminiClient:
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json",
-                                 "temperature": temperature},
+                                 "temperature": temperature,
+                                 # Short tasks: little "thinking" = much faster answers.
+                                 "thinkingConfig": {"thinkingLevel": "low"}},
         }
         data = generate(body, self.api_key, self.model, self.timeout)
         return parse_json(response_text(data))

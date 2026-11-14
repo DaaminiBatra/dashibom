@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { api } from '../lib/api.js'
-import { Button, ErrorNote, RELATIONSHIPS } from '../lib/ui.jsx'
+import { Button, ErrorNote, RELATIONSHIPS, waitForLesson } from '../lib/ui.jsx'
 import LessonCard from '../components/LessonCard.jsx'
 
 const MAX_LISTEN_MIN = 10
@@ -22,6 +22,11 @@ export default function Capture() {
     try {
       const m = await api.addMoment(text.trim(), rel, channel)
       setMade(m); setText(''); setChannel('phone')
+      setBusy(false)
+      // The lesson is made in the background; you can capture the next moment meanwhile.
+      waitForLesson(api, m.id, (done) => setMade((cur) => (cur?.id === done.id ? done : cur)))
+        .catch(() => {})
+      return
     } catch (err) { setError(err.message) }
     setBusy(false)
   }
@@ -106,13 +111,13 @@ export default function Capture() {
 
         <ErrorNote error={error} />
         <Button type="submit" className="w-full" disabled={busy || recording || text.trim().length < 2}>
-          {busy ? 'Turning it into Korean…' : 'Make it Korean'}
+          {busy ? 'Saving…' : 'Make it Korean'}
         </Button>
       </form>
 
       {made && (
         <section className="reveal space-y-2">
-          <p className="text-sm text-stone">Saved. You’ll find it on Today, ready to add to your cards.</p>
+          <p className="text-sm text-stone">Saved. It also waits on Today, so you can capture the next moment now.</p>
           <LessonCard moment={made} />
         </section>
       )}

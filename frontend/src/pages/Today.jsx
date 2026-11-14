@@ -24,6 +24,13 @@ export default function Today({ profile }) {
     } catch (e) { setError(e.message) }
   }
   useEffect(() => { load() }, [])
+  // While any lesson is still being prepared, refresh every few seconds.
+  const preparing = moments?.some((m) => !m.lesson && m.status === 'pending')
+  useEffect(() => {
+    if (!preparing) return
+    const t = setInterval(load, 4000)
+    return () => clearInterval(t)
+  }, [preparing])
 
   async function retry(id) {
     setBusy(true); setError('')

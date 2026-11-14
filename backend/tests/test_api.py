@@ -97,9 +97,12 @@ def test_rust_check_runs_to_completion_and_seeds_cards(client):
 def test_moment_to_card_to_review(client):
     client.post("/me/setup", json={"completed_level": 4, "consent": True})
     client.llm_holder["llm"] = ScriptedLLM([draft("오늘 회의가 길었어요.")])
-    m = client.post("/moments", json={"text": "aaj meeting lambi thi",
-                                      "relationship": "colleague"}).json()
+    m0 = client.post("/moments", json={"text": "aaj meeting lambi thi",
+                                       "relationship": "colleague"}).json()
+    assert m0["lesson"] is None  # returned instantly, lesson made in background
+    m = client.get(f"/moments/{m0['id']}").json()
     assert m["status"] == "pending" and m["lesson"]["checks_passed"]
+    assert "llm_ms" in m["lesson"]["agent_trace"][0]
     assert 0 <= m["rank_score"] <= 1 and m["ranker"] == "heuristic"
     assert client.get("/moments").json()[0]["id"] == m["id"]
 
@@ -123,7 +126,13 @@ def test_llm_failure_saves_moment_as_failed(client):
             raise main.LLMError("quota")
     client.llm_holder["llm"] = Broken()
     m = client.post("/moments", json={"text": "hello there", "relationship": "friend"}).json()
-    assert m["status"] == "failed"
+    m = client.get(f"/moments/{m['id']}").json()
+    assert m["status"] == "failed" and "quota" in m["lesson"]["error"]
+    # approving a failed moment is refused; retry resets it
+    assert client.post(f"/moments/{m['id']}/decision", json={"approve": True}).status_code == 400
+    client.llm_holder["llm"] = ScriptedLLM([draft("밥 먹었어?", "Did you eat?")])
+    client.post(f"/moments/{m['id']}/retry")
+    assert client.get(f"/moments/{m['id']}").json()["lesson"]["korean"] == "밥 먹었어?"
 
 
 def test_watch_shortcut_capture(client):
@@ -133,8 +142,9 @@ def test_watch_shortcut_capture(client):
     main.app.dependency_overrides.pop(current_user)
     r = client.post("/capture/shortcut", headers={"X-Capture-Token": token},
                     json={"text": "khaana kha liya?", "relationship": "sibling"})
-    assert r.status_code == 200 and "밥 먹었어?" in r.json()["message"]
-    assert client.db.tables["moments"][0]["capture_channel"] == "watch"
+    assert r.status_code == 200 and "Saved" in r.json()["message"]
+    saved = client.db.tables["moments"][0]
+    assert saved["capture_channel"] == "watch" and saved["lesson"]["korean"] == "밥 먹었어?"
     bad = client.post("/capture/shortcut", headers={"X-Capture-Token": "nope"},
                       json={"text": "hello"})
     assert bad.status_code == 401

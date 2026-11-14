@@ -5,6 +5,17 @@ import { POLITENESS, SpeakButton, toWhom } from '../lib/ui.jsx'
 export default function LessonCard({ moment, onDecide, onRetry, busy }) {
   const [showTrace, setShowTrace] = useState(false)
   const L = moment.lesson || {}
+  if (!moment.lesson && moment.status === 'pending') {
+    return (
+      <article className="rounded-2xl bg-paper p-5 ring-1 ring-line" aria-busy="true">
+        <p className="text-sm text-stone">You said to {toWhom(moment.relationship)}: “{moment.text}”</p>
+        <p className="mt-3 flex items-center gap-2 text-jjok" role="status">
+          <span className="size-2 animate-pulse rounded-full bg-yeondu" />
+          Making it Korean and checking it…
+        </p>
+      </article>
+    )
+  }
   if (moment.status === 'failed') {
     return (
       <article className="rounded-2xl bg-paper p-5 ring-1 ring-line">

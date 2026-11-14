@@ -45,6 +45,7 @@ const realApi = {
   addMoment: (text, relationship, channel = 'phone') =>
     call('/moments', { method: 'POST', body: { text, relationship, channel } }),
   moments: (status = 'pending') => call(`/moments?status=${status}`),
+  moment: (id) => call(`/moments/${id}`),
   decide: (id, approve) => call(`/moments/${id}/decision`, { method: 'POST', body: { approve } }),
   retryMoment: (id) => call(`/moments/${id}/retry`, { method: 'POST' }),
   transcribe: (blob) => {

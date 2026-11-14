@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
@@ -274,41 +274,60 @@ def _ranker_for(db: DB, user_id: str):
     return ranker.train(labelled)
 
 
-def create_moment(db: DB, llm, user_id: str, text: str, relationship: str,
-                  channel: str) -> dict:
+def create_moment(db: DB, user_id: str, text: str, relationship: str, channel: str) -> dict:
+    """Save the moment right away; the Korean lesson is made in the background."""
     if relationship not in RELATIONSHIPS:
         relationship = "friend"
-    profile = ensure_profile(db, user_id)
-    level = _level(profile)
-    row = {"user_id": user_id, "text": text.strip(), "relationship": relationship,
-           "capture_channel": channel}
+    ensure_profile(db, user_id)
+    return db.insert("moments", {"user_id": user_id, "text": text.strip(),
+                                 "relationship": relationship, "capture_channel": channel})[0]
+
+
+def fill_moment(db: DB, llm, user_id: str, moment_id: str) -> None:
+    m = db.one("moments", {"id": eq(moment_id), "user_id": eq(user_id)})
+    if not m:
+        return
+    level = _level(ensure_profile(db, user_id))
     try:
-        lesson = build_lesson(text, relationship, known_lemmas_for(db, user_id, level),
+        lesson = build_lesson(m["text"], m["relationship"], known_lemmas_for(db, user_id, level),
                               level_description(level), llm).to_dict()
         lesson["lemmas"] = nlp.content_lemmas(lesson["korean"])
-        f = ranker.features(lesson, relationship)
+        f = ranker.features(lesson, m["relationship"])
         score, kind = ranker.score(f, _ranker_for(db, user_id))
-        row.update({"lesson": lesson, "features": f, "rank_score": score, "ranker": kind})
+        update = {"lesson": lesson, "features": f, "rank_score": score, "ranker": kind,
+                  "status": "pending"}
     except LLMError as e:
-        row.update({"status": "failed", "lesson": {"error": str(e)}})
-    return db.insert("moments", row)[0]
+        update = {"status": "failed", "lesson": {"error": str(e)}}
+    except Exception as e:  # never leave a moment stuck in "preparing"
+        update = {"status": "failed", "lesson": {"error": f"{type(e).__name__}: {e}"[:300]}}
+    db.update("moments", {"id": eq(moment_id)}, update)
 
 
 @app.post("/moments")
-def add_moment(body: MomentIn, user_id: str = Depends(current_user),
+def add_moment(body: MomentIn, tasks: BackgroundTasks, user_id: str = Depends(current_user),
                db: DB = Depends(get_db), llm=Depends(get_llm)):
     channel = body.channel if body.channel in ("phone", "voice", "listening") else "phone"
-    return create_moment(db, llm, user_id, body.text, body.relationship, channel)
+    m = create_moment(db, user_id, body.text, body.relationship, channel)
+    tasks.add_task(fill_moment, db, llm, user_id, m["id"])
+    return m
+
+
+@app.get("/moments/{moment_id}")
+def get_moment(moment_id: str, user_id: str = Depends(current_user), db: DB = Depends(get_db)):
+    m = db.one("moments", {"id": eq(moment_id), "user_id": eq(user_id)})
+    if not m:
+        raise HTTPException(404, "Moment not found.")
+    return m
 
 
 @app.post("/capture/shortcut")
-def capture_from_watch(body: ShortcutIn, x_capture_token: str = Header(default=""),
+def capture_from_watch(body: ShortcutIn, tasks: BackgroundTasks,
+                       x_capture_token: str = Header(default=""),
                        db: DB = Depends(get_db), llm=Depends(get_llm)):
     user_id = user_from_capture_token(db, x_capture_token)
-    m = create_moment(db, llm, user_id, body.text, body.relationship or "friend", "watch")
-    if m.get("status") == "failed":
-        return {"message": "Saved. The Korean will be ready once the tutor is back online."}
-    return {"message": f"Saved! {m['lesson']['korean']}"}
+    m = create_moment(db, user_id, body.text, body.relationship or "friend", "watch")
+    tasks.add_task(fill_moment, db, llm, user_id, m["id"])
+    return {"message": "Saved! The Korean will be waiting in Dashibom in a few seconds."}
 
 
 @app.get("/moments")
@@ -331,6 +350,8 @@ def decide(moment_id: str, body: DecisionIn, user_id: str = Depends(current_user
         raise HTTPException(404, "Moment not found or already decided.")
     if m["status"] == "failed" and body.approve:
         raise HTTPException(400, "This moment has no lesson yet. Try again first.")
+    if body.approve and not (m.get("lesson") or {}).get("korean"):
+        raise HTTPException(409, "The Korean is still being prepared.")
     status = "approved" if body.approve else "rejected"
     db.update("moments", {"id": eq(moment_id)}, {"status": status,
                                                  "decided_at": now_utc().isoformat()})
@@ -351,13 +372,14 @@ def decide(moment_id: str, body: DecisionIn, user_id: str = Depends(current_user
 
 
 @app.post("/moments/{moment_id}/retry")
-def retry(moment_id: str, user_id: str = Depends(current_user), db: DB = Depends(get_db),
-          llm=Depends(get_llm)):
+def retry(moment_id: str, tasks: BackgroundTasks, user_id: str = Depends(current_user),
+          db: DB = Depends(get_db), llm=Depends(get_llm)):
     m = db.one("moments", {"id": eq(moment_id), "user_id": eq(user_id)})
     if not m:
         raise HTTPException(404, "Moment not found.")
-    db.delete("moments", {"id": eq(moment_id), "user_id": eq(user_id)})
-    return create_moment(db, llm, user_id, m["text"], m["relationship"], m["capture_channel"])
+    m = db.update("moments", {"id": eq(moment_id)}, {"status": "pending", "lesson": None})[0]
+    tasks.add_task(fill_moment, db, llm, user_id, moment_id)
+    return m
 
 
 @app.post("/transcribe")

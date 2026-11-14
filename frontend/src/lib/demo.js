@@ -121,6 +121,7 @@ export const demoApi = {
     state.moments.unshift(m)
     return m
   },
+  async moment(id) { return state.moments.find((x) => x.id === id) },
   async moments(status = 'pending') { return state.moments.filter((m) => m.status === status) },
   async decide(id, approve) {
     const m = state.moments.find((x) => x.id === id)

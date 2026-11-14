@@ -14,6 +14,7 @@ first draft fails and how often revision fixes it (single call vs agent).
 """
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Callable, Protocol
 
@@ -114,17 +115,22 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
     target = nlp.POLITENESS_BY_RELATIONSHIP.get(relationship, "polite")
     trace: list[dict] = []
     known_sample = sorted(known_lemmas)
+    t0 = time.perf_counter()
     draft = llm.json(draft_prompt(moment, relationship, target, level_desc, known_sample))
+    llm_ms = [round((time.perf_counter() - t0) * 1000)]
 
     for attempt in range(MAX_REVISIONS + 1):
         korean = str(draft.get("korean", ""))
         problems, detected, new_words = check_draft(korean, target, known_lemmas, tools)
         trace.append({"step": attempt, "action": "draft" if attempt == 0 else "revise",
                       "korean": korean, "detected_politeness": detected,
-                      "new_words": new_words, "problems": problems})
+                      "new_words": new_words, "problems": problems,
+                      "llm_ms": llm_ms[-1]})
         if not problems or attempt == MAX_REVISIONS:
             break
+        t0 = time.perf_counter()
         draft = llm.json(revise_prompt(draft, problems, target), temperature=0.2)
+        llm_ms.append(round((time.perf_counter() - t0) * 1000))
 
     return Lesson(
         korean=korean,

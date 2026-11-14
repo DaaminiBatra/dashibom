@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { api, isDemo, setDemo, supabase } from './lib/api.js'
+import { API_URL, api, isDemo, setDemo, supabase } from './lib/api.js'
 import AuthPage from './pages/AuthPage.jsx'
 import Onboarding from './pages/Onboarding.jsx'
 import RustCheck from './pages/RustCheck.jsx'
@@ -23,6 +23,9 @@ export default function App() {
   const [profile, setProfile] = useState(null)
   const navigate = useNavigate()
   const location = useLocation()
+
+  // Wake the free server as soon as the app opens, so it's ready by the time you type.
+  useEffect(() => { fetch(`${API_URL}/health`).catch(() => {}) }, [])
 
   useEffect(() => {
     if (!supabase) { setSession(null); return }
