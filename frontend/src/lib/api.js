@@ -50,8 +50,7 @@ const realApi = {
   retryMoment: (id) => call(`/moments/${id}/retry`, { method: 'POST' }),
   transcribe: (blob) => {
     const fd = new FormData()
-    const ext = blob.type.includes('mp4') ? 'mp4' : 'webm'
-    fd.append('audio', blob, `note.${ext}`)
+    fd.append('audio', blob, 'note.wav')
     return call('/transcribe', { method: 'POST', body: fd })
   },
   dueCards: () => call('/cards/due?limit=30'),

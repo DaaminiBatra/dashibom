@@ -383,8 +383,10 @@ def retry(moment_id: str, tasks: BackgroundTasks, user_id: str = Depends(current
 
 
 @app.post("/transcribe")
-async def transcribe(audio: UploadFile = File(...), user_id: str = Depends(current_user)):
-    data = await audio.read()
+def transcribe(audio: UploadFile = File(...), user_id: str = Depends(current_user)):
+    # A plain (non-async) endpoint runs in a worker thread, so a slow transcription
+    # never freezes the server or its health check.
+    data = audio.file.read()
     if len(data) > 10 * 1024 * 1024:
         raise HTTPException(413, "Recording too long (max ~10 MB).")
     suffix = "." + (audio.filename or "a.webm").rsplit(".", 1)[-1]

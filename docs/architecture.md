@@ -58,7 +58,7 @@ recall is self-graded.
 ## Privacy
 
 * Audio is transcribed and deleted immediately; only text is stored.
-* Listening mode switches itself off after 10 minutes and shows a visible indicator.
+* Listening mode switches itself off after 3 minutes and shows a visible indicator.
 * Row Level Security on every table; the browser can read only its own rows; push
   subscriptions are backend-only.
 * The watch key is stored only as a SHA-256 hash.

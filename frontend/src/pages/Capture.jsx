@@ -2,8 +2,9 @@ import { useRef, useState } from 'react'
 import { api } from '../lib/api.js'
 import { Button, ErrorNote, RELATIONSHIPS, waitForLesson } from '../lib/ui.jsx'
 import LessonCard from '../components/LessonCard.jsx'
+import { startWavRecording } from '../lib/wavRecorder.js'
 
-const MAX_LISTEN_MIN = 10
+const MAX_LISTEN_MIN = 3
 
 export default function Capture() {
   const [text, setText] = useState('')
@@ -31,34 +32,34 @@ export default function Capture() {
     setBusy(false)
   }
 
+  async function finishRecording() {
+    clearTimeout(timerRef.current)
+    const rec = recRef.current
+    recRef.current = null
+    setRecording(false)
+    if (!rec) return
+    setBusy(true)
+    try {
+      const { blob, seconds } = await rec.stop()
+      if (seconds < 0.7) throw new Error('That was too short to hear anything. Hold on a moment longer.')
+      const r = await api.transcribe(blob)
+      if (!r.text?.trim()) throw new Error('Couldn’t hear any words. Try again a little closer to the phone.')
+      setText((t) => (t ? `${t} ${r.text}` : r.text))
+      setChannel('voice')
+    } catch (err) { setError(err.message) }
+    setBusy(false)
+  }
+
   async function toggleRecording() {
-    if (recording) { recRef.current?.stop(); return }
+    if (recording) { await finishRecording(); return }
     setError('')
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4'
-      const rec = new MediaRecorder(stream, { mimeType: mime })
-      const chunks = []
-      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data)
-      rec.onstop = async () => {
-        clearTimeout(timerRef.current)
-        stream.getTracks().forEach((t) => t.stop())
-        setRecording(false)
-        setBusy(true)
-        try {
-          const r = await api.transcribe(new Blob(chunks, { type: mime }))
-          setText((t) => (t ? `${t} ${r.text}` : r.text))
-          setChannel('voice')
-        } catch (err) { setError(err.message) }
-        setBusy(false)
-      }
-      rec.start()
-      recRef.current = rec
+      recRef.current = await startWavRecording()
       setRecording(true)
       // Listening switches itself off so it is never left running by accident.
-      timerRef.current = setTimeout(() => rec.state === 'recording' && rec.stop(), MAX_LISTEN_MIN * 60e3)
+      timerRef.current = setTimeout(finishRecording, MAX_LISTEN_MIN * 60e3)
     } catch {
-      setError('Microphone access was blocked. Allow it in your browser settings to record.')
+      setError('Microphone access was blocked. Allow it in Settings, then Safari (or the browser), then Microphone.')
     }
   }
 

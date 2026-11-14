@@ -160,3 +160,17 @@ def test_delete_my_data(client):
     client.post("/moments", json={"text": "meeting", "relationship": "colleague"})
     client.delete("/me/data")
     assert client.db.tables["moments"] == []
+
+
+def test_transcribe_runs_and_reports(client, monkeypatch):
+    from app import asr
+    seen = {}
+
+    def fake(data, suffix=".webm"):
+        seen["suffix"], seen["n"] = suffix, len(data)
+        return {"text": "kal meeting hai", "engine": "gemini"}
+
+    monkeypatch.setattr(asr, "transcribe", fake)
+    r = client.post("/transcribe", files={"audio": ("note.wav", b"RIFF0000WAVE", "audio/wav")})
+    assert r.status_code == 200 and r.json()["text"] == "kal meeting hai"
+    assert seen == {"suffix": ".wav", "n": 12}
