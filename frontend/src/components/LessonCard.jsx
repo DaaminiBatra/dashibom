@@ -1,0 +1,79 @@
+import { useState } from 'react'
+import { POLITENESS, SpeakButton, toWhom } from '../lib/ui.jsx'
+
+// A suggested lesson made from one captured moment.
+export default function LessonCard({ moment, onDecide, busy }) {
+  const [showTrace, setShowTrace] = useState(false)
+  const L = moment.lesson || {}
+  if (moment.status === 'failed') {
+    return (
+      <article className="rounded-2xl bg-paper p-5 ring-1 ring-line">
+        <p className="text-stone">“{moment.text}”</p>
+        <p className="mt-2 text-sm">The tutor couldn’t make this one into Korean yet.</p>
+      </article>
+    )
+  }
+  const trace = L.agent_trace || []
+  return (
+    <article className="rounded-2xl bg-paper p-5 ring-1 ring-line">
+      <p className="text-sm text-stone">
+        You said to {toWhom(moment.relationship)}: “{moment.text}”
+      </p>
+      <div className="mt-3 flex items-start gap-1">
+        <p className="ko flex-1 text-2xl font-bold leading-snug text-meok">{L.korean}</p>
+        <SpeakButton text={L.korean} />
+      </div>
+      <p className="text-sm text-stone">{L.romanization}</p>
+      <p className="mt-2">{L.meaning}</p>
+
+      {L.parts?.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {L.parts.map((p, i) => (
+            <li key={i} className="rounded-lg bg-hanji px-2.5 py-1.5 text-sm">
+              <span className="ko font-bold">{p.korean}</span>
+              <span className="text-stone"> {p.meaning}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {L.mnemonic && <p className="mt-4 rounded-xl bg-yeondu-soft px-3 py-2 text-sm">{L.mnemonic}</p>}
+      <p className="mt-3 text-sm text-stone">
+        {POLITENESS[L.politeness] || L.politeness}
+        {L.new_words?.length ? `, new: ${L.new_words.join(', ')}` : ', no new words'}
+      </p>
+
+      {trace.length > 1 && (
+        <div className="mt-3">
+          <button className="text-sm text-jjok underline" onClick={() => setShowTrace(!showTrace)}>
+            {showTrace ? 'Hide how the tutor checked this' : `The tutor revised this ${trace.length - 1} time${trace.length > 2 ? 's' : ''}`}
+          </button>
+          {showTrace && (
+            <ol className="mt-2 space-y-2 text-sm">
+              {trace.map((t) => (
+                <li key={t.step} className="rounded-lg bg-hanji p-2">
+                  <span className="ko">{t.korean}</span>
+                  <span className="block text-stone">
+                    {t.problems.length ? t.problems.join(' ') : 'Passed all checks.'}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
+
+      {onDecide && (
+        <div className="mt-5 flex gap-2">
+          <button disabled={busy} onClick={() => onDecide(moment.id, true)}
+            className="min-h-11 flex-1 rounded-xl bg-jjok font-medium text-white disabled:opacity-50">
+            Add to my cards
+          </button>
+          <button disabled={busy} onClick={() => onDecide(moment.id, false)}
+            className="min-h-11 rounded-xl px-4 text-stone hover:bg-hanji disabled:opacity-50">
+            Skip
+          </button>
+        </div>
+      )}
+    </article>
+  )
+}

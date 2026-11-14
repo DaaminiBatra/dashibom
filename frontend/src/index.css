@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hanji: #F6F7F2;
+  --color-paper: #FFFFFF;
+  --color-jjok: #22306B;
+  --color-jjok-soft: #E4E7F3;
+  --color-yeondu: #9BC53D;
+  --color-yeondu-soft: #EDF5D8;
+  --color-bunhong: #F3C3CF;
+  --color-bunhong-soft: #FBEAEF;
+  --color-meok: #1C1C24;
+  --color-stone: #7D8296;
+  --color-line: #DDE0D6;
+  --font-sans: "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-ko: "Gowun Batang", "Apple SD Gothic Neo", serif;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-hanji);
+  color: var(--color-meok);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible { outline: 2px solid var(--color-jjok); outline-offset: 2px; border-radius: 6px; }
+
+.ko { font-family: var(--font-ko); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* The one orchestrated motion: a card turning over to reveal its meaning. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal { animation: reveal 260ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+}
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }

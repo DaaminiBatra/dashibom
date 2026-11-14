@@ -1,0 +1,65 @@
+# Dashibom architecture
+
+## The problem
+
+A learner who stopped studying Korean (here: after finishing Sejong Korean 1–4 at KCCI)
+is neither a beginner nor where they left off. Course apps restart them from zero; flashcard
+apps bury them in overdue reviews; reading apps ask them to mark what they know, which they
+can't judge after a gap. And with a full-time job, study has to fit into metro rides.
+
+## System overview
+
+```
+ iPhone (PWA) ─┐                        ┌─ Gemini (LLM: drafts lessons)
+ Apple Watch  ─┼─► FastAPI backend ─────┼─ Kiwi (Korean morphology)
+ (Shortcut)    │   (Hugging Face Space) ├─ Whisper (speech-to-text)
+               │          │             └─ Web Push (reminders)
+               └──────────┴──► Supabase Postgres (+ Auth, Row Level Security)
+                                   ▲
+              GitHub Actions ──────┘ hourly: /cron/nudges
+```
+
+* **Frontend**: React + Vite, installable as a home-screen web app with offline cache
+  and push notifications (`frontend/`). A demo mode runs fully in the browser.
+* **Backend**: FastAPI (`backend/app/`). All writes go through it; the browser can only
+  read its own rows (RLS).
+* **Database**: Supabase Postgres (`supabase/migrations/0001_init.sql`).
+
+## ML / AI components
+
+| Component | File | Method | How it is evaluated |
+|---|---|---|---|
+| Rust check | `irt.py` | 3PL Item Response Theory, Bayesian (EAP) ability estimate, maximum-information item selection | Agreement of a ~25-question estimate with a full-bank test; per-book retention |
+| Scheduler | `scheduler.py` | FSRS-4.5 baseline + **rusty-aware** initial stability for once-known items (savings effect) | `fit_savings_multiplier`: does a multiplier > 1 predict second reviews better? |
+| Memory model | `memory_model.py` | Logistic regression over FSRS retrievability + prior-known, source, history | Log loss and AUC vs plain FSRS on time-ordered held-out reviews |
+| Lesson agent | `lesson.py` | LLM draft → tool checks (Kiwi speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
+| Moment ranker | `ranker.py` | Heuristic → logistic regression on the learner's approve/skip decisions | Precision of top-ranked moments, heuristic vs learned |
+| Reminder timing | `bandit.py` | Thompson sampling over hours of the day | Open-within-an-hour rate, bandit days vs fixed-schedule days (alternating) |
+| Speech-to-text | `asr.py` | Whisper (faster-whisper, CPU); later LoRA fine-tune on own Hinglish notes | Word error rate: Apple dictation vs Whisper vs fine-tuned Whisper |
+
+## The study: does your own life help you remember?
+
+Hypothesis (self-reference effect): Korean learned from moments in the learner's own day
+is recalled better than textbook items at the same delay.
+
+Design choices that keep the comparison fair:
+
+* **Scheduling never depends on source.** Life and textbook cards follow identical rules,
+  so retention differences are not caused by different review intervals.
+* Every review stores the FSRS prediction made *before* answering (`reviews.r_fsrs`), so
+  recall can be compared at matched predicted difficulty, and the memory model's
+  `source_life` coefficient estimates the effect while controlling for delay and history.
+* Reminder policy alternates by day (fixed vs bandit) for an unconfounded comparison.
+
+Limitations (to state honestly): small pilot (the author plus a handful of testers);
+life sentences are personally chosen and may differ in difficulty from textbook items;
+recall is self-graded.
+
+## Privacy
+
+* Audio is transcribed and deleted immediately; only text is stored.
+* Listening mode switches itself off after 10 minutes and shows a visible indicator.
+* Row Level Security on every table; the browser can read only its own rows; push
+  subscriptions are backend-only.
+* The watch key is stored only as a SHA-256 hash.
+* Learners can export or delete all their data from Settings.
