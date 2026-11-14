@@ -4,8 +4,8 @@ Loop (at most MAX_REVISIONS revisions):
   1. DRAFT   the LLM writes a natural Korean version of the learner's moment
              at the right speech level for the relationship.
   2. CHECK   tools verify the draft:
-               - Kiwi detects the actual speech level from the final ending
-               - Kiwi lists content words; words the learner has never seen
+               - the Korean analyser (MeCab-ko) detects the actual speech level from the final ending
+               - the analyser lists content words; words the learner has never seen
                  are counted against a "new words" budget
   3. REVISE  if a check fails, the LLM gets the specific problems and rewrites.
 

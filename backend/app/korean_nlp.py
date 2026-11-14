@@ -1,4 +1,4 @@
-"""Korean analysis with Kiwi: split sentences into stems and grammar endings,
+"""Korean analysis (MeCab-ko, or Kiwi as a fallback): split sentences into stems and grammar endings,
 detect the speech level (politeness), and find content words.
 
 Korean stacks grammar onto words (먹었어요 = 먹 + 었 + 어요). Treating a
@@ -8,6 +8,7 @@ learner who knows 먹다 only needs the new ending.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -39,16 +40,55 @@ class Token:
 
 
 @lru_cache(maxsize=1)
-def _kiwi():
-    from kiwipiepy import Kiwi  # imported lazily: it loads a model
-    return Kiwi()
+def _analyzer():
+    """MeCab (mecab-ko-dic) by default: ~30 MB of memory, so it fits a free
+    512 MB server. Kiwi is a heavier fallback (~450 MB) if MeCab is missing."""
+    if os.environ.get("KOREAN_ANALYZER", "mecab") == "mecab":
+        try:
+            from mecab import MeCab
+            return "mecab", MeCab()
+        except Exception:  # not installed / no wheel for this platform
+            pass
+    from kiwipiepy import Kiwi
+    return "kiwi", Kiwi()
+
+
+def analyzer_name() -> str:
+    return _analyzer()[0]
+
+
+def _morphemes(text: str) -> list[tuple[str, str]]:
+    name, an = _analyzer()
+    if name == "kiwi":
+        return [(t.form, t.tag) for t in an.tokenize(text)]
+    out = []
+    for m in an.parse(text):
+        expr = m.feature.expression
+        if expr and "+" in m.pos:
+            # e.g. 보내/VV/*+어/EC/*  ->  (보내, VV), (어, EC)
+            for part in expr.split("+"):
+                form, tag = part.split("/")[:2]
+                out.append((form, tag))
+        else:
+            out.append((m.surface, m.pos.split("+")[0]))
+    return out
 
 
 def tokenize(text: str) -> list[Token]:
+    morphs = _morphemes(text)
     out = []
-    for t in _kiwi().tokenize(text):
-        lemma = t.form + "다" if t.tag in VERB_TAGS else t.form
-        out.append(Token(t.form, t.tag, lemma))
+    i = 0
+    while i < len(morphs):
+        form, tag = morphs[i]
+        nxt = morphs[i + 1] if i + 1 < len(morphs) else ("", "")
+        if tag == "XR" and nxt[1] in ("XSA", "XSV"):
+            # 복잡 + 하 -> 복잡하다 (one adjective)
+            out.append(Token(form + nxt[0], "VA", form + nxt[0] + "다"))
+            i += 2
+            continue
+        lemma = form + "다" if tag in VERB_TAGS else form
+        out.append(Token(form, tag, lemma))
+        i += 1
     return out
 
 

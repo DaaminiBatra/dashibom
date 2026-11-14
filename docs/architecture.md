@@ -10,9 +10,9 @@ can't judge after a gap. And with a full-time job, study has to fit into metro r
 ## System overview
 
 ```
- iPhone (PWA) ─┐                        ┌─ Gemini (LLM: drafts lessons)
- Apple Watch  ─┼─► FastAPI backend ─────┼─ Kiwi (Korean morphology)
- (Shortcut)    │   (Hugging Face Space) ├─ Whisper (speech-to-text)
+ iPhone (PWA) ─┐                        ┌─ Gemini (lessons + speech-to-text)
+ Apple Watch  ─┼─► FastAPI backend ─────┼─ MeCab-ko (Korean morphology)
+ (Shortcut)    │   (Render, free)       ├─ Supabase Auth (login check)
                │          │             └─ Web Push (reminders)
                └──────────┴──► Supabase Postgres (+ Auth, Row Level Security)
                                    ▲
@@ -32,10 +32,10 @@ can't judge after a gap. And with a full-time job, study has to fit into metro r
 | Rust check | `irt.py` | 3PL Item Response Theory, Bayesian (EAP) ability estimate, maximum-information item selection | Agreement of a ~25-question estimate with a full-bank test; per-book retention |
 | Scheduler | `scheduler.py` | FSRS-4.5 baseline + **rusty-aware** initial stability for once-known items (savings effect) | `fit_savings_multiplier`: does a multiplier > 1 predict second reviews better? |
 | Memory model | `memory_model.py` | Logistic regression over FSRS retrievability + prior-known, source, history | Log loss and AUC vs plain FSRS on time-ordered held-out reviews |
-| Lesson agent | `lesson.py` | LLM draft → tool checks (Kiwi speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
+| Lesson agent | `lesson.py` | LLM draft → tool checks (MeCab-ko speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
 | Moment ranker | `ranker.py` | Heuristic → logistic regression on the learner's approve/skip decisions | Precision of top-ranked moments, heuristic vs learned |
 | Reminder timing | `bandit.py` | Thompson sampling over hours of the day | Open-within-an-hour rate, bandit days vs fixed-schedule days (alternating) |
-| Speech-to-text | `asr.py` | Whisper (faster-whisper, CPU); later LoRA fine-tune on own Hinglish notes | Word error rate: Apple dictation vs Whisper vs fine-tuned Whisper |
+| Speech-to-text | `asr.py` | Gemini transcription on the free server; Whisper (and a LoRA fine-tune on own Hinglish notes) evaluated offline on Kaggle | Word error rate: Apple dictation vs Gemini vs Whisper vs fine-tuned Whisper |
 
 ## The study: does your own life help you remember?
 
@@ -63,3 +63,10 @@ recall is self-graded.
   subscriptions are backend-only.
 * The watch key is stored only as a SHA-256 hash.
 * Learners can export or delete all their data from Settings.
+
+## Hosting note
+
+The free Render tier has 512 MB of memory. The Kiwi analyser needs ~450 MB, so the server
+uses MeCab-ko (~30 MB) and falls back to Kiwi only where memory allows
+(`KOREAN_ANALYZER=kiwi`). Both produce Sejong-style tags (EF, EP, NNG, VV...), so the checks
+are identical.

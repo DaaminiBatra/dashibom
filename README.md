@@ -16,7 +16,7 @@ had faded and which hadn't. Dashibom is the tool I wanted.
   book you still know and builds your review plan from it.
 * **Life-to-Korean**: capture a sentence by typing, voice, or your Apple Watch. A
   self-checking tutor agent writes it in Korean, verifies the speech level and the number
-  of new words with a Korean morphological analyser, and revises when a check fails.
+  of new words with a Korean morphological analyser (MeCab-ko), and revises when a check fails.
 * **Rusty-aware reviews**: an FSRS scheduler extended so once-known words return faster
   (the savings effect), plus a memory model that predicts recall better than FSRS alone.
 * **Smart reminders**: a bandit learns the hours you actually respond in.
@@ -25,7 +25,7 @@ had faded and which hadn't. Dashibom is the tool I wanted.
 Read more in [`docs/architecture.md`](docs/architecture.md).
 
 ## Stack
-React + Vite PWA · FastAPI · Supabase (Postgres, Auth, RLS) · Gemini · Kiwi · Whisper ·
+React + Vite PWA · FastAPI · Supabase (Postgres, Auth, RLS) · Gemini · MeCab-ko · Whisper (offline eval) ·
 Web Push · Apple Shortcuts · GitHub Actions. Everything runs on free tiers.
 
 ## Repository layout
