@@ -181,3 +181,31 @@ def test_gemini_falls_back_when_model_retired(monkeypatch):
     out = llm.GeminiClient(api_key="k", model="gemini-2.5-flash").json("hi")
     assert out == {"ok": True}
     assert "gemini-2.5-flash:" in calls[0] and "gemini-flash-latest" in calls[1]
+
+
+def test_gemini_skips_overloaded_model(monkeypatch):
+    from app import llm
+
+    class R:
+        def __init__(self, code, data=None):
+            self.status_code, self._d, self.text = code, data, "busy"
+
+        def json(self):
+            return self._d
+
+    seen = []
+
+    def fake_post(url, json, headers, timeout):
+        seen.append(url)
+        if "lite" in url:
+            return R(200, {"candidates": [{"content": {"parts": [{"text": '{"ok": 1}'}]}}]})
+        return R(503)
+
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    assert llm.GeminiClient(api_key="k").json("hi") == {"ok": 1}
+
+    monkeypatch.setattr(llm.httpx, "post", lambda *a, **k: R(503))
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    import pytest
+    with pytest.raises(llm.LLMError, match="busy"):
+        llm.GeminiClient(api_key="k").json("hi")

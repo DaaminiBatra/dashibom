@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 
 import httpx
 
@@ -28,20 +29,36 @@ def candidate_models(preferred: str | None = None) -> list[str]:
     return out
 
 
+RETRYABLE = {429, 500, 502, 503, 504}
+
+
 def generate(body: dict, api_key: str, preferred: str | None = None,
-             timeout: float = 40.0) -> dict:
-    """POST generateContent, falling back across model names on 404."""
-    last = None
-    for model in candidate_models(preferred):
-        r = httpx.post(GEMINI_URL.format(model=model), json=body,
-                       headers={"x-goog-api-key": api_key}, timeout=timeout)
-        if r.status_code == 404:
-            last = r
-            continue
-        if r.status_code != 200:
+             timeout: float = 40.0, rounds: int = 2) -> dict:
+    """POST generateContent with fallbacks.
+
+    * 404 (model retired)            -> try the next model name
+    * 429/5xx (overloaded, rate cap) -> try the next model, then a second round
+                                        after a short pause
+    * network timeout                 -> treated like an overload
+    """
+    errors = []
+    for attempt in range(rounds):
+        if attempt:
+            time.sleep(2.0 * attempt)
+        for model in candidate_models(preferred):
+            try:
+                r = httpx.post(GEMINI_URL.format(model=model), json=body,
+                               headers={"x-goog-api-key": api_key}, timeout=timeout)
+            except httpx.HTTPError as e:
+                errors.append(f"{model}: {type(e).__name__}")
+                continue
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code == 404 or r.status_code in RETRYABLE:
+                errors.append(f"{model}: {r.status_code}")
+                continue
             raise LLMError(f"Gemini error {r.status_code} ({model}): {r.text[:300]}")
-        return r.json()
-    raise LLMError(f"No available Gemini model (last 404: {last.text[:200] if last else ''})")
+    raise LLMError("The AI tutor is busy right now (" + ", ".join(errors[-4:]) + "). Try again in a minute.")
 
 
 class GeminiClient:

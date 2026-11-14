@@ -89,13 +89,14 @@ _ai_check: dict = {}
 def health_ai():
     """Checks that the tutor model answers (cached for 10 minutes)."""
     import time
-    if _ai_check and time.time() - _ai_check["at"] < 600:
+    ttl = 600 if _ai_check.get("result", {}).get("ok") else 30
+    if _ai_check and time.time() - _ai_check["at"] < ttl:
         return _ai_check["result"]
     try:
         out = get_llm().json('Return {"ok": true} as JSON.', temperature=0)
         result = {"ok": bool(out.get("ok")), "model_candidates": candidate_models()}
-    except LLMError as e:
-        result = {"ok": False, "error": str(e)[:300]}
+    except Exception as e:  # never let the health check itself crash
+        result = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
     _ai_check.update(at=time.time(), result=result)
     return result
 
