@@ -35,17 +35,28 @@ function encodeWav(samples) {
   return new Blob([view], { type: 'audio/wav' })
 }
 
-export async function startWavRecording() {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
-  })
+// Must be called directly inside the tap handler (before any await):
+// iPhone only lets audio start from a user gesture, otherwise it records silence.
+export function startWavRecording() {
   const Ctx = window.AudioContext || window.webkitAudioContext
   const ctx = new Ctx()
-  await ctx.resume()
+  const resumed = ctx.resume()
+  return navigator.mediaDevices.getUserMedia({
+    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+  }).then((stream) => resumed.then(() => setup(ctx, stream)))
+    .catch((e) => { ctx.close(); throw e })
+}
+
+function setup(ctx, stream) {
   const source = ctx.createMediaStreamSource(stream)
   const proc = ctx.createScriptProcessor(4096, 1, 1)
   const chunks = []
-  proc.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))
+  let peak = 0
+  proc.onaudioprocess = (e) => {
+    const d = e.inputBuffer.getChannelData(0)
+    for (let i = 0; i < d.length; i += 64) peak = Math.max(peak, Math.abs(d[i]))
+    chunks.push(new Float32Array(d))
+  }
   source.connect(proc)
   proc.connect(ctx.destination)
 
@@ -59,7 +70,7 @@ export async function startWavRecording() {
       const all = new Float32Array(total)
       let o = 0
       for (const c of chunks) { all.set(c, o); o += c.length }
-      return { blob: encodeWav(downsample(all, rate)), seconds: total / rate }
+      return { blob: encodeWav(downsample(all, rate)), seconds: total / rate, peak }
     },
   }
 }

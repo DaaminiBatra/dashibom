@@ -98,6 +98,7 @@ export default function Settings({ onExitDemo }) {
         </div>
       </section>
 
+      <p className="text-xs text-stone">App version {__BUILD__}</p>
       {demo ? (
         <Button variant="quiet" onClick={onExitDemo}>Exit demo</Button>
       ) : (

@@ -3,6 +3,11 @@ import { precacheAndRoute } from 'workbox-precaching'
 
 precacheAndRoute(self.__WB_MANIFEST)
 
+// Take over straight away when a new version is deployed, so the
+// home-screen app never keeps running an old build.
+self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
+
 self.addEventListener('push', (event) => {
   let data = { title: '다시 봄', body: 'A card is ready for review.', url: '/review' }
   try { data = { ...data, ...event.data.json() } } catch { /* plain text push */ }

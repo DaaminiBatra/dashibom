@@ -14,6 +14,7 @@ export default function Capture() {
   const [made, setMade] = useState(null)
   const [recording, setRecording] = useState(false)
   const [channel, setChannel] = useState('phone')
+  const [status, setStatus] = useState('')
   const recRef = useRef(null)
   const timerRef = useRef(null)
 
@@ -40,27 +41,35 @@ export default function Capture() {
     if (!rec) return
     setBusy(true)
     try {
-      const { blob, seconds } = await rec.stop()
-      if (seconds < 0.7) throw new Error('That was too short to hear anything. Hold on a moment longer.')
+      const { blob, seconds, peak } = await rec.stop()
+      if (seconds < 0.7) throw new Error('No sound was captured. Tap the mic, speak, then tap stop.')
+      if (peak < 0.01) throw new Error('The recording was silent. Check that Dashibom has microphone access.')
+      setStatus('Turning your voice into text…')
       const r = await api.transcribe(blob)
       if (!r.text?.trim()) throw new Error('Couldn’t hear any words. Try again a little closer to the phone.')
       setText((t) => (t ? `${t} ${r.text}` : r.text))
       setChannel('voice')
     } catch (err) { setError(err.message) }
+    setStatus('')
     setBusy(false)
   }
 
-  async function toggleRecording() {
-    if (recording) { await finishRecording(); return }
+  function toggleRecording() {
+    if (recording) { finishRecording(); return }
     setError('')
-    try {
-      recRef.current = await startWavRecording()
-      setRecording(true)
-      // Listening switches itself off so it is never left running by accident.
-      timerRef.current = setTimeout(finishRecording, MAX_LISTEN_MIN * 60e3)
-    } catch {
-      setError('Microphone access was blocked. Allow it in Settings, then Safari (or the browser), then Microphone.')
-    }
+    setStatus('Starting the microphone…')
+    startWavRecording()   // no await before this: iPhone needs it inside the tap
+      .then((rec) => {
+        recRef.current = rec
+        setRecording(true)
+        setStatus('')
+        // Listening switches itself off so it is never left running by accident.
+        timerRef.current = setTimeout(finishRecording, MAX_LISTEN_MIN * 60e3)
+      })
+      .catch(() => {
+        setStatus('')
+        setError('Microphone access was blocked. On iPhone: Settings, then Safari, then Microphone, then Allow.')
+      })
   }
 
   return (
@@ -88,6 +97,8 @@ export default function Capture() {
             )}
           </button>
         </div>
+        {status && <p className="text-sm text-jjok" role="status">{status}</p>}
+        <ErrorNote error={error} />
         {recording && (
           <p className="flex items-center gap-2 text-sm" role="status">
             <span className="size-2 animate-pulse rounded-full bg-[#d64561]" />
@@ -110,7 +121,6 @@ export default function Capture() {
           </div>
         </fieldset>
 
-        <ErrorNote error={error} />
         <Button type="submit" className="w-full" disabled={busy || recording || text.trim().length < 2}>
           {busy ? 'Saving…' : 'Make it Korean'}
         </Button>
