@@ -15,6 +15,35 @@ class LLMError(RuntimeError):
     pass
 
 
+# Tried in order. A 404 means the model name was retired, so the next one is tried.
+# "-latest" aliases are kept current by Google, so they survive model retirements.
+FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest"]
+
+
+def candidate_models(preferred: str | None = None) -> list[str]:
+    out = []
+    for m in [preferred or settings.gemini_model, *FALLBACK_MODELS]:
+        if m and m not in out:
+            out.append(m)
+    return out
+
+
+def generate(body: dict, api_key: str, preferred: str | None = None,
+             timeout: float = 40.0) -> dict:
+    """POST generateContent, falling back across model names on 404."""
+    last = None
+    for model in candidate_models(preferred):
+        r = httpx.post(GEMINI_URL.format(model=model), json=body,
+                       headers={"x-goog-api-key": api_key}, timeout=timeout)
+        if r.status_code == 404:
+            last = r
+            continue
+        if r.status_code != 200:
+            raise LLMError(f"Gemini error {r.status_code} ({model}): {r.text[:300]}")
+        return r.json()
+    raise LLMError(f"No available Gemini model (last 404: {last.text[:200] if last else ''})")
+
+
 class GeminiClient:
     def __init__(self, api_key: str | None = None, model: str | None = None,
                  timeout: float = 40.0):
@@ -30,15 +59,20 @@ class GeminiClient:
             "generationConfig": {"responseMimeType": "application/json",
                                  "temperature": temperature},
         }
-        r = httpx.post(GEMINI_URL.format(model=self.model), json=body,
-                       headers={"x-goog-api-key": self.api_key}, timeout=self.timeout)
-        if r.status_code != 200:
-            raise LLMError(f"Gemini error {r.status_code}: {r.text[:300]}")
-        try:
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError) as e:
-            raise LLMError(f"Unexpected Gemini response: {r.text[:300]}") from e
-        return parse_json(text)
+        data = generate(body, self.api_key, self.model, self.timeout)
+        return parse_json(response_text(data))
+
+
+def response_text(data: dict) -> str:
+    """Join the text parts of the first candidate (skipping any 'thought' parts)."""
+    try:
+        parts = data["candidates"][0]["content"]["parts"]
+    except (KeyError, IndexError) as e:
+        raise LLMError(f"Unexpected Gemini response: {str(data)[:300]}") from e
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    if not text.strip():
+        raise LLMError("Gemini returned an empty answer")
+    return text
 
 
 def parse_json(text: str) -> dict:

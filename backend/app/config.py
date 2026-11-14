@@ -19,7 +19,7 @@ class Settings:
     # Secret key: server-side database access. Never sent to the browser.
     supabase_secret_key: str = os.environ.get("SUPABASE_SECRET_KEY", "")
     gemini_api_key: str = os.environ.get("GEMINI_API_KEY", "")
-    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     whisper_model: str = os.environ.get("WHISPER_MODEL", "small")
     vapid_public_key: str = os.environ.get("VAPID_PUBLIC_KEY", "")
     vapid_private_key: str = os.environ.get("VAPID_PRIVATE_KEY", "")

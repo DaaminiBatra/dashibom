@@ -14,10 +14,8 @@ import os
 import tempfile
 from functools import lru_cache
 
-import httpx
-
 from .config import settings
-from .llm import GEMINI_URL
+from .llm import LLMError, generate, response_text
 
 ASR_ENGINE = os.environ.get("ASR_ENGINE", "gemini")
 
@@ -43,14 +41,10 @@ def _gemini_transcribe(audio_bytes: bytes, suffix: str) -> dict:
                          "data": base64.b64encode(audio_bytes).decode()}},
         {"text": TRANSCRIBE_PROMPT}]}],
         "generationConfig": {"temperature": 0}}
-    r = httpx.post(GEMINI_URL.format(model=settings.gemini_model), json=body,
-                   headers={"x-goog-api-key": settings.gemini_api_key}, timeout=60.0)
-    if r.status_code != 200:
-        raise ASRUnavailable(f"Transcription failed ({r.status_code})")
     try:
-        text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except (KeyError, IndexError) as e:
-        raise ASRUnavailable("Transcription returned nothing") from e
+        text = response_text(generate(body, settings.gemini_api_key, timeout=60.0)).strip()
+    except LLMError as e:
+        raise ASRUnavailable(f"Transcription failed: {e}") from e
     return {"text": text, "engine": "gemini"}
 
 

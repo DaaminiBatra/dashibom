@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { POLITENESS, SpeakButton, toWhom } from '../lib/ui.jsx'
 
 // A suggested lesson made from one captured moment.
-export default function LessonCard({ moment, onDecide, busy }) {
+export default function LessonCard({ moment, onDecide, onRetry, busy }) {
   const [showTrace, setShowTrace] = useState(false)
   const L = moment.lesson || {}
   if (moment.status === 'failed') {
@@ -10,6 +10,21 @@ export default function LessonCard({ moment, onDecide, busy }) {
       <article className="rounded-2xl bg-paper p-5 ring-1 ring-line">
         <p className="text-stone">“{moment.text}”</p>
         <p className="mt-2 text-sm">The tutor couldn’t make this one into Korean yet.</p>
+        {L.error && <p className="mt-1 text-xs text-stone">Reason: {L.error.slice(0, 160)}</p>}
+        <div className="mt-4 flex gap-2">
+          {onRetry && (
+            <button disabled={busy} onClick={() => onRetry(moment.id)}
+              className="min-h-11 flex-1 rounded-xl bg-jjok font-medium text-white disabled:opacity-50">
+              Try again
+            </button>
+          )}
+          {onDecide && (
+            <button disabled={busy} onClick={() => onDecide(moment.id, false)}
+              className="min-h-11 rounded-xl px-4 text-stone hover:bg-hanji disabled:opacity-50">
+              Remove
+            </button>
+          )}
+        </div>
       </article>
     )
   }

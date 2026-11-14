@@ -156,3 +156,28 @@ def test_bandit_converges_to_responsive_hour():
 def test_wer():
     assert word_error_rate("main file bhej dungi", "main file bhej dungi") == 0
     assert word_error_rate("a b c d", "a x c") == 0.5
+
+
+def test_gemini_falls_back_when_model_retired(monkeypatch):
+    from app import llm
+
+    calls = []
+
+    class R:
+        def __init__(self, code, data=None):
+            self.status_code, self._d, self.text = code, data, "x"
+
+        def json(self):
+            return self._d
+
+    def fake_post(url, json, headers, timeout):
+        calls.append(url)
+        if "gemini-flash-latest" in url:
+            return R(200, {"candidates": [{"content": {"parts": [
+                {"text": "thinking...", "thought": True}, {"text": '{"ok": true}'}]}}]})
+        return R(404)
+
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    out = llm.GeminiClient(api_key="k", model="gemini-2.5-flash").json("hi")
+    assert out == {"ok": True}
+    assert "gemini-2.5-flash:" in calls[0] and "gemini-flash-latest" in calls[1]

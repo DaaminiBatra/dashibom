@@ -19,7 +19,7 @@ from .auth import current_user, hash_token, new_capture_token, user_from_capture
 from .config import settings
 from .db import DB, eq
 from .lesson import build_lesson
-from .llm import GeminiClient, LLMError
+from .llm import GeminiClient, LLMError, candidate_models
 
 app = FastAPI(title="Dashibom API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
@@ -80,6 +80,24 @@ class SetupIn(BaseModel):
 @app.get("/health")
 def health():
     return {"ok": True, "service": "dashibom"}
+
+
+_ai_check: dict = {}
+
+
+@app.get("/health/ai")
+def health_ai():
+    """Checks that the tutor model answers (cached for 10 minutes)."""
+    import time
+    if _ai_check and time.time() - _ai_check["at"] < 600:
+        return _ai_check["result"]
+    try:
+        out = get_llm().json('Return {"ok": true} as JSON.', temperature=0)
+        result = {"ok": bool(out.get("ok")), "model_candidates": candidate_models()}
+    except LLMError as e:
+        result = {"ok": False, "error": str(e)[:300]}
+    _ai_check.update(at=time.time(), result=result)
+    return result
 
 
 @app.get("/me")
@@ -308,8 +326,10 @@ class DecisionIn(BaseModel):
 def decide(moment_id: str, body: DecisionIn, user_id: str = Depends(current_user),
            db: DB = Depends(get_db)):
     m = db.one("moments", {"id": eq(moment_id), "user_id": eq(user_id)})
-    if not m or m["status"] != "pending":
+    if not m or m["status"] not in ("pending", "failed"):
         raise HTTPException(404, "Moment not found or already decided.")
+    if m["status"] == "failed" and body.approve:
+        raise HTTPException(400, "This moment has no lesson yet. Try again first.")
     status = "approved" if body.approve else "rejected"
     db.update("moments", {"id": eq(moment_id)}, {"status": status,
                                                  "decided_at": now_utc().isoformat()})

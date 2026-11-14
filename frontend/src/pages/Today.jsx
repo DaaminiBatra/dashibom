@@ -19,11 +19,17 @@ export default function Today({ profile }) {
 
   async function load() {
     try {
-      const [d, m] = await Promise.all([api.dueCards(), api.moments('pending')])
-      setDue(d); setMoments(m)
+      const [d, m, f] = await Promise.all([api.dueCards(), api.moments('pending'), api.moments('failed')])
+      setDue(d); setMoments([...f, ...m])
     } catch (e) { setError(e.message) }
   }
   useEffect(() => { load() }, [])
+
+  async function retry(id) {
+    setBusy(true); setError('')
+    try { await api.retryMoment(id); await load() } catch (e) { setError(e.message) }
+    setBusy(false)
+  }
 
   async function decide(id, approve) {
     setBusy(true)
@@ -87,7 +93,7 @@ export default function Today({ profile }) {
         <div className="mt-3 space-y-3">
           {moments === null ? null : moments.length ? (
             moments.slice(0, 5).map((m) => (
-              <LessonCard key={m.id} moment={m} onDecide={decide} busy={busy} />
+              <LessonCard key={m.id} moment={m} onDecide={decide} onRetry={retry} busy={busy} />
             ))
           ) : (
             <p className="text-stone">
