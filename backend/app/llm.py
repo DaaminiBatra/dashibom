@@ -19,7 +19,13 @@ class LLMError(RuntimeError):
 
 # Tried in order. A 404 means the model name was retired, so the next one is tried.
 # "-latest" aliases are kept current by Google, so they survive model retirements.
-FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest"]
+# Order chosen from live measurements on the free tier (Nov 2026): the lite model
+# answered in ~1 s while the bigger models were often overloaded (503) or took 25-40 s.
+# Every lesson is still verified by the agent's checks, so the fast model is safe.
+FALLBACK_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.5-flash"]
+COOLDOWN_SECONDS = 300  # skip a model this long after it was overloaded or timed out
+_cooldown_until: dict[str, float] = {}
+_no_thinking_config: set[str] = set()  # models that rejected the thinking setting
 
 
 def candidate_models(preferred: str | None = None) -> list[str]:
@@ -27,7 +33,14 @@ def candidate_models(preferred: str | None = None) -> list[str]:
     for m in [preferred or settings.gemini_model, *FALLBACK_MODELS]:
         if m and m not in out:
             out.append(m)
-    return out
+    now = time.time()
+    healthy = [m for m in out if _cooldown_until.get(m, 0) <= now]
+    # Models that recently failed go last instead of disappearing.
+    return healthy + [m for m in out if m not in healthy]
+
+
+def _cool_down(model: str) -> None:
+    _cooldown_until[model] = time.time() + COOLDOWN_SECONDS
 
 
 RETRYABLE = {429, 500, 502, 503, 504}
@@ -44,7 +57,7 @@ def _record(model: str, status, started: float) -> None:
 
 
 def generate(body: dict, api_key: str, preferred: str | None = None,
-             timeout: float = 25.0, rounds: int = 2) -> dict:
+             timeout: float = 20.0, rounds: int = 2) -> dict:
     """POST generateContent with fallbacks.
 
     * 404 (model retired)            -> try the next model name
@@ -58,26 +71,33 @@ def generate(body: dict, api_key: str, preferred: str | None = None,
             time.sleep(2.0 * attempt)
         for model in candidate_models(preferred):
             started = time.perf_counter()
+            send = body
+            if model in _no_thinking_config and "thinkingConfig" in body.get("generationConfig", {}):
+                send = {**body, "generationConfig": {k: v for k, v in body["generationConfig"].items()
+                                                     if k != "thinkingConfig"}}
             try:
-                r = httpx.post(GEMINI_URL.format(model=model), json=body,
+                r = httpx.post(GEMINI_URL.format(model=model), json=send,
                                headers={"x-goog-api-key": api_key}, timeout=timeout)
             except httpx.HTTPError as e:
                 _record(model, type(e).__name__, started)
+                _cool_down(model)
                 errors.append(f"{model}: {type(e).__name__}")
                 continue
             _record(model, r.status_code, started)
             if r.status_code == 200:
                 return r.json()
             if r.status_code == 400 and "thinking" in r.text.lower() and \
-                    "thinkingConfig" in body.get("generationConfig", {}):
-                # This model doesn't accept the thinking setting: drop it and retry.
-                body = {**body, "generationConfig": {
+                    "thinkingConfig" in send.get("generationConfig", {}):
+                # This model doesn't accept the thinking setting: drop it, remember, retry.
+                _no_thinking_config.add(model)
+                send = {**body, "generationConfig": {
                     k: v for k, v in body["generationConfig"].items() if k != "thinkingConfig"}}
-                r = httpx.post(GEMINI_URL.format(model=model), json=body,
+                r = httpx.post(GEMINI_URL.format(model=model), json=send,
                                headers={"x-goog-api-key": api_key}, timeout=timeout)
                 if r.status_code == 200:
                     return r.json()
             if r.status_code == 404 or r.status_code in RETRYABLE:
+                _cool_down(model)
                 errors.append(f"{model}: {r.status_code}")
                 continue
             raise LLMError(f"Gemini error {r.status_code} ({model}): {r.text[:300]}")
@@ -86,7 +106,7 @@ def generate(body: dict, api_key: str, preferred: str | None = None,
 
 class GeminiClient:
     def __init__(self, api_key: str | None = None, model: str | None = None,
-                 timeout: float = 25.0):
+                 timeout: float = 20.0):
         self.api_key = api_key or settings.gemini_api_key
         self.model = model or settings.gemini_model
         self.timeout = timeout
