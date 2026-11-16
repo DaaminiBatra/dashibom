@@ -111,6 +111,19 @@ export default function Progress() {
         ]}
       />
 
+      {s.speaking?.available && (s.speaking.say.n > 0 || s.speaking.free.n > 0) && (
+        <Compare
+          title="Speaking"
+          explain="Average score of your first 10 tries vs your latest 10."
+          rows={[
+            { label: 'Say it back, first tries', value: s.speaking.say.first_avg != null ? s.speaking.say.first_avg / 100 : null, n: s.speaking.say.n, color: 'bg-stone' },
+            { label: 'Say it back, recent', value: s.speaking.say.recent_avg != null ? s.speaking.say.recent_avg / 100 : null, color: 'bg-jjok' },
+            { label: 'Your own Korean, first tries', value: s.speaking.free.first_avg != null ? s.speaking.free.first_avg / 100 : null, n: s.speaking.free.n, color: 'bg-stone' },
+            { label: 'Your own Korean, recent', value: s.speaking.free.recent_avg != null ? s.speaking.free.recent_avg / 100 : null, color: 'bg-jjok' },
+          ]}
+        />
+      )}
+
       {s.rust_check && (
         <section className="rounded-2xl bg-paper p-5 ring-1 ring-line">
           <h2 className="mb-4 font-semibold">Rust check</h2>

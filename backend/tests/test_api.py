@@ -166,7 +166,7 @@ def test_transcribe_runs_and_reports(client, monkeypatch):
     from app import asr
     seen = {}
 
-    def fake(data, suffix=".webm"):
+    def fake(data, suffix=".webm", language=None):
         seen["suffix"], seen["n"] = suffix, len(data)
         return {"text": "kal meeting hai", "engine": "gemini"}
 
@@ -174,3 +174,34 @@ def test_transcribe_runs_and_reports(client, monkeypatch):
     r = client.post("/transcribe", files={"audio": ("note.wav", b"RIFF0000WAVE", "audio/wav")})
     assert r.status_code == 200 and r.json()["text"] == "kal meeting hai"
     assert seen == {"suffix": ".wav", "n": 12}
+
+
+def test_say_it_back_scores_and_saves(client):
+    r = client.post("/speak/score", json={"target": "밥 먹었어?", "heard": "밥 목었어"})
+    assert r.status_code == 200
+    body = r.json()
+    assert 60 < body["score"] < 100 and body["hints"]
+    assert client.db.tables["speech_attempts"][0]["mode"] == "say"
+    assert client.post("/speak/score", json={"target": "hello", "heard": "x"}).status_code == 400
+
+
+def test_free_check_adds_politeness_error_and_fixes_correction(client):
+    client.post("/me/setup", json={"completed_level": 4, "consent": True})
+    first = {"understood_as": "I want to eat spicy food.", "is_correct": True,
+             "corrected": "매운 음식 먹고 싶어.", "natural": "매운 거 먹고 싶어.",
+             "errors": [], "praise": "Good word order", "score": 95}
+    fixed = {**first, "corrected": "매운 음식 먹고 싶습니다.", "natural": "매운 음식을 먹고 싶습니다."}
+    client.llm_holder["llm"] = ScriptedLLM([first, fixed])
+    r = client.post("/speak/check", json={"korean": "매운 음식 먹고 싶어", "relationship": "manager",
+                                          "meaning": "I want spicy food"}).json()
+    assert r["your_politeness"] == "casual" and r["target_politeness"] == "formal"
+    assert any(e["type"] == "politeness" for e in r["errors"])  # checker added it
+    assert r["score"] <= 80 and not r["is_correct"]
+    assert r["corrected"].endswith("습니다.")  # agent fixed the LLM's correction
+    assert len(r["agent_trace"]) == 2
+    stats = client.get("/stats").json()["speaking"]
+    assert stats["free"]["n"] == 1
+
+
+def test_free_check_rejects_non_korean(client):
+    assert client.post("/speak/check", json={"korean": "hello"}).status_code == 400

@@ -35,6 +35,8 @@ can't judge after a gap. And with a full-time job, study has to fit into metro r
 | Lesson agent | `lesson.py` | LLM draft → tool checks (MeCab-ko speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
 | Moment ranker | `ranker.py` | Heuristic → logistic regression on the learner's approve/skip decisions | Precision of top-ranked moments, heuristic vs learned |
 | Reminder timing | `bandit.py` | Thompson sampling over hours of the day | Open-within-an-hour rate, bandit days vs fixed-schedule days (alternating) |
+| Say it back | `korean_speech.py` | Korean ASR (Whisper, mistakes kept) → syllable alignment by weighted edit distance with jamo-level costs (plain/tense/aspirated families, merged ㅐ/ㅔ) → score + targeted hints | Correlation of scores with a Korean speaker's ratings on a sample; score trend over time |
+| Try it in Korean | `speech_check.py` | LLM correction + tool verification: analyser checks the learner's speech level (adds missed politeness errors) and the correction's speech level (sends back once if wrong) | Agreement with a Korean speaker on error labels; how often the verifier caught the LLM |
 | Speech-to-text | `asr.py` | Whisper Large v3 Turbo on Groq (fast, per-second billing) with Gemini as fallback; Whisper (and a LoRA fine-tune on own Hinglish notes) evaluated offline on Kaggle | Word error rate: Apple dictation vs Gemini vs Whisper vs fine-tuned Whisper |
 
 ## The study: does your own life help you remember?
@@ -70,3 +72,9 @@ The free Render tier has 512 MB of memory. The Kiwi analyser needs ~450 MB, so t
 uses MeCab-ko (~30 MB) and falls back to Kiwi only where memory allows
 (`KOREAN_ANALYZER=kiwi`). Both produce Sejong-style tags (EF, EP, NNG, VV...), so the checks
 are identical.
+
+## Speaking practice: honest limits
+
+The "say it back" score measures intelligibility: whether a speech recogniser heard the
+intended syllables. It is not an accent score, and recognisers sometimes autocorrect small
+slips. The recogniser is never told the target sentence, so it cannot be biased toward it.

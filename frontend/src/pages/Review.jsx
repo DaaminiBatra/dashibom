@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api.js'
 import { ErrorNote, SpeakButton, timeAgo, toWhom } from '../lib/ui.jsx'
+import SayItBack from '../components/SayItBack.jsx'
 
 const GRADES = [
   { g: 1, label: 'Forgot', tone: 'bg-bunhong-soft' },
@@ -87,6 +88,9 @@ export default function Review() {
               </ul>
             )}
             {x.mnemonic && <p className="rounded-xl bg-yeondu-soft px-3 py-2 text-sm">{x.mnemonic}</p>}
+            {x.kind !== 'grammar' && /[가-힣]/.test(card.front) && (
+              <SayItBack key={card.id} target={card.front} cardId={card.id} />
+            )}
             {x.context && (
               <blockquote className="border-l-2 border-bunhong pl-3 text-sm text-stone">
                 You said “{x.context}”, {timeAgo(x.captured_at)}

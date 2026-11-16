@@ -48,11 +48,15 @@ const realApi = {
   moment: (id) => call(`/moments/${id}`),
   decide: (id, approve) => call(`/moments/${id}/decision`, { method: 'POST', body: { approve } }),
   retryMoment: (id) => call(`/moments/${id}/retry`, { method: 'POST' }),
-  transcribe: (blob) => {
+  transcribe: (blob, lang) => {
     const fd = new FormData()
     fd.append('audio', blob, 'note.wav')
-    return call('/transcribe', { method: 'POST', body: fd })
+    return call(`/transcribe${lang ? `?lang=${lang}` : ''}`, { method: 'POST', body: fd })
   },
+  speakScore: (target, heard, card_id) =>
+    call('/speak/score', { method: 'POST', body: { target, heard, card_id: card_id || null } }),
+  speakCheck: (korean, relationship, meaning, input) =>
+    call('/speak/check', { method: 'POST', body: { korean, relationship, meaning, input } }),
   dueCards: () => call('/cards/due?limit=30'),
   review: (id, grade, channel = 'app') =>
     call(`/cards/${id}/review`, { method: 'POST', body: { grade, channel } }),

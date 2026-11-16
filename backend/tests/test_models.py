@@ -244,7 +244,7 @@ def test_groq_transcription_and_fallback(monkeypatch):
     assert sent["data"]["language"] == "ko" and "prompt" not in sent["data"]
 
     monkeypatch.setattr(asr.httpx, "post", lambda *a, **k: R(500, {}))
-    monkeypatch.setattr(asr, "_gemini_transcribe", lambda b, s: {"text": "via gemini"})
+    monkeypatch.setattr(asr, "_gemini_transcribe", lambda b, s, l=None: {"text": "via gemini"})
     assert asr.transcribe(b"RIFF", ".wav")["text"] == "via gemini"
     object.__setattr__(settings, "groq_api_key", "")
 

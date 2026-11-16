@@ -3,6 +3,7 @@ import { api } from '../lib/api.js'
 import { Button, ErrorNote, RELATIONSHIPS, waitForLesson } from '../lib/ui.jsx'
 import LessonCard from '../components/LessonCard.jsx'
 import { startWavRecording } from '../lib/wavRecorder.js'
+import TryKorean from '../components/TryKorean.jsx'
 
 const MAX_LISTEN_MIN = 3
 
@@ -15,6 +16,7 @@ export default function Capture() {
   const [recording, setRecording] = useState(false)
   const [channel, setChannel] = useState('phone')
   const [status, setStatus] = useState('')
+  const [mode, setMode] = useState('day')
   const recRef = useRef(null)
   const timerRef = useRef(null)
 
@@ -76,8 +78,20 @@ export default function Capture() {
     <div className="space-y-6">
       <header>
         <h1 className="ko text-3xl font-bold text-jjok">기록</h1>
-        <p className="text-stone">Something you said today, in English, Hindi or Hinglish.</p>
+        <div role="tablist" aria-label="What do you want to do?" className="mt-3 grid grid-cols-2 rounded-xl bg-jjok-soft p-1">
+          {[['day', 'From my day'], ['ko', 'Try in Korean']].map(([id, label]) => (
+            <button key={id} role="tab" aria-selected={mode === id} onClick={() => setMode(id)}
+              className={`min-h-10 rounded-lg text-sm font-medium ${mode === id ? 'bg-paper text-jjok shadow-sm' : 'text-stone'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-stone">
+          {mode === 'day' ? 'Something you said today, in English, Hindi or Hinglish.'
+            : 'Say or type something in Korean. The tutor checks it and shows the fix.'}
+        </p>
       </header>
+      {mode === 'ko' ? <TryKorean /> : (<>
 
       <form onSubmit={submit} className="space-y-5">
         <div className="relative">
@@ -132,6 +146,7 @@ export default function Capture() {
           <LessonCard moment={made} />
         </section>
       )}
+      </>)}
     </div>
   )
 }

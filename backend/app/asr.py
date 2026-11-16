@@ -39,13 +39,20 @@ class ASRUnavailable(RuntimeError):
     pass
 
 
-def _gemini_transcribe(audio_bytes: bytes, suffix: str) -> dict:
+KOREAN_PROMPT = (
+    "Transcribe this Korean speech exactly as spoken, in Hangul. The speaker is a learner: "
+    "keep their mistakes, do not correct grammar or pronunciation, do not translate. "
+    "Return only the transcript."
+)
+
+
+def _gemini_transcribe(audio_bytes: bytes, suffix: str, language: str | None = None) -> dict:
     if not settings.gemini_api_key:
         raise ASRUnavailable("Speech-to-text needs GEMINI_API_KEY on the server")
     body = {"contents": [{"role": "user", "parts": [
         {"inline_data": {"mime_type": MIME_BY_SUFFIX.get(suffix, "audio/webm"),
                          "data": base64.b64encode(audio_bytes).decode()}},
-        {"text": TRANSCRIBE_PROMPT}]}],
+        {"text": KOREAN_PROMPT if language == "ko" else TRANSCRIBE_PROMPT}]}],
         "generationConfig": {"temperature": 0}}
     try:
         text = response_text(generate(body, settings.gemini_api_key, timeout=60.0)).strip()
@@ -109,7 +116,7 @@ def transcribe(audio_bytes: bytes, suffix: str = ".webm", language: str | None =
             return _groq_transcribe(audio_bytes, suffix, language)
         except (ASRUnavailable, httpx.HTTPError) as e:
             print(f"[groq] falling back to Gemini: {e}", flush=True)
-    return _gemini_transcribe(audio_bytes, suffix)
+    return _gemini_transcribe(audio_bytes, suffix, language)
 
 
 def word_error_rate(reference: str, hypothesis: str) -> float:

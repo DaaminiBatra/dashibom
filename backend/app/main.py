@@ -14,12 +14,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
-from . import asr, bandit, irt, memory_model, push, ranker, scheduler
+from . import asr, bandit, irt, korean_speech, memory_model, push, ranker, scheduler
 from . import korean_nlp as nlp
 from .auth import current_user, hash_token, new_capture_token, user_from_capture_token
 from .config import settings
 from .db import DB, eq
 from .lesson import build_lesson
+from .speech_check import check_korean
+from .db import DBError
 from .llm import RECENT_CALLS, GeminiClient, LLMError, candidate_models
 
 app = FastAPI(title="Dashibom API", version="0.1.0")
@@ -132,7 +134,7 @@ def make_capture_token(user_id: str = Depends(current_user), db: DB = Depends(ge
 @app.delete("/me/data")
 def delete_my_data(user_id: str = Depends(current_user), db: DB = Depends(get_db)):
     """Delete everything this learner has stored (moments, cards, reviews...)."""
-    for table in ("reviews", "nudges", "cards", "moments", "rust_responses",
+    for table in ("speech_attempts", "reviews", "nudges", "cards", "moments", "rust_responses",
                   "rust_sessions", "push_subscriptions"):
         db.delete(table, {"user_id": eq(user_id)})
     db.update("profiles", {"id": eq(user_id)}, {"theta": None, "capture_token_hash": None})
@@ -392,7 +394,8 @@ def retry(moment_id: str, tasks: BackgroundTasks, user_id: str = Depends(current
 
 
 @app.post("/transcribe")
-def transcribe(audio: UploadFile = File(...), user_id: str = Depends(current_user)):
+def transcribe(audio: UploadFile = File(...), lang: str | None = None,
+               user_id: str = Depends(current_user)):
     # A plain (non-async) endpoint runs in a worker thread, so a slow transcription
     # never freezes the server or its health check.
     data = audio.file.read()
@@ -400,9 +403,78 @@ def transcribe(audio: UploadFile = File(...), user_id: str = Depends(current_use
         raise HTTPException(413, "Recording too long (max ~10 MB).")
     suffix = "." + (audio.filename or "a.webm").rsplit(".", 1)[-1]
     try:
-        return asr.transcribe(data, suffix=suffix)
+        return asr.transcribe(data, suffix=suffix, language="ko" if lang == "ko" else None)
     except asr.ASRUnavailable as e:
         raise HTTPException(503, str(e))
+
+
+# ---------------------------------------------------------------- speaking practice
+class SayIn(BaseModel):
+    target: str = Field(min_length=1, max_length=300)
+    heard: str = Field(max_length=600)
+    card_id: str | None = None
+
+
+class FreeIn(BaseModel):
+    korean: str = Field(min_length=1, max_length=600)
+    relationship: str = "friend"
+    meaning: str = Field("", max_length=300)
+    input: str = "voice"
+
+
+def _save_attempt(db: DB, row: dict) -> None:
+    try:
+        db.insert("speech_attempts", row)
+    except DBError as e:  # table not created yet: practice still works
+        print(f"[speak] attempt not saved: {e}", flush=True)
+
+
+@app.post("/speak/score")
+def speak_score(body: SayIn, user_id: str = Depends(current_user), db: DB = Depends(get_db)):
+    """Say it back: compare what was heard with the card's Korean."""
+    result = korean_speech.score(body.target, body.heard)
+    if result.get("score") is None:
+        raise HTTPException(400, result.get("error", "Nothing to compare."))
+    _save_attempt(db, {"user_id": user_id, "mode": "say", "input": "voice",
+                       "card_id": body.card_id, "target": body.target, "heard": body.heard,
+                       "score": result["score"], "result": result})
+    return result
+
+
+@app.post("/speak/check")
+def speak_check(body: FreeIn, user_id: str = Depends(current_user), db: DB = Depends(get_db),
+                llm=Depends(get_llm)):
+    """Try it in Korean: correct the learner's own sentence and check its speech level."""
+    if not korean_speech.normalize(body.korean):
+        raise HTTPException(400, "That doesn't contain any Korean yet. Try speaking or typing in Korean.")
+    relationship = body.relationship if body.relationship in RELATIONSHIPS else "friend"
+    level = _level(ensure_profile(db, user_id))
+    try:
+        result = check_korean(body.korean, relationship, body.meaning, level_description(level),
+                              llm, spoken=body.input != "typed")
+    except LLMError as e:
+        raise HTTPException(503, f"The tutor is busy right now. Try again in a minute. ({str(e)[:80]})")
+    _save_attempt(db, {"user_id": user_id, "mode": "free",
+                       "input": "typed" if body.input == "typed" else "voice",
+                       "target": body.meaning or None, "heard": body.korean,
+                       "score": result["score"], "result": result})
+    return result
+
+
+def speaking_stats(db: DB, user_id: str) -> dict:
+    try:
+        rows = db.select("speech_attempts", {"user_id": eq(user_id), "order": "created_at",
+                                             "select": "mode,score,created_at"})
+    except DBError:
+        return {"available": False}
+    out = {"available": True}
+    for mode in ("say", "free"):
+        scores = [r["score"] for r in rows if r["mode"] == mode and r["score"] is not None]
+        first, last = scores[:10], scores[-10:]
+        out[mode] = {"n": len(scores),
+                     "first_avg": round(sum(first) / len(first)) if first else None,
+                     "recent_avg": round(sum(last) / len(last)) if last else None}
+    return out
 
 
 # ---------------------------------------------------------------- reviews
@@ -492,6 +564,7 @@ def stats(user_id: str = Depends(current_user), db: DB = Depends(get_db)):
                                  if n["policy"] == p]) for p in ("bandit", "fixed")},
                    "response_rate_by_hour": bandit.response_rates(hist)},
         "rust_check": rust[0]["result"] if rust else None,
+        "speaking": speaking_stats(db, user_id),
     }
 
 

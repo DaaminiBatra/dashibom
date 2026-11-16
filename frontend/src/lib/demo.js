@@ -133,7 +133,26 @@ export const demoApi = {
     return { status: m.status }
   },
   async retryMoment(id) { return state.moments.find((x) => x.id === id) },
-  async transcribe() { await wait(600); return { text: 'Aaj office mein bahut kaam tha', language: 'hi' } },
+  async transcribe(_blob, lang) {
+    await wait(600)
+    return lang === 'ko' ? { text: '오늘 회의가 정말 길었어' } : { text: 'Aaj office mein bahut kaam tha' }
+  },
+  async speakScore(target) {
+    await wait(300)
+    const t = [...target].filter((c) => c >= '가' && c <= '힣')
+    const alignment = t.map((c, i) => (i === t.length - 1
+      ? { op: 'missing', target: c, heard: '' } : { op: 'match', target: c, heard: c }))
+    return { score: 86, verdict: 'Nearly there', heard: t.slice(0, -1).join(''), alignment,
+             hints: [`“${t[t.length - 1]}” was not heard. Say every syllable, even at the end.`] }
+  },
+  async speakCheck(korean) {
+    await wait(700)
+    return { korean, score: 72, is_correct: false, your_politeness: 'casual', target_politeness: 'polite',
+      understood_as: 'I like spicy food.', corrected: '저는 매운 음식을 좋아해요.',
+      natural: '저는 매운 걸 좋아해요.', praise: 'Good choice of 좋아하다.',
+      errors: [{ type: 'particle', wrong: '음식', fix: '음식을', why: 'The thing you like takes the object marker 을.' },
+               { type: 'politeness', wrong: 'Casual (반말)', fix: 'Polite (해요체)', why: 'Use the polite form with a colleague.' }] }
+  },
   async dueCards() { return state.cards.filter((c) => new Date(c.due_at) <= new Date()) },
   async review(id, grade) {
     const c = state.cards.find((x) => x.id === id)
@@ -157,6 +176,8 @@ export const demoApi = {
       nudges: { sent: 30, response_rate_by_policy: { bandit: { n: 15, recall_rate: 0.6 },
                                                      fixed: { n: 15, recall_rate: 0.33 } },
                 response_rate_by_hour: {} },
+      speaking: { available: true, say: { n: 34, first_avg: 64, recent_avg: 83 },
+                  free: { n: 12, first_avg: 58, recent_avg: 74 } },
       rust_check: { by_level: { 1: { name: 'Sejong Korean 1', estimated_retained: 0.95 },
         2: { name: 'Sejong Korean 2', estimated_retained: 0.86 }, 3: { name: 'Sejong Korean 3', estimated_retained: 0.68 },
         4: { name: 'Sejong Korean 4', estimated_retained: 0.47 }, 5: { name: 'Intermediate', estimated_retained: 0.22 } } },
