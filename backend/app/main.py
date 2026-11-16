@@ -403,7 +403,10 @@ def transcribe(audio: UploadFile = File(...), lang: str | None = None,
         raise HTTPException(413, "Recording too long (max ~10 MB).")
     suffix = "." + (audio.filename or "a.webm").rsplit(".", 1)[-1]
     try:
-        return asr.transcribe(data, suffix=suffix, language="ko" if lang == "ko" else None)
+        out = asr.transcribe(data, suffix=suffix, language="ko" if lang == "ko" else None)
+        if lang == "ko" and out.get("text") and not korean_speech.normalize(out["text"]):
+            raise HTTPException(422, "That didn’t come through as Korean. Try again, speaking a little slower.")
+        return out
     except asr.ASRUnavailable as e:
         raise HTTPException(503, str(e))
 

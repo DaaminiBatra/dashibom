@@ -103,8 +103,14 @@ def _groq_transcribe(audio_bytes: bytes, suffix: str, language: str | None = Non
     if r.status_code != 200:
         raise ASRUnavailable(f"Groq transcription failed ({r.status_code}): {r.text[:200]}")
     body = r.json()
+    detected = str(body.get("language") or "").lower()
+    if not language and detected in ("korean", "ko"):
+        # They spoke Korean in English/Hinglish mode: transcribe again in Korean,
+        # otherwise the Hinglish hint makes Whisper write Korean in Roman letters.
+        out = _groq_transcribe(audio_bytes, suffix, "ko")
+        return {**out, "language": "ko", "switched_to_korean": True}
     return {"text": (body.get("text") or "").strip(), "engine": "groq-whisper",
-            "language": body.get("language"), "ms": ms}
+            "language": "ko" if detected in ("korean", "ko") else detected, "ms": ms}
 
 
 def transcribe(audio_bytes: bytes, suffix: str = ".webm", language: str | None = None) -> dict:

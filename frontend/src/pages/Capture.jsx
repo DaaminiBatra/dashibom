@@ -17,6 +17,7 @@ export default function Capture() {
   const [channel, setChannel] = useState('phone')
   const [status, setStatus] = useState('')
   const [mode, setMode] = useState('day')
+  const [koSeed, setKoSeed] = useState('')
   const recRef = useRef(null)
   const timerRef = useRef(null)
 
@@ -49,6 +50,12 @@ export default function Capture() {
       setStatus('Turning your voice into text…')
       const r = await api.transcribe(blob)
       if (!r.text?.trim()) throw new Error('Couldn’t hear any words. Try again a little closer to the phone.')
+      if (r.language === 'ko') {
+        // They spoke Korean: that belongs in "Try in Korean", where it gets checked.
+        setKoSeed(r.text); setMode('ko'); setStatus('')
+        setBusy(false)
+        return
+      }
       setText((t) => (t ? `${t} ${r.text}` : r.text))
       setChannel('voice')
     } catch (err) { setError(err.message) }
@@ -91,7 +98,7 @@ export default function Capture() {
             : 'Say or type something in Korean. The tutor checks it and shows the fix.'}
         </p>
       </header>
-      {mode === 'ko' ? <TryKorean /> : (<>
+      {mode === 'ko' ? <TryKorean key={koSeed} initial={koSeed} /> : (<>
 
       <form onSubmit={submit} className="space-y-5">
         <div className="relative">

@@ -74,6 +74,12 @@ export default function Review() {
           <SpeakButton text={card.front} />
         </div>
 
+        {x.kind !== 'grammar' && /[가-힣]/.test(card.front) && (
+          <div className="mt-5">
+            <SayItBack key={card.id} target={card.front} cardId={card.id} />
+          </div>
+        )}
+
         {shown ? (
           <div className="reveal mt-6 space-y-4 border-t border-line pt-6">
             <p className="text-xl">{card.back}</p>
@@ -88,9 +94,6 @@ export default function Review() {
               </ul>
             )}
             {x.mnemonic && <p className="rounded-xl bg-yeondu-soft px-3 py-2 text-sm">{x.mnemonic}</p>}
-            {x.kind !== 'grammar' && /[가-힣]/.test(card.front) && (
-              <SayItBack key={card.id} target={card.front} cardId={card.id} />
-            )}
             {x.context && (
               <blockquote className="border-l-2 border-bunhong pl-3 text-sm text-stone">
                 You said “{x.context}”, {timeAgo(x.captured_at)}

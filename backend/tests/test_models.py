@@ -277,3 +277,28 @@ def test_gemini_billing_error_falls_back_to_groq(monkeypatch):
     assert all(llm._cooldown_until.get(m, 0) > 0 for m in llm.candidate_models())
     object.__setattr__(settings, "groq_api_key", "")
     llm._cooldown_until.clear()
+
+
+
+def test_korean_spoken_in_hinglish_mode_is_retranscribed(monkeypatch):
+    from app import asr
+    from app.config import settings
+    monkeypatch.setattr(asr, "ASR_ENGINE", "auto")
+    object.__setattr__(settings, "groq_api_key", "gsk_test")
+
+    class R:
+        def __init__(self, body):
+            self.status_code, self._b, self.text = 200, body, ""
+
+        def json(self):
+            return self._b
+
+    def fake(url, headers, data, files, timeout):
+        if data.get("language") == "ko":
+            return R({"text": "오늘 회의가 길었어요", "language": "korean"})
+        return R({"text": "oneul hoeuiga gireosseoyo", "language": "korean"})
+
+    monkeypatch.setattr(asr.httpx, "post", fake)
+    out = asr.transcribe(b"RIFF", ".wav")
+    assert out["text"] == "오늘 회의가 길었어요" and out["switched_to_korean"]
+    object.__setattr__(settings, "groq_api_key", "")

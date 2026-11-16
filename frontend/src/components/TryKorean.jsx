@@ -7,11 +7,11 @@ const TYPE_LABEL = { grammar: 'Grammar', particle: 'Particle', word: 'Word choic
                      politeness: 'Politeness', meaning: 'Meaning' }
 
 // "Try it in Korean": say or type your own Korean, get it checked and corrected.
-export default function TryKorean() {
-  const [korean, setKorean] = useState('')
+export default function TryKorean({ initial = '' }) {
+  const [korean, setKorean] = useState(initial)
   const [meaning, setMeaning] = useState('')
   const [rel, setRel] = useState('friend')
-  const [input, setInput] = useState('typed')
+  const [input, setInput] = useState(initial ? 'voice' : 'typed')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
@@ -33,7 +33,10 @@ export default function TryKorean() {
       <form onSubmit={check} className="space-y-5">
         <div>
           <label className="font-medium" htmlFor="ko-input">Your Korean</label>
-          <p className="text-sm text-stone">Say it with the mic or type it. Mistakes are fine; that’s the point.</p>
+          <p className="text-sm text-stone">
+            {initial ? 'That sounded like Korean, so it’s here to be checked.'
+              : 'Say it with the mic or type it. Mistakes are fine; that’s the point.'}
+          </p>
           <div className="relative mt-2">
             <textarea id="ko-input" value={korean} rows={3} maxLength={600}
               onChange={(e) => { setKorean(e.target.value); setInput('typed') }}
