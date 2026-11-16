@@ -11,13 +11,19 @@ from __future__ import annotations
 
 import base64
 import os
+import time
 import tempfile
 from functools import lru_cache
+
+import httpx
 
 from .config import settings
 from .llm import LLMError, generate, response_text
 
-ASR_ENGINE = os.environ.get("ASR_ENGINE", "gemini")
+ASR_ENGINE = os.environ.get("ASR_ENGINE", "auto")  # auto = Groq if keyed, else Gemini
+GROQ_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
+# A short example in the target style nudges Whisper to write Hindi in Roman letters.
+HINGLISH_PROMPT = "Haan, aaj office mein meeting thi. I'll send the file after lunch, theek hai?"
 
 MIME_BY_SUFFIX = {".webm": "audio/webm", ".mp4": "audio/mp4", ".m4a": "audio/mp4",
                   ".wav": "audio/wav", ".mp3": "audio/mp3", ".ogg": "audio/ogg"}
@@ -72,9 +78,37 @@ def _whisper_transcribe(audio_bytes: bytes, suffix: str) -> dict:
             pass
 
 
-def transcribe(audio_bytes: bytes, suffix: str = ".webm") -> dict:
+def _groq_transcribe(audio_bytes: bytes, suffix: str, language: str | None = None) -> dict:
+    """Whisper Large v3 Turbo on Groq: very fast, billed per second of audio."""
+    data = {"model": settings.groq_asr_model, "response_format": "verbose_json",
+            "temperature": "0"}
+    if language:
+        data["language"] = language
+    else:
+        data["prompt"] = HINGLISH_PROMPT
+    started = time.perf_counter()
+    r = httpx.post(GROQ_URL, headers={"Authorization": f"Bearer {settings.groq_api_key}"},
+                   data=data, files={"file": (f"note{suffix}", audio_bytes,
+                                              MIME_BY_SUFFIX.get(suffix, "audio/wav"))},
+                   timeout=30.0)
+    ms = round((time.perf_counter() - started) * 1000)
+    print(f"[groq] {settings.groq_asr_model} -> {r.status_code} in {ms} ms", flush=True)
+    if r.status_code != 200:
+        raise ASRUnavailable(f"Groq transcription failed ({r.status_code}): {r.text[:200]}")
+    body = r.json()
+    return {"text": (body.get("text") or "").strip(), "engine": "groq-whisper",
+            "language": body.get("language"), "ms": ms}
+
+
+def transcribe(audio_bytes: bytes, suffix: str = ".webm", language: str | None = None) -> dict:
+    """language=None: English/Hindi/Hinglish voice notes. language="ko": Korean speech."""
     if ASR_ENGINE == "whisper":
         return _whisper_transcribe(audio_bytes, suffix)
+    if ASR_ENGINE in ("auto", "groq") and settings.groq_api_key:
+        try:
+            return _groq_transcribe(audio_bytes, suffix, language)
+        except (ASRUnavailable, httpx.HTTPError) as e:
+            print(f"[groq] falling back to Gemini: {e}", flush=True)
     return _gemini_transcribe(audio_bytes, suffix)
 
 

@@ -35,7 +35,7 @@ can't judge after a gap. And with a full-time job, study has to fit into metro r
 | Lesson agent | `lesson.py` | LLM draft → tool checks (MeCab-ko speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
 | Moment ranker | `ranker.py` | Heuristic → logistic regression on the learner's approve/skip decisions | Precision of top-ranked moments, heuristic vs learned |
 | Reminder timing | `bandit.py` | Thompson sampling over hours of the day | Open-within-an-hour rate, bandit days vs fixed-schedule days (alternating) |
-| Speech-to-text | `asr.py` | Gemini transcription on the free server; Whisper (and a LoRA fine-tune on own Hinglish notes) evaluated offline on Kaggle | Word error rate: Apple dictation vs Gemini vs Whisper vs fine-tuned Whisper |
+| Speech-to-text | `asr.py` | Whisper Large v3 Turbo on Groq (fast, per-second billing) with Gemini as fallback; Whisper (and a LoRA fine-tune on own Hinglish notes) evaluated offline on Kaggle | Word error rate: Apple dictation vs Gemini vs Whisper vs fine-tuned Whisper |
 
 ## The study: does your own life help you remember?
 

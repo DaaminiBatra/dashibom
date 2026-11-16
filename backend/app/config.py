@@ -20,6 +20,8 @@ class Settings:
     supabase_secret_key: str = os.environ.get("SUPABASE_SECRET_KEY", "")
     gemini_api_key: str = os.environ.get("GEMINI_API_KEY", "")
     gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+    groq_api_key: str = os.environ.get("GROQ_API_KEY", "")
+    groq_asr_model: str = os.environ.get("GROQ_ASR_MODEL", "whisper-large-v3-turbo")
     whisper_model: str = os.environ.get("WHISPER_MODEL", "small")
     vapid_public_key: str = os.environ.get("VAPID_PUBLIC_KEY", "")
     vapid_private_key: str = os.environ.get("VAPID_PRIVATE_KEY", "")

@@ -94,7 +94,8 @@ def health_ai():
         return {**_ai_check["result"], "recent_calls": list(RECENT_CALLS)[-12:]}
     try:
         out = get_llm().json('Return {"ok": true} as JSON.', temperature=0)
-        result = {"ok": bool(out.get("ok")), "model_candidates": candidate_models()}
+        result = {"ok": bool(out.get("ok")), "model_candidates": candidate_models(),
+                  "speech_to_text": "groq-whisper" if settings.groq_api_key else "gemini"}
     except Exception as e:  # never let the health check itself crash
         result = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
     _ai_check.update(at=time.time(), result=result)

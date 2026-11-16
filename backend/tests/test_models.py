@@ -214,3 +214,36 @@ def test_gemini_skips_overloaded_model(monkeypatch):
     import pytest
     with pytest.raises(llm.LLMError, match="busy"):
         llm.GeminiClient(api_key="k").json("hi")
+
+
+def test_groq_transcription_and_fallback(monkeypatch):
+    from app import asr
+    from app.config import settings
+    monkeypatch.setattr(asr, "ASR_ENGINE", "auto")
+    object.__setattr__(settings, "groq_api_key", "gsk_test")
+
+    class R:
+        def __init__(self, code, body):
+            self.status_code, self._b, self.text = code, body, "x"
+
+        def json(self):
+            return self._b
+
+    sent = {}
+
+    def ok(url, headers, data, files, timeout):
+        sent.update(url=url, data=data)
+        return R(200, {"text": " kal meeting hai ", "language": "hindi"})
+
+    monkeypatch.setattr(asr.httpx, "post", ok)
+    out = asr.transcribe(b"RIFF", ".wav")
+    assert out["text"] == "kal meeting hai" and out["engine"] == "groq-whisper"
+    assert "prompt" in sent["data"] and "groq.com" in sent["url"]
+
+    asr.transcribe(b"RIFF", ".wav", language="ko")
+    assert sent["data"]["language"] == "ko" and "prompt" not in sent["data"]
+
+    monkeypatch.setattr(asr.httpx, "post", lambda *a, **k: R(500, {}))
+    monkeypatch.setattr(asr, "_gemini_transcribe", lambda b, s: {"text": "via gemini"})
+    assert asr.transcribe(b"RIFF", ".wav")["text"] == "via gemini"
+    object.__setattr__(settings, "groq_api_key", "")
