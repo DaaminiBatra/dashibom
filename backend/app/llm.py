@@ -100,8 +100,49 @@ def generate(body: dict, api_key: str, preferred: str | None = None,
                 _cool_down(model)
                 errors.append(f"{model}: {r.status_code}")
                 continue
+            if r.status_code in (402, 403):
+                # Billing/permission problem: the same for every Gemini model, so stop now
+                # and pause Gemini so the next requests go straight to the backup provider.
+                for m in candidate_models(preferred):
+                    _cool_down(m)
+                raise LLMError(f"Gemini billing/permission error {r.status_code}: {r.text[:200]}")
             raise LLMError(f"Gemini error {r.status_code} ({model}): {r.text[:300]}")
     raise LLMError("The AI tutor is busy right now (" + ", ".join(errors[-4:]) + "). Try again in a minute.")
+
+
+GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+
+
+def groq_json(prompt: str, temperature: float = 0.4, timeout: float = 30.0) -> dict:
+    """Backup provider: open models on Groq, JSON mode."""
+    if not settings.groq_api_key:
+        raise LLMError("No backup AI provider configured (GROQ_API_KEY)")
+    errors = []
+    for model in GROQ_MODELS:
+        started = time.perf_counter()
+        try:
+            r = httpx.post(GROQ_CHAT_URL, headers={"Authorization": f"Bearer {settings.groq_api_key}"},
+                           json={"model": model, "temperature": temperature,
+                                 "response_format": {"type": "json_object"},
+                                 "reasoning_effort": "low",
+                                 "messages": [
+                                     {"role": "system", "content": "Reply with one JSON object only."},
+                                     {"role": "user", "content": prompt}]},
+                           timeout=timeout)
+        except httpx.HTTPError as e:
+            _record(f"groq:{model}", type(e).__name__, started)
+            errors.append(f"{model}: {type(e).__name__}")
+            continue
+        _record(f"groq:{model}", r.status_code, started)
+        if r.status_code == 200:
+            try:
+                return parse_json(r.json()["choices"][0]["message"]["content"] or "")
+            except (KeyError, IndexError, LLMError) as e:
+                errors.append(f"{model}: bad output")
+                continue
+        errors.append(f"{model}: {r.status_code}")
+    raise LLMError("Backup AI provider failed (" + ", ".join(errors) + ")")
 
 
 class GeminiClient:
@@ -113,7 +154,7 @@ class GeminiClient:
 
     def json(self, prompt: str, temperature: float = 0.4) -> dict:
         if not self.api_key:
-            raise LLMError("GEMINI_API_KEY is not set")
+            return groq_json(prompt, temperature)
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json",
@@ -121,8 +162,18 @@ class GeminiClient:
                                  # Short tasks: little "thinking" = much faster answers.
                                  "thinkingConfig": {"thinkingLevel": "low"}},
         }
-        data = generate(body, self.api_key, self.model, self.timeout)
-        return parse_json(response_text(data))
+        all_paused = all(_cooldown_until.get(m, 0) > time.time()
+                         for m in candidate_models(self.model))
+        if all_paused and settings.groq_api_key:
+            return groq_json(prompt, temperature)  # skip Gemini while it's down
+        try:
+            data = generate(body, self.api_key, self.model, self.timeout)
+            return parse_json(response_text(data))
+        except LLMError as gemini_error:
+            if not settings.groq_api_key:
+                raise
+            print(f"[llm] Gemini unavailable, using Groq: {str(gemini_error)[:120]}", flush=True)
+            return groq_json(prompt, temperature)
 
 
 def response_text(data: dict) -> str:

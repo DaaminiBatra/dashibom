@@ -247,3 +247,33 @@ def test_groq_transcription_and_fallback(monkeypatch):
     monkeypatch.setattr(asr, "_gemini_transcribe", lambda b, s: {"text": "via gemini"})
     assert asr.transcribe(b"RIFF", ".wav")["text"] == "via gemini"
     object.__setattr__(settings, "groq_api_key", "")
+
+
+def test_gemini_billing_error_falls_back_to_groq(monkeypatch):
+    from app import llm
+    from app.config import settings
+    llm._cooldown_until.clear()
+    object.__setattr__(settings, "groq_api_key", "gsk_test")
+
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self._b, self.text = code, body, "credits depleted"
+
+        def json(self):
+            return self._b
+
+    urls = []
+
+    def fake_post(url, json=None, headers=None, timeout=None, **k):
+        urls.append(url)
+        if "googleapis" in url:
+            return R(402)
+        return R(200, {"choices": [{"message": {"content": '{"korean": "안녕"}'}}]})
+
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    assert llm.GeminiClient(api_key="k").json("hi") == {"korean": "안녕"}
+    assert sum("googleapis" in u for u in urls) == 1  # stopped after the first 402
+    # Gemini is now paused, so it is tried last next time
+    assert all(llm._cooldown_until.get(m, 0) > 0 for m in llm.candidate_models())
+    object.__setattr__(settings, "groq_api_key", "")
+    llm._cooldown_until.clear()
