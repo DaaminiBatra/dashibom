@@ -213,3 +213,19 @@ def test_relationship_labels_from_shortcut():
     assert main.normalize_relationship("Myself") == "self"
     assert main.normalize_relationship(" Manager ") == "manager"
     assert main.normalize_relationship(None) == "friend"
+
+
+def test_agent_keeps_meaning_and_best_attempt():
+    # first draft right level; later drafts drift: the first must be kept
+    llm = ScriptedLLM([draft("아버지가 매일 신문을 읽어.", "My father reads the newspaper every day."),
+                       draft("아빠가 책 읽어", "Dad reads a book."),
+                       draft("아빠가 책 읽어요", "Dad reads a book.")])
+    L = lesson.build_lesson("My father reads newspaper every day", "friend", set(), "x", llm)
+    assert L.korean == "아버지가 매일 신문을 읽어." and L.chosen_step == 0
+    assert L.politeness == "casual"
+
+
+def test_casual_without_full_stop_detected():
+    assert detect_politeness("아빠가 책 읽어") == "casual"
+    assert detect_politeness("매운 음식 먹고 싶어") == "casual"
+    assert detect_politeness("오늘 회의가 길었어요") == "polite"

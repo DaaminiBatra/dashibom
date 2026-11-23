@@ -96,8 +96,22 @@ def content_lemmas(text: str) -> list[str]:
     return [t.lemma for t in tokenize(text) if t.tag in CONTENT_TAGS]
 
 
+def _with_final_punctuation(text: str) -> str:
+    """Analysers read a sentence-final ending as a connector if the sentence
+    has no full stop (읽어 -> EC instead of EF), so add one when it's missing."""
+    t = text.strip()
+    return t if not t or t[-1] in ".?!。…~" else t + "."
+
+
 def final_endings(text: str) -> list[str]:
-    return [t.form for t in tokenize(text) if t.tag == "EF"]
+    toks = tokenize(_with_final_punctuation(text))
+    endings = [t.form for t in toks if t.tag == "EF"]
+    if not endings:
+        # Fallback: the last ending of the sentence, whatever it was tagged.
+        tail = [t for t in toks if not t.tag.startswith("S")]
+        if tail and tail[-1].tag.startswith("E"):
+            endings = [tail[-1].form]
+    return endings
 
 
 def detect_politeness(text: str) -> str | None:

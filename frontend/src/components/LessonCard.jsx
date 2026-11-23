@@ -78,8 +78,9 @@ export default function LessonCard({ moment, onDecide, onRetry, busy }) {
           {showTrace && (
             <ol className="mt-2 space-y-2 text-sm">
               {trace.map((t) => (
-                <li key={t.step} className="rounded-lg bg-hanji p-2">
+                <li key={t.step} className={`rounded-lg p-2 ${t.step === (L.chosen_step ?? trace.length - 1) ? 'bg-yeondu-soft' : 'bg-hanji'}`}>
                   <span className="ko">{t.korean}</span>
+                  {t.step === (L.chosen_step ?? trace.length - 1) && <span className="ml-2 text-xs text-jjok">chosen</span>}
                   <span className="block text-stone">
                     {t.problems.length ? t.problems.join(' ') : 'Passed all checks.'}
                   </span>

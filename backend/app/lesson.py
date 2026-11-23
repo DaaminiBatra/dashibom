@@ -21,7 +21,10 @@ from typing import Callable, Protocol
 from . import korean_nlp as nlp
 
 MAX_REVISIONS = 2
-MAX_NEW_WORDS = 2
+# A soft budget: only very word-heavy sentences are sent back. The analyser's
+# "known words" list is small (the rust-check bank + your cards), so common words
+# it hasn't seen yet must never force the tutor to change your meaning.
+MAX_NEW_WORDS = 4
 
 
 class JSONModel(Protocol):
@@ -48,6 +51,7 @@ class Lesson:
     note: str
     checks_passed: bool
     agent_trace: list[dict] = field(default_factory=list)
+    chosen_step: int = 0
 
     def to_dict(self) -> dict:
         return self.__dict__.copy()
@@ -76,17 +80,20 @@ Write how they could naturally say it in Korean.
 Rules:
 - Speech level MUST be: {nlp.POLITENESS_LABELS[target]}.
 - Keep it to one or two short sentences.
-- Prefer words the learner already knows. Some known words: {", ".join(known_sample[:60])}.
-- Use at most {MAX_NEW_WORDS} words that are likely new at their level.
+- Keep EXACTLY the learner's meaning: every person, object, time and detail they mentioned.
+- Prefer simple, common words; some words they know: {", ".join(known_sample[:60])}.
+- Never drop or change information just to avoid a new word.
 {LESSON_SCHEMA}"""
 
 
-def revise_prompt(previous: dict, problems: list[str], target: str) -> str:
-    return f"""Your previous Korean version was:
+def revise_prompt(previous: dict, problems: list[str], target: str, moment: str = "") -> str:
+    return f"""The learner originally said: "{moment}"
+Your previous Korean version was:
 {previous.get("korean")}
 It has these problems:
 - """ + "\n- ".join(problems) + f"""
 Rewrite it to fix every problem. Speech level must be {nlp.POLITENESS_LABELS[target]}.
+Keep the full original meaning: do not drop details to avoid new words.
 {LESSON_SCHEMA}"""
 
 
@@ -102,8 +109,8 @@ def check_draft(korean: str, target: str, known_lemmas: set[str],
     new_words = sorted({w for w in lemmas if w not in known_lemmas})
     if len(new_words) > MAX_NEW_WORDS:
         problems.append(
-            f"Too many likely-new words ({', '.join(new_words)}); keep at most "
-            f"{MAX_NEW_WORDS} and replace the rest with simpler common words.")
+            f"Many possibly-new words ({', '.join(new_words)}); where an equally clear, "
+            f"simpler common word exists, use it, but keep every detail of the meaning.")
     if not korean.strip():
         problems.append("The Korean sentence is empty.")
     return problems, detected, new_words
@@ -119,9 +126,11 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
     draft = llm.json(draft_prompt(moment, relationship, target, level_desc, known_sample))
     llm_ms = [round((time.perf_counter() - t0) * 1000)]
 
+    attempts = []  # (draft, problems, detected, new_words)
     for attempt in range(MAX_REVISIONS + 1):
         korean = str(draft.get("korean", ""))
         problems, detected, new_words = check_draft(korean, target, known_lemmas, tools)
+        attempts.append((draft, problems, detected, new_words))
         trace.append({"step": attempt, "action": "draft" if attempt == 0 else "revise",
                       "korean": korean, "detected_politeness": detected,
                       "new_words": new_words, "problems": problems,
@@ -129,9 +138,15 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
         if not problems or attempt == MAX_REVISIONS:
             break
         t0 = time.perf_counter()
-        draft = llm.json(revise_prompt(draft, problems, target), temperature=0.2)
+        draft = llm.json(revise_prompt(draft, problems, target, moment), temperature=0.2)
         llm_ms.append(round((time.perf_counter() - t0) * 1000))
 
+    # Keep the best attempt, not just the last: right speech level first, then fewest
+    # problems, then the EARLIEST (closest to the learner's original meaning).
+    best = min(range(len(attempts)),
+               key=lambda i: (attempts[i][2] != target, len(attempts[i][1]), i))
+    draft, problems, detected, new_words = attempts[best]
+    korean = str(draft.get("korean", ""))
     parts = draft.get("parts")
     parts = [{"korean": str(p.get("korean", "")), "meaning": str(p.get("meaning", ""))}
              for p in parts if isinstance(p, dict)] if isinstance(parts, list) else []
@@ -147,4 +162,5 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
         note=str(draft.get("note", "")),
         checks_passed=not problems,
         agent_trace=trace,
+        chosen_step=best,
     )
