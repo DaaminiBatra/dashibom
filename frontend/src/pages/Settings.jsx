@@ -70,7 +70,7 @@ export default function Settings({ onExitDemo }) {
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Apple Watch capture</h2>
         <p className="text-sm text-stone">
-          Make a personal key, then paste it into the Dashibom shortcut. Saying “Korean moment” to Siri
+          Make a personal key, then paste it into the Dashibom shortcut. Saying “Hey Siri, run Korean Practice”
           on your watch sends what you say straight here.
         </p>
         <Button variant="outline" onClick={makeToken} disabled={demo}>Make a new watch key</Button>

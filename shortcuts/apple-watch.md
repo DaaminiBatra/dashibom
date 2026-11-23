@@ -1,4 +1,4 @@
-# Apple Watch: "Korean moment" shortcut (5 actions)
+# Apple Watch: "Korean Practice" shortcut (5 actions)
 
 Say a sentence to your watch; it becomes a Korean lesson in Dashibom.
 
@@ -17,10 +17,10 @@ Shortcut address: `https://dashibom-api.onrender.com/capture/shortcut`
    * Request Body: JSON, Text field `text` = **Dictated Text**, Text field `relationship` = **Chosen Item**
 5. **Show Result**: **Contents of URL**
 
-Name it **Korean moment**, open ⓘ, turn on **Show on Apple Watch**.
+Name it **Korean Practice** (Siri confused "Korean moment" with "movement"), open ⓘ, turn on **Show on Apple Watch**.
 
 ## Use it
-"Hey Siri, Korean moment", speak, pick who it was. The lesson waits on Today.
+"Hey Siri, run Korean Practice", speak, pick who it was. The lesson waits on Today.
 Tip: if the app hasn't been opened for a while, the first run can take up to a minute
 while the free server wakes up.
 
