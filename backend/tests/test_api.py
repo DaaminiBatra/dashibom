@@ -141,8 +141,8 @@ def test_watch_shortcut_capture(client):
     client.llm_holder["llm"] = ScriptedLLM([draft("밥 먹었어?", "Did you eat?")])
     main.app.dependency_overrides.pop(current_user)
     r = client.post("/capture/shortcut", headers={"X-Capture-Token": token},
-                    json={"text": "khaana kha liya?", "relationship": "sibling"})
-    assert r.status_code == 200 and "Saved" in r.json()["message"]
+                    json={"text": "khaana kha liya?", "relationship": "Sibling"})
+    assert r.status_code == 200 and r.text.startswith("Saved!")
     saved = client.db.tables["moments"][0]
     assert saved["capture_channel"] == "watch" and saved["lesson"]["korean"] == "밥 먹었어?"
     bad = client.post("/capture/shortcut", headers={"X-Capture-Token": "nope"},
@@ -205,3 +205,11 @@ def test_free_check_adds_politeness_error_and_fixes_correction(client):
 
 def test_free_check_rejects_non_korean(client):
     assert client.post("/speak/check", json={"korean": "hello"}).status_code == 400
+
+
+
+def test_relationship_labels_from_shortcut():
+    assert main.normalize_relationship("Elder in family") == "family_elder"
+    assert main.normalize_relationship("Myself") == "self"
+    assert main.normalize_relationship(" Manager ") == "manager"
+    assert main.normalize_relationship(None) == "friend"

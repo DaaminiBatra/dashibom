@@ -335,10 +335,28 @@ def get_moment(moment_id: str, user_id: str = Depends(current_user), db: DB = De
 def capture_from_watch(body: ShortcutIn, tasks: BackgroundTasks,
                        x_capture_token: str = Header(default=""),
                        db: DB = Depends(get_db), llm=Depends(get_llm)):
+    """Plain-text reply so the Apple Shortcut can show it directly."""
     user_id = user_from_capture_token(db, x_capture_token)
-    m = create_moment(db, user_id, body.text, body.relationship or "friend", "watch")
+    rel = normalize_relationship(body.relationship)
+    m = create_moment(db, user_id, body.text, rel, "watch")
     tasks.add_task(fill_moment, db, llm, user_id, m["id"])
-    return {"message": "Saved! The Korean will be waiting in Dashibom in a few seconds."}
+    return PlainTextResponse("Saved! Your Korean will be ready in Dashibom in a few seconds.")
+
+
+RELATIONSHIP_ALIASES = {
+    "manager": "manager", "boss": "manager",
+    "colleague": "colleague", "coworker": "colleague",
+    "someone new": "stranger", "stranger": "stranger",
+    "elder in family": "family_elder", "family elder": "family_elder", "family_elder": "family_elder",
+    "parent": "family_elder", "friend": "friend", "sibling": "sibling",
+    "myself": "self", "self": "self", "me": "self",
+}
+
+
+def normalize_relationship(value: str | None) -> str:
+    """Accept the friendly labels a person picks in the Shortcut ("Elder in family")."""
+    key = " ".join(str(value or "").strip().lower().replace("_", " ").split())
+    return RELATIONSHIP_ALIASES.get(key) or RELATIONSHIP_ALIASES.get(key.replace(" ", "_"), "friend")
 
 
 @app.get("/moments")

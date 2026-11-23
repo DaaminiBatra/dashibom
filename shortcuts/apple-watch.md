@@ -1,36 +1,28 @@
-# Apple Watch: "Korean moment" shortcut
+# Apple Watch: "Korean moment" shortcut (5 actions)
 
-Lets you say a sentence to your watch and have it turned into a Korean lesson.
-Takes about 5 minutes to set up on your iPhone. The shortcut syncs to the watch.
+Say a sentence to your watch; it becomes a Korean lesson in Dashibom.
 
-## 1. Get your key
-In Dashibom: **Settings → Make a new watch key**. Copy the key and the shortcut address.
+## Before you start
+In Dashibom: **Settings → Make a new watch key → Copy key**. Keep it handy (shown once).
+Shortcut address: `https://dashibom-api.onrender.com/capture/shortcut`
 
-## 2. Build the shortcut (iPhone → Shortcuts app → +)
-Add these actions in order:
-
-1. **Dictate Text** (language: English (India)). This is what you'll say.
-2. **Choose from Menu** with prompt "Who were you talking to?" and items:
-   `Manager`, `Colleague`, `Friend`, `Sibling`, `Elder in family`, `Myself`.
-   Under each item add a **Text** action with the matching value:
-   `manager`, `colleague`, `friend`, `sibling`, `family_elder`, `self`.
-3. **Get Contents of URL**
-   * URL: the shortcut address from Settings (ends in `/capture/shortcut`)
-   * Method: **POST**
+## Build it (iPhone → Shortcuts → + )
+1. **Dictate Text**: tap *Language* → English (India).
+2. **List**: items `Manager`, `Colleague`, `Friend`, `Sibling`, `Elder in family`, `Myself`.
+3. **Choose from List**: prompt *Who were you talking to?*
+4. **Get Contents of URL**
+   * URL: the shortcut address
+   * Method: POST
    * Headers: `X-Capture-Token` = your key
-   * Request Body: **JSON** with
-     * `text` = *Dictated Text*
-     * `relationship` = *Menu Result*
-4. **Get Dictionary Value** for key `message` from *Contents of URL*.
-5. **Show Result** (Dictionary Value).
+   * Request Body: JSON, Text field `text` = **Dictated Text**, Text field `relationship` = **Chosen Item**
+5. **Show Result**: **Contents of URL**
 
-Name it **Korean moment**, then open its settings (ⓘ) and turn on **Show on Apple Watch**.
+Name it **Korean moment**, open ⓘ, turn on **Show on Apple Watch**.
 
-## 3. Use it
-Raise your wrist and say "Hey Siri, Korean moment", or add it as a watch-face complication.
-Speak the sentence, pick who you were talking to, and the Korean appears on your watch.
-It also waits on the Today screen for you to add to your cards.
+## Use it
+"Hey Siri, Korean moment", speak, pick who it was. The lesson waits on Today.
+Tip: if the app hasn't been opened for a while, the first run can take up to a minute
+while the free server wakes up.
 
 ## Sharing with testers
-Once it works, tap Share → Copy iCloud Link and send it to testers. Each tester pastes
-their *own* key from their Settings when they add it.
+Share → Copy iCloud Link. Each tester replaces the key in step 4 with their own.
