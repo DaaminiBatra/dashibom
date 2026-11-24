@@ -166,8 +166,9 @@ def test_dictionary_sense_that_fits_the_sentence_comes_first():
     assert not lesson.fit_to_sentence(hit, "i like rain")["matched"]
 
 
-def test_review_bundles():
+def test_review_bundles(monkeypatch):
     from datetime import timedelta
+    monkeypatch.setattr(main, "sync_textbook", lambda db, user_id: None)
     db = FakeDB()
     now = main.now_utc()
     past, future = (now - timedelta(hours=1)).isoformat(), (now + timedelta(days=3)).isoformat()
@@ -182,7 +183,8 @@ def test_review_bundles():
     c = TestClient(main.app)
     try:
         decks = {d["id"]: d for d in c.get("/cards/decks").json()}
-        assert decks["webtoon"]["due"] == 1 and decks["level2"] == {"id": "level2", "name": "Sejong Korean 2", "due": 0, "total": 1}
+        assert decks["webtoon"]["due"] == 1
+        assert {k: decks["level2"][k] for k in ("name", "due", "total")} == {"name": "Sejong Korean 2", "due": 0, "total": 1}
         assert [d["id"] for d in c.get("/cards/decks").json()][0] == "life"
         assert [x["id"] for x in c.get("/cards/due?deck=webtoon").json()] == ["c"]
         assert c.get("/cards/due?deck=level2").json() == []
@@ -241,3 +243,24 @@ def test_workbook_bank_shape():
     assert {(b.level, b.lesson) for b in bank if b.kind == "grammar"} >= {(1, 1), (4, 14)}
     assert all(b.meaning for b in bank)
     assert "책상" in main.textbook_lemmas(1) and "약속" in main.textbook_lemmas(1)
+
+
+def test_lessons_in_bundles_and_partial_seed_is_completed():
+    db = FakeDB()
+    main.app.dependency_overrides[main.get_db] = lambda: db
+    main.app.dependency_overrides[current_user] = lambda: USER
+    c = TestClient(main.app)
+    try:
+        c.get("/cards/decks")
+        # simulate an interrupted seed: drop all of book 4
+        db.tables["cards"] = [x for x in db.tables["cards"] if not x["item_id"].startswith("sj4")]
+        decks = {d["id"]: d for d in c.get("/cards/decks").json()}
+        assert {"level1", "level2", "level3", "level4"} <= set(decks)
+        l4 = decks["level4"]
+        assert len(l4["lessons"]) == 14 and l4["lessons"][0]["title"] == "근황"
+        assert sum(x["total"] for x in l4["lessons"]) == l4["total"]
+        got = c.get("/cards/due?deck=level4&ahead=true&lessons=2,5&limit=100").json()
+        assert got and {x["extra"]["lesson"] for x in got} <= {2, 5} and {x["extra"]["lesson"] for x in got} == {2, 5}
+        assert c.get("/cards/due?deck=level4&lessons=2").json() == []     # nothing due yet without ahead
+    finally:
+        main.app.dependency_overrides.clear()

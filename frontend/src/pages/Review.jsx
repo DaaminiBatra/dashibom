@@ -30,6 +30,7 @@ export default function Review() {
   const [decks, setDecks] = useState([])
   const [deck, setDeck] = useState(null)   // null = everything that's due
   const [ahead, setAhead] = useState(false)
+  const [lessons, setLessons] = useState([])   // chosen lessons within a book; empty = whole book
   const [params] = useSearchParams()
   const channel = params.get('nudge') ? 'nudge' : 'app'
 
@@ -40,15 +41,21 @@ export default function Review() {
 
   useEffect(() => {
     setCards(null); setI(0); setShown(false); setError('')
-    api.dueCards(deck, ahead).then(setCards).catch((e) => setError(e.message))
+    api.dueCards(deck, ahead, lessons).then(setCards).catch((e) => setError(e.message))
     api.decks().then(setDecks).catch(() => {})
-  }, [deck, ahead])
+  }, [deck, ahead, lessons.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pick = (id) => { setAhead(false); setDeck(id); setDone(0) }
+  const pick = (id) => { setAhead(false); setLessons([]); setDeck(id); setDone(0) }
+  const toggleLesson = (n) => {
+    setAhead(false); setDone(0)
+    setLessons((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n].sort((a, b) => a - b)))
+  }
   const current = decks.find((d) => d.id === deck)
+  const chosenName = current
+    ? `${current.name}${lessons.length ? `, lesson${lessons.length > 1 ? 's' : ''} ${lessons.join(', ')}` : ''}` : ''
   const picker = decks.length > 1 && (
-    <div className="-mx-5 mb-5 overflow-x-auto px-5" role="tablist" aria-label="Choose what to review">
-      <div className="flex w-max gap-2">
+    <div className="mb-5 space-y-3">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Choose what to review">
         {[{ id: null, name: 'All', due: decks.reduce((n, d) => n + d.due, 0) }, ...decks].map((d) => (
           <button key={d.id ?? 'all'} role="tab" aria-selected={deck === d.id} onClick={() => pick(d.id)}
             className={`min-h-10 whitespace-nowrap rounded-full px-4 text-sm ${deck === d.id
@@ -57,6 +64,28 @@ export default function Review() {
           </button>
         ))}
       </div>
+      {current?.lessons?.length > 0 && (
+        <fieldset className="rounded-2xl bg-paper p-3 ring-1 ring-line">
+          <legend className="sr-only">Lessons in {current.name}</legend>
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="text-stone">{lessons.length ? `${lessons.length} lesson${lessons.length > 1 ? 's' : ''} chosen` : 'Pick lessons, or review the whole book'}</span>
+            {lessons.length > 0 && <button className="text-jjok underline" onClick={() => { setLessons([]); setAhead(false) }}>Whole book</button>}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {current.lessons.map((l) => {
+              const on = lessons.includes(l.lesson)
+              return (
+                <button key={l.lesson} type="button" aria-pressed={on} onClick={() => toggleLesson(l.lesson)}
+                  className={`flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm ${on
+                    ? 'bg-jjok text-white' : 'bg-hanji text-meok'}`}>
+                  <span><span className="tabular-nums">{l.lesson}.</span> <span className="ko">{l.title}</span></span>
+                  <span className={`tabular-nums ${on ? 'text-white/70' : 'text-stone'}`}>{l.due}/{l.total}</span>
+                </button>
+              )
+            })}
+          </div>
+        </fieldset>
+      )}
     </div>
   )
 
@@ -80,11 +109,11 @@ export default function Review() {
       <>{picker}
       <section className="space-y-4 pt-10 text-center">
         <p className="ko text-4xl font-bold text-jjok">잘했어요</p>
-        <p className="text-lg">{done ? `${done} cards reviewed.` : `Nothing is due${current ? ` in ${current.name}` : ''} right now.`}</p>
+        <p className="text-lg">{done ? `${done} cards reviewed.` : `Nothing is due${current ? ` in ${chosenName}` : ''} right now.`}</p>
         <p className="text-stone">The next ones will come back when you’re about to forget them.</p>
         {current && current.total > 0 && (
           <button className="block w-full pt-2 text-jjok underline" onClick={() => { setDone(0); setAhead(false); setTimeout(() => setAhead(true)) }}>
-            Study {current.name} ahead anyway
+            Study {chosenName} ahead anyway
           </button>
         )}
         <Link to="/capture" className="inline-block pt-4 text-jjok underline">Capture a moment instead</Link>
@@ -98,7 +127,7 @@ export default function Review() {
     <section className="flex min-h-[70dvh] flex-col">
       {picker}
       <p className="text-sm tabular-nums text-stone">
-        {i + 1} of {cards.length}{current ? `, ${current.name}` : ''}{ahead ? ' (studying ahead)' : ''}
+        {i + 1} of {cards.length}{current ? `, ${chosenName}` : ''}{ahead ? ' (studying ahead)' : ''}
       </p>
 
       <article className="mt-4 flex flex-1 flex-col rounded-3xl bg-paper px-6 py-8 shadow-[0_1px_0_#DDE0D6,0_12px_32px_-20px_rgba(34,48,107,0.35)]">

@@ -63,8 +63,8 @@ const realApi = {
     return call('/webtoon/read', { method: 'POST', body: fd })
   },
   webtoonSave: (item) => call('/webtoon/save', { method: 'POST', body: item }),
-  dueCards: (deck, ahead) =>
-    call(`/cards/due?limit=30${deck ? `&deck=${deck}` : ''}${ahead ? '&ahead=true' : ''}`),
+  dueCards: (deck, ahead, lessons) =>
+    call(`/cards/due?limit=30${deck ? `&deck=${deck}` : ''}${ahead ? '&ahead=true' : ''}${lessons?.length ? `&lessons=${lessons.join(',')}` : ''}`),
   decks: () => call('/cards/decks'),
   voiceEnroll: (blobs) => {
     const fd = new FormData()

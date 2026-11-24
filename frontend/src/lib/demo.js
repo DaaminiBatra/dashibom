@@ -29,11 +29,11 @@ const state = {
       note: 'Casual 반말: fine with a sibling.',
       context: 'Khaana kha liya?', relationship: 'sibling', politeness: 'casual', captured_at: daysAgo(2) }),
     { id: 'c3', source: 'textbook', front: '약속', back: 'appointment / promise', prior_known: true,
-      reps: 0, due_at: now(), extra: { kind: 'vocab', level: 2, level_name: 'Sejong Korean 2' } },
+      reps: 0, due_at: now(), extra: { kind: 'vocab', level: 2, lesson: 3, title: '음식', level_name: 'Sejong Korean 2 · Lesson 3 · 음식' } },
     { id: 'c4', source: 'textbook', front: '잊어버리다', back: 'to forget', prior_known: true,
-      reps: 0, due_at: now(), extra: { kind: 'vocab', level: 3, level_name: 'Sejong Korean 3' } },
+      reps: 0, due_at: now(), extra: { kind: 'vocab', level: 3, lesson: 11, title: '날씨', level_name: 'Sejong Korean 3 · Lesson 11 · 날씨' } },
     { id: 'c5', source: 'textbook', front: '-게 되다', back: 'end up / come to (do)', prior_known: true,
-      reps: 0, due_at: now(), extra: { kind: 'grammar', level: 4, level_name: 'Sejong Korean 4' } },
+      reps: 0, due_at: now(), extra: { kind: 'grammar', level: 4, lesson: 2, title: '외국 생활', level_name: 'Sejong Korean 4 · Lesson 2 · 외국 생활' } },
   ],
   moments: [
     { id: 'm1', status: 'pending', text: 'I’ll send the file after lunch', relationship: 'manager',
@@ -183,8 +183,9 @@ export const demoApi = {
                     { text: 'Shall we take a chai break at four?', relationship: 'colleague', why: 'everyday invite' }] }
   },
   async webtoonSave() { await wait(200); return { saved: true, duplicate: false } },
-  async dueCards(deck, ahead) {
-    const inDeck = state.cards.filter((c) => !deck || deckOf(c) === deck).sort((a, b) => new Date(a.due_at) - new Date(b.due_at))
+  async dueCards(deck, ahead, lessons) {
+    const inDeck = state.cards.filter((c) => (!deck || deckOf(c) === deck)
+      && (!lessons?.length || lessons.includes(c.extra?.lesson))).sort((a, b) => new Date(a.due_at) - new Date(b.due_at))
     const due = inDeck.filter((c) => new Date(c.due_at) <= new Date())
     return (due.length || !deck || !ahead ? due : inDeck).slice(0, 30)
   },
@@ -193,7 +194,15 @@ export const demoApi = {
     for (const c of state.cards) {
       const id = deckOf(c)
       const d = m.get(id) || { id, name: DECK_NAMES[id] || id, due: 0, total: 0 }
-      d.total += 1; d.due += new Date(c.due_at) <= new Date() ? 1 : 0
+      const isDue = new Date(c.due_at) <= new Date() ? 1 : 0
+      d.total += 1; d.due += isDue
+      if (c.source === 'textbook' && c.extra?.lesson) {
+        d.lessons = d.lessons || []
+        let l = d.lessons.find((x) => x.lesson === c.extra.lesson)
+        if (!l) { l = { lesson: c.extra.lesson, title: c.extra.title || '', due: 0, total: 0 }; d.lessons.push(l) }
+        l.total += 1; l.due += isDue
+        d.lessons.sort((a, b) => a.lesson - b.lesson)
+      }
       m.set(id, d)
     }
     return Object.keys(DECK_NAMES).filter((k) => m.has(k)).map((k) => m.get(k))

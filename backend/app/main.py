@@ -224,7 +224,7 @@ def lesson_label(it: irt.Item) -> str:
 
 def seed_textbook_cards(db: DB, user_id: str, bank: list[irt.Item],
                         responses: list[tuple[irt.Item, bool]], result: dict,
-                        completed_level: int) -> int:
+                        completed_level: int, all_books: bool = False) -> int:
     """Turn the workbook vocabulary and grammar into flashcards.
     Books already completed -> prior_known (rusty) cards, in book/lesson order:
       missed in the rust check      -> due now (relearn first)
@@ -245,7 +245,7 @@ def seed_textbook_cards(db: DB, user_id: str, bank: list[irt.Item],
     for group, start in ((rusty, 0.0), (fine, half)):
         for i, it in enumerate(group):
             due_at[it.id] = now + timedelta(days=start + half * i / max(len(group), 1), hours=1)
-    nxt = [it for it in bank if it.level == completed_level + 1]
+    nxt = [it for it in bank if it.level > completed_level and (all_books or it.level == completed_level + 1)]
     for i, it in enumerate(nxt):
         due_at[it.id] = now + timedelta(days=SPREAD_DAYS + 30 * i / max(len(nxt), 1))
     rows = []
@@ -264,12 +264,18 @@ def seed_textbook_cards(db: DB, user_id: str, bank: list[irt.Item],
 
 
 def sync_textbook(db: DB, user_id: str) -> None:
-    """Accounts created before the workbook vocabulary existed get the real
-    Sejong cards once; their old placeholder textbook cards are retired."""
-    if db.one("cards", {"user_id": eq(user_id), "item_id": f"like.{TEXTBOOK_PREFIX}*"}):
+    """Make sure the learner has a card for every workbook item. Accounts created
+    before the workbook vocabulary existed get the real Sejong cards (their old
+    placeholder cards are retired); an interrupted earlier seed is completed.
+    Existing cards are never touched (insert ignores duplicates)."""
+    have = {c["item_id"] for c in db.select("cards", {"user_id": eq(user_id), "select": "item_id",
+                                                      "item_id": f"like.{TEXTBOOK_PREFIX}*", "limit": "5000"})}
+    bank = get_bank()
+    if len(have) >= len(bank):
         return
     profile = ensure_profile(db, user_id)
-    seed_textbook_cards(db, user_id, get_bank(), [], {}, _level(profile))
+    seed_textbook_cards(db, user_id, [it for it in bank if it.id not in have], [], {}, _level(profile),
+                        all_books=True)
 
 
 # ---------------------------------------------------------------- moments
@@ -676,15 +682,26 @@ def card_decks(user_id: str = Depends(current_user), db: DB = Depends(get_db)):
         if retired(c):
             continue
         d = counts.setdefault(deck_of(c), {"due": 0, "total": 0})
+        is_due = (c.get("due_at") or "") <= now
         d["total"] += 1
-        d["due"] += (c.get("due_at") or "") <= now
+        d["due"] += is_due
+        x = c.get("extra") or {}
+        if c.get("source") == "textbook" and x.get("lesson"):
+            les = d.setdefault("lessons", {}).setdefault(x["lesson"], {"lesson": x["lesson"], "title": x.get("title", ""),
+                                                                       "due": 0, "total": 0})
+            les["total"] += 1
+            les["due"] += is_due
     order = list(DECK_NAMES)
-    return [{"id": k, "name": DECK_NAMES.get(k, k), **v}
-            for k, v in sorted(counts.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99)]
+    out = []
+    for k, v in sorted(counts.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99):
+        if "lessons" in v:
+            v["lessons"] = [v["lessons"][n] for n in sorted(v["lessons"])]
+        out.append({"id": k, "name": DECK_NAMES.get(k, k), **v})
+    return out
 
 
 @app.get("/cards/due")
-def due_cards(limit: int = 20, deck: str | None = None, ahead: bool = False,
+def due_cards(limit: int = 20, deck: str | None = None, ahead: bool = False, lessons: str | None = None,
               user_id: str = Depends(current_user), db: DB = Depends(get_db)):
     """Due cards, optionally from one bundle. `ahead` = study a bundle early:
     its soonest-due cards. Reviews are still logged and scheduled normally
@@ -700,7 +717,9 @@ def due_cards(limit: int = 20, deck: str | None = None, ahead: bool = False,
         params["source"] = eq(deck)
     else:
         params["source"] = eq("textbook")
-    cards = [c for c in db.select("cards", params) if deck_of(c) == deck and not retired(c)]
+    pick = {int(n) for n in (lessons or "").split(",") if n.strip().isdigit()}
+    cards = [c for c in db.select("cards", params) if deck_of(c) == deck and not retired(c)
+             and (not pick or (c.get("extra") or {}).get("lesson") in pick)]
     now = now_utc().isoformat()
     due = [c for c in cards if (c.get("due_at") or "") <= now]
     return (due or (cards if ahead else []))[:limit]
