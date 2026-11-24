@@ -19,6 +19,8 @@ had faded and which hadn't. Dashibom is the tool I wanted.
   of new words with a Korean morphological analyser (MeCab-ko), and revises when a check fails.
 * **Rusty-aware reviews**: an FSRS scheduler extended so once-known words return faster
   (the savings effect), plus a memory model that predicts recall better than FSRS alone.
+* **Listening mode**: switch it on during a conversation; a voiceprint keeps only your
+  voice, and the app suggests lines you said that are worth learning in Korean.
 * **Webtoon reading**: add a screenshot; a vision model reads the speech bubbles, the
   analyser marks which words you've already studied, and you tap new ones for a meaning
   (checked against the Korean learners' dictionary) and save them to review.

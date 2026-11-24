@@ -33,6 +33,7 @@ can't judge after a gap. And with a full-time job, study has to fit into metro r
 | Scheduler | `scheduler.py` | FSRS-4.5 baseline + **rusty-aware** initial stability for once-known items (savings effect) | `fit_savings_multiplier`: does a multiplier > 1 predict second reviews better? |
 | Memory model | `memory_model.py` | Logistic regression over FSRS retrievability + prior-known, source, history | Log loss and AUC vs plain FSRS on time-ordered held-out reviews |
 | Lesson agent | `lesson.py` | LLM draft → tool checks (MeCab-ko speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
+| Listening mode | `voiceprint.py`, `listen.py` | Energy VAD → MFCC voiceprint (mean/std of cepstra + deltas, cosine to an enrolled average, threshold set from enrolment) keeps only the learner's speech → Whisper → LLM suggests learnable lines, learner approves | Equal error rate and false-accept / false-reject at the app's threshold on labelled clips (`ml/speaker_eval.py`); approval rate of suggestions |
 | Dictionary check | `krdict.py` | Non-LLM verification: every new word the tutor or reader produces is looked up in the National Institute of Korean Language learners' dictionary (한국어기초사전); a non-headword is sent back to the agent | Share of LLM new words that are real headwords, before vs after the check |
 | Webtoon reader | `webtoon.py` | Vision LLM OCR (Qwen on Groq, Gemini fallback) → MeCab-ko lemmas → known/new marking against the learner's cards → batched glosses + translations | Character error rate vs hand-typed panels (`ml/ocr_eval.py`); known-word ratio vs self-rated difficulty |
 | Moment ranker | `ranker.py` | Heuristic → logistic regression on the learner's approve/skip decisions | Precision of top-ranked moments, heuristic vs learned |
@@ -63,6 +64,10 @@ recall is self-graded.
 
 * Audio is transcribed and deleted immediately; only text is stored.
 * Listening mode switches itself off after 3 minutes and shows a visible indicator.
+  Stretches that don't match the learner's voiceprint are dropped before
+  speech-to-text, so other people's words are never transcribed. The voiceprint
+  is kept on the learner's phone, not on the server. Limit: an MFCC voiceprint is
+  much weaker than a neural speaker model, so a similar voice can occasionally pass.
 * Row Level Security on every table; the browser can read only its own rows; push
   subscriptions are backend-only.
 * Webtoon screenshots are read in memory and discarded; only words you choose to save

@@ -60,16 +60,30 @@ function setup(ctx, stream) {
   source.connect(proc)
   proc.connect(ctx.destination)
 
+  const take = () => {
+    const total = chunks.reduce((n, c) => n + c.length, 0)
+    const all = new Float32Array(total)
+    let o = 0
+    for (const c of chunks) { all.set(c, o); o += c.length }
+    chunks.length = 0
+    return { all, total }
+  }
+
   return {
+    // Everything recorded since the last flush, without stopping the mic
+    // (listening mode sends chunks while it keeps listening).
+    flush() {
+      const { all, total } = take()
+      const p = peak
+      peak = 0
+      return { blob: encodeWav(downsample(all, ctx.sampleRate)), seconds: total / ctx.sampleRate, peak: p }
+    },
     async stop() {
       proc.disconnect(); source.disconnect()
       stream.getTracks().forEach((t) => t.stop())
       const rate = ctx.sampleRate
       await ctx.close()
-      const total = chunks.reduce((n, c) => n + c.length, 0)
-      const all = new Float32Array(total)
-      let o = 0
-      for (const c of chunks) { all.set(c, o); o += c.length }
+      const { all, total } = take()
       return { blob: encodeWav(downsample(all, rate)), seconds: total / rate, peak }
     },
   }

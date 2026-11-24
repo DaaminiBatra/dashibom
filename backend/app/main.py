@@ -4,12 +4,13 @@ from __future__ import annotations
 import csv
 import io
 import random
+import json
 import time
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import Form, BackgroundTasks, Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
@@ -20,7 +21,7 @@ from .auth import current_user, hash_token, new_capture_token, user_from_capture
 from .config import settings
 from .db import DB, eq
 from .lesson import Tools, build_lesson
-from . import krdict
+from . import krdict, listen, voiceprint
 from .speech_check import check_korean
 from .db import DBError
 from .llm import RECENT_CALLS, GeminiClient, LLMError, candidate_models
@@ -430,6 +431,55 @@ def transcribe(audio: UploadFile = File(...), lang: str | None = None,
         return out
     except asr.ASRUnavailable as e:
         raise HTTPException(503, str(e))
+
+
+# ---------------------------------------------------------------- listening mode
+MAX_CHUNK_BYTES = 3 * 1024 * 1024   # ~90 s of 16 kHz WAV; the app sends ~20 s
+
+
+@app.post("/voice/enroll")
+def voice_enroll(clips: list[UploadFile] = File(...), user_id: str = Depends(current_user)):
+    """Learn the learner's voice from 3-4 read sentences. The voiceprint is
+    returned to the phone and kept there; the server stores nothing."""
+    if not 2 <= len(clips) <= 6:
+        raise HTTPException(400, "Record 2 to 6 sentences.")
+    try:
+        audio = []
+        for c in clips:
+            data = c.file.read()
+            if len(data) > MAX_CHUNK_BYTES:
+                raise HTTPException(413, "A sentence recording is too long.")
+            audio.append(voiceprint.read_wav(data))
+        return voiceprint.enroll(audio)
+    except voiceprint.AudioError as e:
+        raise HTTPException(422, str(e))
+
+
+@app.post("/listen/chunk")
+def listen_chunk(audio: UploadFile = File(...), voiceprint_json: str = Form(...),
+                 user_id: str = Depends(current_user), llm=Depends(get_llm)):
+    """One chunk of listening: keep only the learner's voice, transcribe it,
+    suggest lines to learn. Audio and transcript are not stored."""
+    data = audio.file.read()
+    if len(data) > MAX_CHUNK_BYTES:
+        raise HTTPException(413, "Chunk too long.")
+    try:
+        vp = json.loads(voiceprint_json)
+        x = voiceprint.read_wav(data)
+        mine = voiceprint.keep_my_speech(x, vp)
+    except (ValueError, TypeError) as e:   # AudioError is a ValueError
+        raise HTTPException(422, str(e) if isinstance(e, voiceprint.AudioError) else "Bad voice sample.")
+    out = {"kept_seconds": mine["kept_seconds"], "dropped_seconds": mine["dropped_seconds"],
+           "segments": mine["segments"], "transcript": "", "suggestions": []}
+    if mine["kept_seconds"] < 1.0:
+        return out
+    try:
+        text = (asr.transcribe(voiceprint.write_wav(mine["audio"]), suffix=".wav").get("text") or "").strip()
+    except asr.ASRUnavailable as e:
+        raise HTTPException(503, str(e))
+    out["transcript"] = text
+    out["suggestions"] = listen.suggest(text, llm)
+    return out
 
 
 # ---------------------------------------------------------------- webtoon reading

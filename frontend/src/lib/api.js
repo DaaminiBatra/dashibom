@@ -66,6 +66,17 @@ const realApi = {
   dueCards: (deck, ahead) =>
     call(`/cards/due?limit=30${deck ? `&deck=${deck}` : ''}${ahead ? '&ahead=true' : ''}`),
   decks: () => call('/cards/decks'),
+  voiceEnroll: (blobs) => {
+    const fd = new FormData()
+    blobs.forEach((b, i) => fd.append('clips', b, `s${i}.wav`))
+    return call('/voice/enroll', { method: 'POST', body: fd })
+  },
+  listenChunk: (blob, voiceprint) => {
+    const fd = new FormData()
+    fd.append('audio', blob, 'chunk.wav')
+    fd.append('voiceprint_json', JSON.stringify(voiceprint))
+    return call('/listen/chunk', { method: 'POST', body: fd })
+  },
   review: (id, grade, channel = 'app') =>
     call(`/cards/${id}/review`, { method: 'POST', body: { grade, channel } }),
   stats: () => call('/stats'),

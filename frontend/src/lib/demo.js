@@ -172,6 +172,16 @@ export const demoApi = {
       ],
     }
   },
+  async voiceEnroll(blobs) {
+    await wait(500)
+    return { version: 1, vector: Array(76).fill(0.1), threshold: 0.8, clips: blobs.length }
+  },
+  async listenChunk() {
+    await wait(700)
+    return { kept_seconds: 12.4, dropped_seconds: 5.1, transcript: 'haan main report shaam tak bhej dungi, and chai break at four?',
+      suggestions: [{ text: 'I’ll send the report by evening.', relationship: 'manager', why: 'work update' },
+                    { text: 'Shall we take a chai break at four?', relationship: 'colleague', why: 'everyday invite' }] }
+  },
   async webtoonSave() { await wait(200); return { saved: true, duplicate: false } },
   async dueCards(deck, ahead) {
     const inDeck = state.cards.filter((c) => !deck || deckOf(c) === deck).sort((a, b) => new Date(a.due_at) - new Date(b.due_at))
