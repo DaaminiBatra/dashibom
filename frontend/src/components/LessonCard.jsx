@@ -69,6 +69,19 @@ export default function LessonCard({ moment, onDecide, onRetry, busy }) {
         {POLITENESS[L.politeness] || L.politeness}
         {newWords.length ? `, new: ${newWords.join(', ')}` : ', no new words'}
       </p>
+      {L.dictionary && Object.keys(L.dictionary).length > 0 && (
+        <ul className="mt-2 space-y-1 text-sm">
+          {Object.entries(L.dictionary).map(([w, d]) => (
+            <li key={w}>
+              <span className="ko font-medium">{w}</span>
+              <span className="text-stone">
+                {d.found ? ` · in the learners’ dictionary${d.meanings?.length ? `: ${d.meanings.slice(0, 2).join('; ')}` : ''}`
+                  : ' · not found in the learners’ dictionary'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {trace.length > 1 && (
         <div className="mt-3">

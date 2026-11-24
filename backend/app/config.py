@@ -1,7 +1,7 @@
 """Runtime settings, read from environment variables.
 
-Every secret lives in the hosting platform's secret settings (Hugging Face
-Space secrets), never in the repository.
+Every secret lives in the hosting platform's secret settings (Render environment
+variables), never in the repository.
 """
 import os
 from dataclasses import dataclass, field
@@ -22,6 +22,9 @@ class Settings:
     gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
     groq_api_key: str = os.environ.get("GROQ_API_KEY", "")
     groq_asr_model: str = os.environ.get("GROQ_ASR_MODEL", "whisper-large-v3-turbo")
+    # Optional: Korean learners' dictionary (krdict.korean.go.kr open API).
+    # Without it, lessons and webtoon glosses simply aren't dictionary-checked.
+    krdict_api_key: str = os.environ.get("KRDICT_API_KEY", "")
     whisper_model: str = os.environ.get("WHISPER_MODEL", "small")
     vapid_public_key: str = os.environ.get("VAPID_PUBLIC_KEY", "")
     vapid_private_key: str = os.environ.get("VAPID_PRIVATE_KEY", "")

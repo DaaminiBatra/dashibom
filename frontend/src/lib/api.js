@@ -57,6 +57,12 @@ const realApi = {
     call('/speak/score', { method: 'POST', body: { target, heard, card_id: card_id || null } }),
   speakCheck: (korean, relationship, meaning, input) =>
     call('/speak/check', { method: 'POST', body: { korean, relationship, meaning, input } }),
+  webtoonRead: (blob) => {
+    const fd = new FormData()
+    fd.append('image', blob, 'panel.jpg')
+    return call('/webtoon/read', { method: 'POST', body: fd })
+  },
+  webtoonSave: (item) => call('/webtoon/save', { method: 'POST', body: item }),
   dueCards: () => call('/cards/due?limit=30'),
   review: (id, grade, channel = 'app') =>
     call(`/cards/${id}/review`, { method: 'POST', body: { grade, channel } }),

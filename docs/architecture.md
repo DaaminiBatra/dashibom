@@ -33,6 +33,8 @@ can't judge after a gap. And with a full-time job, study has to fit into metro r
 | Scheduler | `scheduler.py` | FSRS-4.5 baseline + **rusty-aware** initial stability for once-known items (savings effect) | `fit_savings_multiplier`: does a multiplier > 1 predict second reviews better? |
 | Memory model | `memory_model.py` | Logistic regression over FSRS retrievability + prior-known, source, history | Log loss and AUC vs plain FSRS on time-ordered held-out reviews |
 | Lesson agent | `lesson.py` | LLM draft → tool checks (MeCab-ko speech-level detection, new-word budget) → targeted revision, up to 2 loops | First-draft pass rate vs after-agent pass rate; human rating of a sample |
+| Dictionary check | `krdict.py` | Non-LLM verification: every new word the tutor or reader produces is looked up in the National Institute of Korean Language learners' dictionary (한국어기초사전); a non-headword is sent back to the agent | Share of LLM new words that are real headwords, before vs after the check |
+| Webtoon reader | `webtoon.py` | Vision LLM OCR (Qwen on Groq, Gemini fallback) → MeCab-ko lemmas → known/new marking against the learner's cards → batched glosses + translations | Character error rate vs hand-typed panels (`ml/ocr_eval.py`); known-word ratio vs self-rated difficulty |
 | Moment ranker | `ranker.py` | Heuristic → logistic regression on the learner's approve/skip decisions | Precision of top-ranked moments, heuristic vs learned |
 | Reminder timing | `bandit.py` | Thompson sampling over hours of the day | Open-within-an-hour rate, bandit days vs fixed-schedule days (alternating) |
 | Say it back | `korean_speech.py` | Korean ASR (Whisper, mistakes kept) → syllable alignment by weighted edit distance with jamo-level costs (plain/tense/aspirated families, merged ㅐ/ㅔ) → score + targeted hints | Correlation of scores with a Korean speaker's ratings on a sample; score trend over time |
@@ -63,6 +65,8 @@ recall is self-graded.
 * Listening mode switches itself off after 3 minutes and shows a visible indicator.
 * Row Level Security on every table; the browser can read only its own rows; push
   subscriptions are backend-only.
+* Webtoon screenshots are read in memory and discarded; only words you choose to save
+  are stored. Screenshots used for the OCR evaluation stay on the learner's machine.
 * The watch key is stored only as a SHA-256 hash.
 * Learners can export or delete all their data from Settings.
 

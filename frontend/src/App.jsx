@@ -7,12 +7,14 @@ import RustCheck from './pages/RustCheck.jsx'
 import Today from './pages/Today.jsx'
 import Capture from './pages/Capture.jsx'
 import Review from './pages/Review.jsx'
+import Read from './pages/Read.jsx'
 import Progress from './pages/Progress.jsx'
 import Settings from './pages/Settings.jsx'
 
 const TABS = [
   { to: '/', label: 'Today', ko: '오늘' },
   { to: '/capture', label: 'Capture', ko: '기록' },
+  { to: '/read', label: 'Read', ko: '읽기' },
   { to: '/review', label: 'Review', ko: '복습' },
   { to: '/progress', label: 'Progress', ko: '성장' },
 ]
@@ -72,6 +74,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Today profile={profile} />} />
           <Route path="/capture" element={<Capture />} />
+          <Route path="/read" element={<Read />} />
           <Route path="/review" element={<Review />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/settings" element={<Settings profile={profile} onExitDemo={exitDemo} />} />
@@ -88,7 +91,7 @@ export default function App() {
                   to={t.to}
                   end={t.to === '/'}
                   className={({ isActive }) =>
-                    `flex min-w-16 flex-col items-center rounded-lg px-3 py-1 ${isActive ? 'text-jjok' : 'text-stone'}`}
+                    `flex min-w-14 flex-col items-center rounded-lg px-2 py-1 ${isActive ? 'text-jjok' : 'text-stone'}`}
                 >
                   {({ isActive }) => (
                     <>

@@ -189,9 +189,17 @@ def response_text(data: dict) -> str:
 
 
 def parse_json(text: str) -> dict:
-    text = text.strip()
+    """Parse a model's JSON answer, tolerating ```fences```, <think> blocks and
+    short text around the object (reasoning and vision models add these)."""
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     try:
         return json.loads(text)
-    except json.JSONDecodeError as e:
-        raise LLMError(f"Model did not return valid JSON: {text[:200]}") from e
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        if start != -1 and end > start:
+            try:
+                return json.loads(text[start:end + 1])
+            except json.JSONDecodeError:
+                pass
+        raise LLMError(f"Model did not return valid JSON: {text[:200]}")

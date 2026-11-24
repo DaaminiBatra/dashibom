@@ -153,6 +153,22 @@ export const demoApi = {
       errors: [{ type: 'particle', wrong: '음식', fix: '음식을', why: 'The thing you like takes the object marker 을.' },
                { type: 'politeness', wrong: 'Casual (반말)', fix: 'Polite (해요체)', why: 'Use the polite form with a colleague.' }] }
   },
+  async webtoonRead() {
+    await wait(900)
+    const w = (text, lemmas, gl = {}) => ({ text, lemmas, new: Object.keys(gl), glosses: gl, parts: [] })
+    return {
+      known_ratio: 0.82, new_words: ['당장', '설마'],
+      verdict: 'A good level for you: a few new words.',
+      lines: [
+        { text: '설마 벌써 잊어버린 거야?', translation: 'Don’t tell me you already forgot?',
+          words: [{ ...w('설마', ['설마'], { 설마: 'surely not, no way' }), dictionary: { 설마: { found: true, meanings: ['surely not'] } } }, w('벌써', ['벌써']),
+                  w('잊어버린', ['잊어버리다']), w('거야?', ['것'])] },
+        { text: '아니, 당장 갈게!', translation: 'No, I’m coming right now!',
+          words: [w('아니,', ['아니']), w('당장', ['당장'], { 당장: 'right away, immediately' }), w('갈게!', ['가다'])] },
+      ],
+    }
+  },
+  async webtoonSave() { await wait(200); return { saved: true, duplicate: false } },
   async dueCards() { return state.cards.filter((c) => new Date(c.due_at) <= new Date()) },
   async review(id, grade) {
     const c = state.cards.find((x) => x.id === id)

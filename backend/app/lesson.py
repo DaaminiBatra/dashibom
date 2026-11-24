@@ -7,6 +7,9 @@ Loop (at most MAX_REVISIONS revisions):
                - the Korean analyser (MeCab-ko) detects the actual speech level from the final ending
                - the analyser lists content words; words the learner has never seen
                  are counted against a "new words" budget
+             - if a dictionary key is set, each new word is looked up in the
+               Korean learners' dictionary (krdict); a word that isn't a real
+               headword is sent back as a likely typo or made-up form
   3. REVISE  if a check fails, the LLM gets the specific problems and rewrites.
 
 Every step is recorded in `agent_trace`, so we can measure how often the
@@ -36,6 +39,8 @@ class Tools:
     detect_politeness: Callable[[str], str | None] = nlp.detect_politeness
     content_lemmas: Callable[[str], list[str]] = nlp.content_lemmas
     breakdown: Callable[[str], list[dict]] = nlp.breakdown
+    # word -> {"found", "meanings", ...} or None when the dictionary isn't available
+    dictionary: Callable[[str], dict | None] = lambda word: None
 
 
 @dataclass
@@ -52,6 +57,7 @@ class Lesson:
     checks_passed: bool
     agent_trace: list[dict] = field(default_factory=list)
     chosen_step: int = 0
+    dictionary: dict = field(default_factory=dict)  # new word -> krdict entry, when checked
 
     def to_dict(self) -> dict:
         return self.__dict__.copy()
@@ -111,6 +117,12 @@ def check_draft(korean: str, target: str, known_lemmas: set[str],
         problems.append(
             f"Many possibly-new words ({', '.join(new_words)}); where an equally clear, "
             f"simpler common word exists, use it, but keep every detail of the meaning.")
+    missing = [w for w in new_words if (hit := tools.dictionary(w)) is not None and not hit["found"]]
+    if missing:
+        problems.append(
+            f"Not found in the Korean learners' dictionary: {', '.join(missing)}. "
+            f"Check the spelling and use the standard dictionary form of each word "
+            f"(names of people and places are fine).")
     if not korean.strip():
         problems.append("The Korean sentence is empty.")
     return problems, detected, new_words
@@ -150,7 +162,9 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
     parts = draft.get("parts")
     parts = [{"korean": str(p.get("korean", "")), "meaning": str(p.get("meaning", ""))}
              for p in parts if isinstance(p, dict)] if isinstance(parts, list) else []
+    dictionary = {w: hit for w in new_words if (hit := tools.dictionary(w)) is not None}
     return Lesson(
+        dictionary=dictionary,
         korean=korean,
         romanization=str(draft.get("romanization", "")),
         meaning=str(draft.get("meaning", "")),

@@ -14,12 +14,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
-from . import asr, bandit, irt, korean_speech, memory_model, push, ranker, scheduler
+from . import asr, bandit, irt, korean_speech, memory_model, push, ranker, scheduler, webtoon
 from . import korean_nlp as nlp
 from .auth import current_user, hash_token, new_capture_token, user_from_capture_token
 from .config import settings
 from .db import DB, eq
-from .lesson import build_lesson
+from .lesson import Tools, build_lesson
+from . import krdict
 from .speech_check import check_korean
 from .db import DBError
 from .llm import RECENT_CALLS, GeminiClient, LLMError, candidate_models
@@ -97,7 +98,8 @@ def health_ai():
     try:
         out = get_llm().json('Return {"ok": true} as JSON.', temperature=0)
         result = {"ok": bool(out.get("ok")), "model_candidates": candidate_models(),
-                  "speech_to_text": "groq-whisper" if settings.groq_api_key else "gemini"}
+                  "speech_to_text": "groq-whisper" if settings.groq_api_key else "gemini",
+                  "dictionary": "krdict" if krdict.available() else "off"}
     except Exception as e:  # never let the health check itself crash
         result = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
     _ai_check.update(at=time.time(), result=result)
@@ -257,7 +259,7 @@ class ShortcutIn(BaseModel):
 
 def known_lemmas_for(db: DB, user_id: str, completed_level: int) -> set[str]:
     known = {it.korean for it in get_bank() if it.level <= completed_level and it.kind == "vocab"}
-    for c in db.select("cards", {"user_id": eq(user_id), "source": eq("life"),
+    for c in db.select("cards", {"user_id": eq(user_id), "source": "in.(life,webtoon)",
                                  "select": "extra"}):
         known.update((c.get("extra") or {}).get("lemmas") or [])
     return known
@@ -294,7 +296,8 @@ def fill_moment(db: DB, llm, user_id: str, moment_id: str) -> None:
     started = time.perf_counter()
     try:
         lesson = build_lesson(m["text"], m["relationship"], known_lemmas_for(db, user_id, level),
-                              level_description(level), llm).to_dict()
+                              level_description(level), llm,
+                              Tools(dictionary=krdict.lookup)).to_dict()
         lesson["lemmas"] = nlp.content_lemmas(lesson["korean"])
         f = ranker.features(lesson, m["relationship"])
         score, kind = ranker.score(f, _ranker_for(db, user_id))
@@ -427,6 +430,57 @@ def transcribe(audio: UploadFile = File(...), lang: str | None = None,
         return out
     except asr.ASRUnavailable as e:
         raise HTTPException(503, str(e))
+
+
+# ---------------------------------------------------------------- webtoon reading
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+
+
+@app.post("/webtoon/read")
+def webtoon_read(image: UploadFile = File(...), user_id: str = Depends(current_user),
+                 db: DB = Depends(get_db), llm=Depends(get_llm)):
+    """Read one screenshot (or one slice of a long one). The image is not stored."""
+    data = image.file.read()
+    if len(data) > MAX_IMAGE_BYTES:
+        raise HTTPException(413, "That image is too large. Try a smaller screenshot.")
+    mime = image.content_type if (image.content_type or "").startswith("image/") else "image/jpeg"
+    level = _level(ensure_profile(db, user_id))
+    try:
+        return webtoon.read_panel(data, mime, known_lemmas_for(db, user_id, level),
+                                  level_description(level), llm)
+    except webtoon.OCRError as e:
+        raise HTTPException(503, str(e)[:300])
+
+
+class WebtoonSaveIn(BaseModel):
+    kind: str = "word"                       # "word" or "line"
+    korean: str = Field(min_length=1, max_length=300)
+    meaning: str = Field("", max_length=300)
+    line: str = Field("", max_length=300)    # the bubble it came from
+    translation: str = Field("", max_length=300)
+
+
+@app.post("/webtoon/save")
+def webtoon_save(body: WebtoonSaveIn, user_id: str = Depends(current_user),
+                 db: DB = Depends(get_db)):
+    if not korean_speech.normalize(body.korean):
+        raise HTTPException(400, "Nothing Korean to save.")
+    is_word = body.kind == "word"
+    lemmas = [body.korean] if is_word else nlp.content_lemmas(body.korean)
+    row = {"user_id": user_id, "source": "webtoon",
+           # one card per word: saving the same word twice doesn't duplicate it
+           "item_id": f"webtoon:{body.korean}" if is_word else None,
+           "front": body.korean,
+           "back": body.meaning or body.translation or "(meaning to add)",
+           "prior_known": False,
+           "extra": {"kind": "webtoon_" + ("word" if is_word else "line"), "lemmas": lemmas,
+                     "context": body.line or None, "context_translation": body.translation or None},
+           "due_at": now_utc().isoformat()}
+    if is_word:
+        saved = db.insert("cards", row, upsert_on="user_id,item_id", ignore_duplicates=True)
+    else:
+        saved = db.insert("cards", row)
+    return {"saved": True, "duplicate": not saved}
 
 
 # ---------------------------------------------------------------- speaking practice
