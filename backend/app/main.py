@@ -77,7 +77,7 @@ def ensure_profile(db: DB, user_id: str) -> dict:
 
 class SetupIn(BaseModel):
     display_name: str | None = None
-    completed_level: int = Field(4, ge=0, le=5)
+    completed_level: int = Field(4, ge=0, le=4)
     gap_months: int | None = Field(None, ge=0, le=240)
     consent: bool
 
@@ -614,6 +614,12 @@ DECK_NAMES = {"life": "From my day", "webtoon": "Webtoon",
               **{f"level{k}": v for k, v in irt.LEVEL_NAMES.items()}}
 
 
+def retired(card: dict) -> bool:
+    """Cards from the removed 'Intermediate' level stay in the database (with their
+    review history) but are no longer shown."""
+    return card.get("source") == "textbook" and (card.get("extra") or {}).get("level") not in irt.LEVEL_NAMES
+
+
 def deck_of(card: dict) -> str:
     if card.get("source") in ("life", "webtoon"):
         return card["source"]
@@ -626,6 +632,8 @@ def card_decks(user_id: str = Depends(current_user), db: DB = Depends(get_db)):
     now = now_utc().isoformat()
     counts: dict[str, dict] = {}
     for c in db.select("cards", {"user_id": eq(user_id), "select": "source,extra,due_at", "limit": "5000"}):
+        if retired(c):
+            continue
         d = counts.setdefault(deck_of(c), {"due": 0, "total": 0})
         d["total"] += 1
         d["due"] += (c.get("due_at") or "") <= now
@@ -642,14 +650,15 @@ def due_cards(limit: int = 20, deck: str | None = None, ahead: bool = False,
     (FSRS accounts for the shorter gap), so the study data stays honest."""
     limit = min(limit, 100)
     if not deck:
-        return db.select("cards", {"user_id": eq(user_id), "due_at": f"lte.{now_utc().isoformat()}",
-                                   "order": "due_at", "limit": str(limit)})
+        rows = db.select("cards", {"user_id": eq(user_id), "due_at": f"lte.{now_utc().isoformat()}",
+                                   "order": "due_at", "limit": str(limit + 60)})
+        return [c for c in rows if not retired(c)][:limit]
     params = {"user_id": eq(user_id), "order": "due_at", "limit": "5000"}
     if deck in ("life", "webtoon"):
         params["source"] = eq(deck)
     else:
         params["source"] = eq("textbook")
-    cards = [c for c in db.select("cards", params) if deck_of(c) == deck]
+    cards = [c for c in db.select("cards", params) if deck_of(c) == deck and not retired(c)]
     now = now_utc().isoformat()
     due = [c for c in cards if (c.get("due_at") or "") <= now]
     return (due or (cards if ahead else []))[:limit]

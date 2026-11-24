@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { api } from '../lib/api.js'
-import { Button, ErrorNote, RELATIONSHIPS, waitForLesson } from '../lib/ui.jsx'
-import LessonCard from '../components/LessonCard.jsx'
+import { Button, ErrorNote, RELATIONSHIPS } from '../lib/ui.jsx'
+import InlineLesson from '../components/InlineLesson.jsx'
 import { startWavRecording } from '../lib/wavRecorder.js'
 import TryKorean from '../components/TryKorean.jsx'
 import ListenMode from '../components/ListenMode.jsx'
@@ -29,9 +29,6 @@ export default function Capture() {
       const m = await api.addMoment(text.trim(), rel, channel)
       setMade(m); setText(''); setChannel('phone')
       setBusy(false)
-      // The lesson is made in the background; you can capture the next moment meanwhile.
-      waitForLesson(api, m.id, (done) => setMade((cur) => (cur?.id === done.id ? done : cur)))
-        .catch(() => {})
       return
     } catch (err) { setError(err.message) }
     setBusy(false)
@@ -151,8 +148,8 @@ export default function Capture() {
 
       {made && (
         <section className="reveal space-y-2">
-          <p className="text-sm text-stone">Saved. It also waits at the top of Today, so you can capture the next moment now.</p>
-          <LessonCard moment={made} />
+          <p className="text-sm text-stone">Saved. You can capture the next moment while the Korean is being made.</p>
+          <InlineLesson key={made.id} moment={made} />
         </section>
       )}
       </>)}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { api } from '../lib/api.js'
 import { Button, ErrorNote, RELATIONSHIPS } from '../lib/ui.jsx'
 import { startWavRecording } from '../lib/wavRecorder.js'
+import InlineLesson from './InlineLesson.jsx'
 
 const MAX_SECONDS = 180
 const CHUNK_SECONDS = 20
@@ -186,15 +187,16 @@ function Listener({ print, onRedo }) {
 function Suggestion({ item, onDone }) {
   const [rel, setRel] = useState(item.relationship)
   const [state, setState] = useState('')
+  const [moment, setMoment] = useState(null)
   async function add() {
     setState('adding')
-    try { await api.addMoment(item.text, rel, 'listening'); setState('added') } catch { setState('error') }
+    try { setMoment(await api.addMoment(item.text, rel, 'listening')); setState('added') } catch { setState('error') }
   }
   return (
     <li className="rounded-2xl border border-line bg-paper p-4">
       <p className="text-lg">{item.text}</p>
       {state === 'added' ? (
-        <p className="mt-2 text-sm text-jjok">Added. The Korean will be waiting on Today.</p>
+        <div className="mt-3"><InlineLesson moment={moment} /></div>
       ) : (
         <>
           <label className="mt-3 block text-sm text-stone">Said to

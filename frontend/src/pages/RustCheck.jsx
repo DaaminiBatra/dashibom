@@ -122,7 +122,7 @@ export function RustResult({ result, onContinue }) {
 export function BookBars({ levels }) {
   return (
     <ul className="space-y-3">
-      {levels.map((l) => (
+      {levels.filter((l) => l.name !== 'Intermediate').map((l) => (
         <li key={l.name}>
           <div className="flex justify-between text-sm">
             <span>{l.name}</span>

@@ -34,9 +34,9 @@ TARGET_SE = 0.3
 KNOWN_THRESHOLD = 0.7
 
 # Textbook level -> default item difficulty on the theta scale.
-LEVEL_DIFFICULTY = {1: -2.0, 2: -1.0, 3: 0.0, 4: 1.0, 5: 2.0}
+LEVEL_DIFFICULTY = {1: -2.0, 2: -1.0, 3: 0.0, 4: 1.0}
 LEVEL_NAMES = {1: "Sejong Korean 1", 2: "Sejong Korean 2", 3: "Sejong Korean 3",
-               4: "Sejong Korean 4", 5: "Intermediate"}
+               4: "Sejong Korean 4"}
 
 BANK_PATH = Path(__file__).resolve().parent.parent / "data" / "item_bank.json"
 

@@ -47,7 +47,7 @@ def test_invalid_grade():
 # ---------------- IRT rust check
 def test_irt_recovers_ability_roughly():
     bank = irt.load_bank()
-    assert len(bank) >= 100 and {it.level for it in bank} == {1, 2, 3, 4, 5}
+    assert len(bank) >= 100 and {it.level for it in bank} == {1, 2, 3, 4}
     rng = random.Random(0)
     true_theta = 0.5
     responses, asked = [], set()

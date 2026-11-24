@@ -8,7 +8,6 @@ const LEVELS = [
   { v: 2, label: 'Sejong Korean 2' },
   { v: 3, label: 'Sejong Korean 3' },
   { v: 4, label: 'Sejong Korean 4' },
-  { v: 5, label: 'Beyond book 4 (intermediate)' },
 ]
 
 export default function Onboarding({ onDone }) {

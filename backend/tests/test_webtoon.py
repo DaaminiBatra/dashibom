@@ -190,3 +190,22 @@ def test_review_bundles():
         assert {x["id"] for x in c.get("/cards/due").json()} == {"a", "c"}
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_old_intermediate_cards_are_hidden():
+    from datetime import timedelta
+    db = FakeDB()
+    past = (main.now_utc() - timedelta(hours=1)).isoformat()
+    db.tables["cards"] = [
+        {"id": "x", "user_id": USER, "source": "textbook", "extra": {"level": 5}, "due_at": past},
+        {"id": "y", "user_id": USER, "source": "textbook", "extra": {"level": 4}, "due_at": past},
+        {"id": "z", "user_id": USER, "source": "life", "extra": {}, "due_at": past},
+    ]
+    main.app.dependency_overrides[main.get_db] = lambda: db
+    main.app.dependency_overrides[current_user] = lambda: USER
+    c = TestClient(main.app)
+    try:
+        assert {x["id"] for x in c.get("/cards/due").json()} == {"y", "z"}
+        assert "level5" not in {d["id"] for d in c.get("/cards/decks").json()}
+    finally:
+        main.app.dependency_overrides.clear()

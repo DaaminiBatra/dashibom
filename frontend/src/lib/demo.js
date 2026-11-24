@@ -67,7 +67,7 @@ const state = {
 const RUST_ITEMS = [
   ['물', 'water', 1], ['친구', 'friend', 1], ['날씨', 'weather', 2], ['기다리다', 'to wait', 2],
   ['회의', 'meeting', 3], ['잊어버리다', 'to forget', 3], ['결정하다', 'to decide', 4],
-  ['포기하다', 'to give up', 4], ['극복하다', 'to overcome', 5], ['영향', 'influence', 5],
+  ['포기하다', 'to give up', 4], 
 ].map(([korean, meaning, level], i) => ({ id: `d${i}`, korean, meaning, level, kind: 'vocab' }))
 let rust = null
 
@@ -78,7 +78,7 @@ function rustOptions(item) {
 }
 
 const DECK_NAMES = { life: 'From my day', webtoon: 'Webtoon', level1: 'Sejong Korean 1', level2: 'Sejong Korean 2',
-  level3: 'Sejong Korean 3', level4: 'Sejong Korean 4', level5: 'Intermediate' }
+  level3: 'Sejong Korean 3', level4: 'Sejong Korean 4' }
 const deckOf = (c) => (c.source === 'life' || c.source === 'webtoon' ? c.source : `level${c.extra?.level || 1}`)
 
 export const demoApi = {
@@ -101,9 +101,9 @@ export const demoApi = {
     const feedback = { correct, answer: item.meaning }
     if (rust.i >= RUST_ITEMS.length) {
       const by_level = {}
-      for (let l = 1; l <= 5; l++) {
+      for (let l = 1; l <= 4; l++) {
         const a = rust.answers.filter((x) => x.level === l)
-        by_level[l] = { name: l === 5 ? 'Intermediate' : `Sejong Korean ${l}`,
+        by_level[l] = { name: `Sejong Korean ${l}`,
           estimated_retained: a.length ? a.filter((x) => x.correct).length / a.length : 0 }
       }
       return { done: true, feedback, cards_created: 150,
@@ -224,7 +224,7 @@ export const demoApi = {
                   free: { n: 12, first_avg: 58, recent_avg: 74 } },
       rust_check: { by_level: { 1: { name: 'Sejong Korean 1', estimated_retained: 0.95 },
         2: { name: 'Sejong Korean 2', estimated_retained: 0.86 }, 3: { name: 'Sejong Korean 3', estimated_retained: 0.68 },
-        4: { name: 'Sejong Korean 4', estimated_retained: 0.47 }, 5: { name: 'Intermediate', estimated_retained: 0.22 } } },
+        4: { name: 'Sejong Korean 4', estimated_retained: 0.47 } } },
     }
   },
   async exportCsv() { return 'reviewed_at,card_id,grade\n(demo has no real data)\n' },
