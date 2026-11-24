@@ -75,7 +75,7 @@ export default function LessonCard({ moment, onDecide, onRetry, busy }) {
             <li key={w}>
               <span className="ko font-medium">{w}</span>
               <span className="text-stone">
-                {d.found ? ` · in the learners’ dictionary${d.meanings?.length ? `: ${d.meanings.slice(0, 2).join('; ')}` : ''}`
+                {d.found ? ` · in the learners’ dictionary${d.meanings?.length ? `: ${d.matched ? d.meanings[0] : d.meanings.slice(0, 2).join('; ')}` : ''}`
                   : ' · not found in the learners’ dictionary'}
               </span>
             </li>

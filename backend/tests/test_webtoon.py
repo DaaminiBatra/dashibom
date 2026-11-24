@@ -157,3 +157,10 @@ def test_agent_sends_back_words_missing_from_dictionary():
     out = lesson.build_lesson("long meeting", "colleague", set(), "level 3", llm, tools)
     assert "dictionary" in out.agent_trace[0]["problems"][0]
     assert out.korean == "회의가 길어요." and out.checks_passed and out.dictionary["회의"]["found"]
+
+
+def test_dictionary_sense_that_fits_the_sentence_comes_first():
+    hit = {"found": True, "meanings": ["smoke", "acting", "delay; postponement"]}
+    out = lesson.fit_to_sentence(hit, "the meeting was postponed to tomorrow. was postponed")
+    assert out["meanings"][0] == "delay; postponement" and out["matched"]
+    assert not lesson.fit_to_sentence(hit, "i like rain")["matched"]

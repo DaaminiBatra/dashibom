@@ -17,6 +17,7 @@ first draft fails and how often revision fixes it (single call vs agent).
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Callable, Protocol
@@ -103,6 +104,25 @@ Keep the full original meaning: do not drop details to avoid new words.
 {LESSON_SCHEMA}"""
 
 
+def fit_to_sentence(hit: dict, english: str) -> dict:
+    """Dictionaries list every sense (연기 = postponement / smoke / acting).
+    Put the senses that appear in this lesson's English first, and say whether
+    any sense matched: that is a cheap check that the tutor used the word in
+    a real dictionary meaning."""
+    words = set(re.findall(r"[a-z]+", english))
+    stems = {w[:5] for w in words if len(w) > 3}
+
+    def matches(meaning: str) -> bool:
+        return any(t in words or (len(t) > 3 and t[:5] in stems)
+                   for t in re.findall(r"[a-z]+", meaning.lower()) if t not in STOP)
+
+    ordered = sorted(hit.get("meanings", []), key=lambda m: not matches(m))
+    return {**hit, "meanings": ordered, "matched": bool(ordered) and matches(ordered[0])}
+
+
+STOP = {"a", "an", "the", "to", "of", "be", "is", "and", "or", "in", "on", "for", "with", "by", "do"}
+
+
 def check_draft(korean: str, target: str, known_lemmas: set[str],
                 tools: Tools) -> tuple[list[str], str | None, list[str]]:
     problems = []
@@ -162,7 +182,9 @@ def build_lesson(moment: str, relationship: str, known_lemmas: set[str],
     parts = draft.get("parts")
     parts = [{"korean": str(p.get("korean", "")), "meaning": str(p.get("meaning", ""))}
              for p in parts if isinstance(p, dict)] if isinstance(parts, list) else []
-    dictionary = {w: hit for w in new_words if (hit := tools.dictionary(w)) is not None}
+    english = " ".join([str(draft.get("meaning", ""))] + [str(p.get("meaning", "")) for p in parts]).lower()
+    dictionary = {w: fit_to_sentence(hit, english)
+                  for w in new_words if (hit := tools.dictionary(w)) is not None}
     return Lesson(
         dictionary=dictionary,
         korean=korean,
