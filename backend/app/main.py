@@ -560,10 +560,49 @@ def _card_state(c: dict) -> scheduler.CardState:
         due_at=parse_ts(c.get("due_at")), prior_known=c["prior_known"])
 
 
+DECK_NAMES = {"life": "From my day", "webtoon": "Webtoon",
+              **{f"level{k}": v for k, v in irt.LEVEL_NAMES.items()}}
+
+
+def deck_of(card: dict) -> str:
+    if card.get("source") in ("life", "webtoon"):
+        return card["source"]
+    return f"level{(card.get('extra') or {}).get('level', 1)}"
+
+
+@app.get("/cards/decks")
+def card_decks(user_id: str = Depends(current_user), db: DB = Depends(get_db)):
+    """Bundles the learner can pick in Review, with how many cards are due now."""
+    now = now_utc().isoformat()
+    counts: dict[str, dict] = {}
+    for c in db.select("cards", {"user_id": eq(user_id), "select": "source,extra,due_at", "limit": "5000"}):
+        d = counts.setdefault(deck_of(c), {"due": 0, "total": 0})
+        d["total"] += 1
+        d["due"] += (c.get("due_at") or "") <= now
+    order = list(DECK_NAMES)
+    return [{"id": k, "name": DECK_NAMES.get(k, k), **v}
+            for k, v in sorted(counts.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99)]
+
+
 @app.get("/cards/due")
-def due_cards(limit: int = 20, user_id: str = Depends(current_user), db: DB = Depends(get_db)):
-    return db.select("cards", {"user_id": eq(user_id), "due_at": f"lte.{now_utc().isoformat()}",
-                               "order": "due_at", "limit": str(min(limit, 100))})
+def due_cards(limit: int = 20, deck: str | None = None, ahead: bool = False,
+              user_id: str = Depends(current_user), db: DB = Depends(get_db)):
+    """Due cards, optionally from one bundle. `ahead` = study a bundle early:
+    its soonest-due cards. Reviews are still logged and scheduled normally
+    (FSRS accounts for the shorter gap), so the study data stays honest."""
+    limit = min(limit, 100)
+    if not deck:
+        return db.select("cards", {"user_id": eq(user_id), "due_at": f"lte.{now_utc().isoformat()}",
+                                   "order": "due_at", "limit": str(limit)})
+    params = {"user_id": eq(user_id), "order": "due_at", "limit": "5000"}
+    if deck in ("life", "webtoon"):
+        params["source"] = eq(deck)
+    else:
+        params["source"] = eq("textbook")
+    cards = [c for c in db.select("cards", params) if deck_of(c) == deck]
+    now = now_utc().isoformat()
+    due = [c for c in cards if (c.get("due_at") or "") <= now]
+    return (due or (cards if ahead else []))[:limit]
 
 
 class ReviewIn(BaseModel):

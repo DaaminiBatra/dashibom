@@ -164,3 +164,29 @@ def test_dictionary_sense_that_fits_the_sentence_comes_first():
     out = lesson.fit_to_sentence(hit, "the meeting was postponed to tomorrow. was postponed")
     assert out["meanings"][0] == "delay; postponement" and out["matched"]
     assert not lesson.fit_to_sentence(hit, "i like rain")["matched"]
+
+
+def test_review_bundles():
+    from datetime import timedelta
+    db = FakeDB()
+    now = main.now_utc()
+    past, future = (now - timedelta(hours=1)).isoformat(), (now + timedelta(days=3)).isoformat()
+    db.tables["cards"] = [
+        {"id": "a", "user_id": USER, "source": "textbook", "extra": {"level": 1}, "due_at": past},
+        {"id": "b", "user_id": USER, "source": "textbook", "extra": {"level": 2}, "due_at": future},
+        {"id": "c", "user_id": USER, "source": "webtoon", "extra": {}, "due_at": past},
+        {"id": "d", "user_id": USER, "source": "life", "extra": {}, "due_at": future},
+    ]
+    main.app.dependency_overrides[main.get_db] = lambda: db
+    main.app.dependency_overrides[current_user] = lambda: USER
+    c = TestClient(main.app)
+    try:
+        decks = {d["id"]: d for d in c.get("/cards/decks").json()}
+        assert decks["webtoon"]["due"] == 1 and decks["level2"] == {"id": "level2", "name": "Sejong Korean 2", "due": 0, "total": 1}
+        assert [d["id"] for d in c.get("/cards/decks").json()][0] == "life"
+        assert [x["id"] for x in c.get("/cards/due?deck=webtoon").json()] == ["c"]
+        assert c.get("/cards/due?deck=level2").json() == []
+        assert [x["id"] for x in c.get("/cards/due?deck=level2&ahead=true").json()] == ["b"]
+        assert {x["id"] for x in c.get("/cards/due").json()} == {"a", "c"}
+    finally:
+        main.app.dependency_overrides.clear()

@@ -77,6 +77,10 @@ function rustOptions(item) {
   return [...pick, item.meaning].sort(() => Math.random() - 0.5)
 }
 
+const DECK_NAMES = { life: 'From my day', webtoon: 'Webtoon', level1: 'Sejong Korean 1', level2: 'Sejong Korean 2',
+  level3: 'Sejong Korean 3', level4: 'Sejong Korean 4', level5: 'Intermediate' }
+const deckOf = (c) => (c.source === 'life' || c.source === 'webtoon' ? c.source : `level${c.extra?.level || 1}`)
+
 export const demoApi = {
   async me() { return state.profile },
   async setup(b) { Object.assign(state.profile, b); return { ok: true } },
@@ -169,7 +173,21 @@ export const demoApi = {
     }
   },
   async webtoonSave() { await wait(200); return { saved: true, duplicate: false } },
-  async dueCards() { return state.cards.filter((c) => new Date(c.due_at) <= new Date()) },
+  async dueCards(deck, ahead) {
+    const inDeck = state.cards.filter((c) => !deck || deckOf(c) === deck).sort((a, b) => new Date(a.due_at) - new Date(b.due_at))
+    const due = inDeck.filter((c) => new Date(c.due_at) <= new Date())
+    return (due.length || !deck || !ahead ? due : inDeck).slice(0, 30)
+  },
+  async decks() {
+    const m = new Map()
+    for (const c of state.cards) {
+      const id = deckOf(c)
+      const d = m.get(id) || { id, name: DECK_NAMES[id] || id, due: 0, total: 0 }
+      d.total += 1; d.due += new Date(c.due_at) <= new Date() ? 1 : 0
+      m.set(id, d)
+    }
+    return Object.keys(DECK_NAMES).filter((k) => m.has(k)).map((k) => m.get(k))
+  },
   async review(id, grade) {
     const c = state.cards.find((x) => x.id === id)
     const days = [0, 0.01, 2, 4, 9][grade]

@@ -27,14 +27,38 @@ export default function Review() {
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(0)
   const [error, setError] = useState('')
+  const [decks, setDecks] = useState([])
+  const [deck, setDeck] = useState(null)   // null = everything that's due
+  const [ahead, setAhead] = useState(false)
   const [params] = useSearchParams()
   const channel = params.get('nudge') ? 'nudge' : 'app'
 
   useEffect(() => {
     const nudge = params.get('nudge')
     if (nudge) api.nudgeOpened(nudge).catch(() => {})
-    api.dueCards().then(setCards).catch((e) => setError(e.message))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    setCards(null); setI(0); setShown(false); setError('')
+    api.dueCards(deck, ahead).then(setCards).catch((e) => setError(e.message))
+    api.decks().then(setDecks).catch(() => {})
+  }, [deck, ahead])
+
+  const pick = (id) => { setAhead(false); setDeck(id); setDone(0) }
+  const current = decks.find((d) => d.id === deck)
+  const picker = decks.length > 1 && (
+    <div className="-mx-5 mb-5 overflow-x-auto px-5" role="tablist" aria-label="Choose what to review">
+      <div className="flex w-max gap-2">
+        {[{ id: null, name: 'All', due: decks.reduce((n, d) => n + d.due, 0) }, ...decks].map((d) => (
+          <button key={d.id ?? 'all'} role="tab" aria-selected={deck === d.id} onClick={() => pick(d.id)}
+            className={`min-h-10 whitespace-nowrap rounded-full px-4 text-sm ${deck === d.id
+              ? 'bg-jjok text-white' : 'border border-line bg-paper text-meok'}`}>
+            {d.name} <span className={deck === d.id ? 'text-white/70' : 'text-stone'}>{d.due}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
 
   async function grade(g) {
     setBusy(true); setError('')
@@ -47,25 +71,35 @@ export default function Review() {
     setBusy(false)
   }
 
-  if (error && !cards) return <ErrorNote error={error} />
-  if (!cards) return <p className="pt-10 text-center text-stone">Loading…</p>
+  if (error && !cards) return <>{picker}<ErrorNote error={error} /></>
+  if (!cards) return <>{picker}<p className="pt-10 text-center text-stone">Loading…</p></>
 
   const card = cards[i]
   if (!card) {
     return (
-      <section className="space-y-4 pt-16 text-center">
+      <>{picker}
+      <section className="space-y-4 pt-10 text-center">
         <p className="ko text-4xl font-bold text-jjok">잘했어요</p>
-        <p className="text-lg">{done ? `${done} cards reviewed.` : 'Nothing is due right now.'}</p>
+        <p className="text-lg">{done ? `${done} cards reviewed.` : `Nothing is due${current ? ` in ${current.name}` : ''} right now.`}</p>
         <p className="text-stone">The next ones will come back when you’re about to forget them.</p>
+        {current && current.total > 0 && (
+          <button className="block w-full pt-2 text-jjok underline" onClick={() => { setDone(0); setAhead(false); setTimeout(() => setAhead(true)) }}>
+            Study {current.name} ahead anyway
+          </button>
+        )}
         <Link to="/capture" className="inline-block pt-4 text-jjok underline">Capture a moment instead</Link>
       </section>
+      </>
     )
   }
 
   const x = card.extra || {}
   return (
     <section className="flex min-h-[70dvh] flex-col">
-      <p className="text-sm tabular-nums text-stone">{i + 1} of {cards.length}</p>
+      {picker}
+      <p className="text-sm tabular-nums text-stone">
+        {i + 1} of {cards.length}{current ? `, ${current.name}` : ''}{ahead ? ' (studying ahead)' : ''}
+      </p>
 
       <article className="mt-4 flex flex-1 flex-col rounded-3xl bg-paper px-6 py-8 shadow-[0_1px_0_#DDE0D6,0_12px_32px_-20px_rgba(34,48,107,0.35)]">
         <p className={`text-sm ${card.source === 'life' ? 'text-jjok' : 'text-stone'}`}>{sourceCue(card)}</p>

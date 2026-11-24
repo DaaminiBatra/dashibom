@@ -63,7 +63,9 @@ const realApi = {
     return call('/webtoon/read', { method: 'POST', body: fd })
   },
   webtoonSave: (item) => call('/webtoon/save', { method: 'POST', body: item }),
-  dueCards: () => call('/cards/due?limit=30'),
+  dueCards: (deck, ahead) =>
+    call(`/cards/due?limit=30${deck ? `&deck=${deck}` : ''}${ahead ? '&ahead=true' : ''}`),
+  decks: () => call('/cards/decks'),
   review: (id, grade, channel = 'app') =>
     call(`/cards/${id}/review`, { method: 'POST', body: { grade, channel } }),
   stats: () => call('/stats'),
