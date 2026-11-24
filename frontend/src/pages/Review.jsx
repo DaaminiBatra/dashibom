@@ -11,8 +11,11 @@ const GRADES = [
   { g: 4, label: 'Easy', tone: 'bg-jjok-soft' },
 ]
 
+const x_kind = (card) => card.extra?.kind
+
 function sourceCue(card) {
   if (card.source === 'life') return `From your day, to ${toWhom(card.extra?.relationship)}`
+  if (card.source === 'webtoon') return x_kind(card) === 'webtoon_line' ? 'A line from a webtoon' : 'A word from a webtoon'
   if (card.prior_known) return `From ${card.extra?.level_name}, coming back`
   return card.extra?.level_name ? `New, ${card.extra.level_name}` : 'New'
 }
@@ -84,6 +87,12 @@ export default function Review() {
           <div className="reveal mt-6 space-y-4 border-t border-line pt-6">
             <p className="text-xl">{card.back}</p>
             {x.romanization && <p className="text-sm text-stone">{x.romanization}</p>}
+            {x.kind === 'webtoon_word' && x.context && (
+              <p className="rounded-lg bg-hanji px-3 py-2 text-sm">
+                <span className="ko">{x.context}</span>
+                {x.context_translation && <span className="block text-stone">{x.context_translation}</span>}
+              </p>
+            )}
             {x.parts?.length > 0 && (
               <ul className="flex flex-wrap gap-2">
                 {x.parts.map((p, k) => (
