@@ -172,8 +172,8 @@ def test_review_bundles():
     now = main.now_utc()
     past, future = (now - timedelta(hours=1)).isoformat(), (now + timedelta(days=3)).isoformat()
     db.tables["cards"] = [
-        {"id": "a", "user_id": USER, "source": "textbook", "extra": {"level": 1}, "due_at": past},
-        {"id": "b", "user_id": USER, "source": "textbook", "extra": {"level": 2}, "due_at": future},
+        {"id": "a", "user_id": USER, "source": "textbook", "item_id": "sj1-01-v01", "extra": {"level": 1}, "due_at": past},
+        {"id": "b", "user_id": USER, "source": "textbook", "item_id": "sj2-01-v01", "extra": {"level": 2}, "due_at": future},
         {"id": "c", "user_id": USER, "source": "webtoon", "extra": {}, "due_at": past},
         {"id": "d", "user_id": USER, "source": "life", "extra": {}, "due_at": future},
     ]
@@ -197,8 +197,8 @@ def test_old_intermediate_cards_are_hidden():
     db = FakeDB()
     past = (main.now_utc() - timedelta(hours=1)).isoformat()
     db.tables["cards"] = [
-        {"id": "x", "user_id": USER, "source": "textbook", "extra": {"level": 5}, "due_at": past},
-        {"id": "y", "user_id": USER, "source": "textbook", "extra": {"level": 4}, "due_at": past},
+        {"id": "x", "user_id": USER, "source": "textbook", "item_id": "sj5-01-v01", "extra": {"level": 5}, "due_at": past},
+        {"id": "y", "user_id": USER, "source": "textbook", "item_id": "sj4-01-v01", "extra": {"level": 4}, "due_at": past},
         {"id": "z", "user_id": USER, "source": "life", "extra": {}, "due_at": past},
     ]
     main.app.dependency_overrides[main.get_db] = lambda: db
@@ -209,3 +209,35 @@ def test_old_intermediate_cards_are_hidden():
         assert "level5" not in {d["id"] for d in c.get("/cards/decks").json()}
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_old_accounts_get_workbook_cards_once():
+    from datetime import timedelta
+    db = FakeDB()
+    past = (main.now_utc() - timedelta(hours=1)).isoformat()
+    db.tables["cards"] = [{"id": "old", "user_id": USER, "source": "textbook", "item_id": "v1-01",
+                           "extra": {"level": 1}, "due_at": past}]
+    main.app.dependency_overrides[main.get_db] = lambda: db
+    main.app.dependency_overrides[current_user] = lambda: USER
+    c = TestClient(main.app)
+    try:
+        decks = {d["id"]: d for d in c.get("/cards/decks").json()}
+        n = len(db.tables["cards"])
+        assert n == 1 + sum(1 for it in main.get_bank())          # all four books seeded (completed level 4)
+        assert decks["level1"]["total"] > 150 and "old" not in {x["id"] for x in c.get("/cards/due").json()}
+        c.get("/cards/decks")
+        assert len(db.tables["cards"]) == n                          # only once
+        card = next(x for x in db.tables["cards"] if x["item_id"] == "sj1-03-v01")
+        assert card["front"] == "책상" and card["extra"]["level_name"] == "Sejong Korean 1 · Lesson 3 · 위치"
+        due_now = [x for x in db.tables["cards"] if x["item_id"].startswith("sj") and x["due_at"] <= main.now_utc().isoformat()]
+        assert len(due_now) < 40                                     # gradual, not a flood
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_workbook_bank_shape():
+    bank = main.get_bank()
+    assert len(bank) > 900 and len({b.id for b in bank}) == len(bank)
+    assert {(b.level, b.lesson) for b in bank if b.kind == "grammar"} >= {(1, 1), (4, 14)}
+    assert all(b.meaning for b in bank)
+    assert "책상" in main.textbook_lemmas(1) and "약속" in main.textbook_lemmas(1)

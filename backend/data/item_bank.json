@@ -1,870 +1,9702 @@
 [
- {
-  "id": "v1-01",
-  "kind": "vocab",
-  "korean": "학교",
-  "meaning": "school",
-  "level": 1
- },
- {
-  "id": "v1-02",
-  "kind": "vocab",
-  "korean": "물",
-  "meaning": "water",
-  "level": 1
- },
- {
-  "id": "v1-03",
-  "kind": "vocab",
-  "korean": "친구",
-  "meaning": "friend",
-  "level": 1
- },
- {
-  "id": "v1-04",
-  "kind": "vocab",
-  "korean": "가족",
-  "meaning": "family",
-  "level": 1
- },
- {
-  "id": "v1-05",
-  "kind": "vocab",
-  "korean": "밥",
-  "meaning": "rice / meal",
-  "level": 1
- },
- {
-  "id": "v1-06",
-  "kind": "vocab",
-  "korean": "책",
-  "meaning": "book",
-  "level": 1
- },
- {
-  "id": "v1-07",
-  "kind": "vocab",
-  "korean": "집",
-  "meaning": "house / home",
-  "level": 1
- },
- {
-  "id": "v1-08",
-  "kind": "vocab",
-  "korean": "가다",
-  "meaning": "to go",
-  "level": 1
- },
- {
-  "id": "v1-09",
-  "kind": "vocab",
-  "korean": "오다",
-  "meaning": "to come",
-  "level": 1
- },
- {
-  "id": "v1-10",
-  "kind": "vocab",
-  "korean": "먹다",
-  "meaning": "to eat",
-  "level": 1
- },
- {
-  "id": "v1-11",
-  "kind": "vocab",
-  "korean": "마시다",
-  "meaning": "to drink",
-  "level": 1
- },
- {
-  "id": "v1-12",
-  "kind": "vocab",
-  "korean": "보다",
-  "meaning": "to see / watch",
-  "level": 1
- },
- {
-  "id": "v1-13",
-  "kind": "vocab",
-  "korean": "좋다",
-  "meaning": "to be good",
-  "level": 1
- },
- {
-  "id": "v1-14",
-  "kind": "vocab",
-  "korean": "크다",
-  "meaning": "to be big",
-  "level": 1
- },
- {
-  "id": "v1-15",
-  "kind": "vocab",
-  "korean": "작다",
-  "meaning": "to be small",
-  "level": 1
- },
- {
-  "id": "v1-16",
-  "kind": "vocab",
-  "korean": "이름",
-  "meaning": "name",
-  "level": 1
- },
- {
-  "id": "v1-17",
-  "kind": "vocab",
-  "korean": "시간",
-  "meaning": "time",
-  "level": 1
- },
- {
-  "id": "v1-18",
-  "kind": "vocab",
-  "korean": "오늘",
-  "meaning": "today",
-  "level": 1
- },
- {
-  "id": "v1-19",
-  "kind": "vocab",
-  "korean": "내일",
-  "meaning": "tomorrow",
-  "level": 1
- },
- {
-  "id": "v1-20",
-  "kind": "vocab",
-  "korean": "어제",
-  "meaning": "yesterday",
-  "level": 1
- },
- {
-  "id": "v1-21",
-  "kind": "vocab",
-  "korean": "사과",
-  "meaning": "apple",
-  "level": 1
- },
- {
-  "id": "v1-22",
-  "kind": "vocab",
-  "korean": "돈",
-  "meaning": "money",
-  "level": 1
- },
- {
-  "id": "v1-23",
-  "kind": "vocab",
-  "korean": "사다",
-  "meaning": "to buy",
-  "level": 1
- },
- {
-  "id": "v1-24",
-  "kind": "vocab",
-  "korean": "공부하다",
-  "meaning": "to study",
-  "level": 1
- },
- {
-  "id": "v1-25",
-  "kind": "vocab",
-  "korean": "일하다",
-  "meaning": "to work",
-  "level": 1
- },
- {
-  "id": "v2-01",
-  "kind": "vocab",
-  "korean": "날씨",
-  "meaning": "weather",
-  "level": 2
- },
- {
-  "id": "v2-02",
-  "kind": "vocab",
-  "korean": "여행",
-  "meaning": "travel / trip",
-  "level": 2
- },
- {
-  "id": "v2-03",
-  "kind": "vocab",
-  "korean": "주말",
-  "meaning": "weekend",
-  "level": 2
- },
- {
-  "id": "v2-04",
-  "kind": "vocab",
-  "korean": "약속",
-  "meaning": "appointment / promise",
-  "level": 2
- },
- {
-  "id": "v2-05",
-  "kind": "vocab",
-  "korean": "음식",
-  "meaning": "food",
-  "level": 2
- },
- {
-  "id": "v2-06",
-  "kind": "vocab",
-  "korean": "영화",
-  "meaning": "movie",
-  "level": 2
- },
- {
-  "id": "v2-07",
-  "kind": "vocab",
-  "korean": "병원",
-  "meaning": "hospital",
-  "level": 2
- },
- {
-  "id": "v2-08",
-  "kind": "vocab",
-  "korean": "아프다",
-  "meaning": "to be sick / hurt",
-  "level": 2
- },
- {
-  "id": "v2-09",
-  "kind": "vocab",
-  "korean": "바쁘다",
-  "meaning": "to be busy",
-  "level": 2
- },
- {
-  "id": "v2-10",
-  "kind": "vocab",
-  "korean": "배우다",
-  "meaning": "to learn",
-  "level": 2
- },
- {
-  "id": "v2-11",
-  "kind": "vocab",
-  "korean": "가르치다",
-  "meaning": "to teach",
-  "level": 2
- },
- {
-  "id": "v2-12",
-  "kind": "vocab",
-  "korean": "기다리다",
-  "meaning": "to wait",
-  "level": 2
- },
- {
-  "id": "v2-13",
-  "kind": "vocab",
-  "korean": "만나다",
-  "meaning": "to meet",
-  "level": 2
- },
- {
-  "id": "v2-14",
-  "kind": "vocab",
-  "korean": "전화하다",
-  "meaning": "to make a phone call",
-  "level": 2
- },
- {
-  "id": "v2-15",
-  "kind": "vocab",
-  "korean": "길",
-  "meaning": "road / way",
-  "level": 2
- },
- {
-  "id": "v2-16",
-  "kind": "vocab",
-  "korean": "지하철",
-  "meaning": "subway / metro",
-  "level": 2
- },
- {
-  "id": "v2-17",
-  "kind": "vocab",
-  "korean": "버스",
-  "meaning": "bus",
-  "level": 2
- },
- {
-  "id": "v2-18",
-  "kind": "vocab",
-  "korean": "가깝다",
-  "meaning": "to be near",
-  "level": 2
- },
- {
-  "id": "v2-19",
-  "kind": "vocab",
-  "korean": "멀다",
-  "meaning": "to be far",
-  "level": 2
- },
- {
-  "id": "v2-20",
-  "kind": "vocab",
-  "korean": "맵다",
-  "meaning": "to be spicy",
-  "level": 2
- },
- {
-  "id": "v2-21",
-  "kind": "vocab",
-  "korean": "선물",
-  "meaning": "gift",
-  "level": 2
- },
- {
-  "id": "v2-22",
-  "kind": "vocab",
-  "korean": "생일",
-  "meaning": "birthday",
-  "level": 2
- },
- {
-  "id": "v2-23",
-  "kind": "vocab",
-  "korean": "계절",
-  "meaning": "season",
-  "level": 2
- },
- {
-  "id": "v2-24",
-  "kind": "vocab",
-  "korean": "옷",
-  "meaning": "clothes",
-  "level": 2
- },
- {
-  "id": "v2-25",
-  "kind": "vocab",
-  "korean": "입다",
-  "meaning": "to wear (clothes)",
-  "level": 2
- },
- {
-  "id": "v3-01",
-  "kind": "vocab",
-  "korean": "회의",
-  "meaning": "meeting",
-  "level": 3
- },
- {
-  "id": "v3-02",
-  "kind": "vocab",
-  "korean": "회사",
-  "meaning": "company",
-  "level": 3
- },
- {
-  "id": "v3-03",
-  "kind": "vocab",
-  "korean": "동료",
-  "meaning": "colleague",
-  "level": 3
- },
- {
-  "id": "v3-04",
-  "kind": "vocab",
-  "korean": "경험",
-  "meaning": "experience",
-  "level": 3
- },
- {
-  "id": "v3-05",
-  "kind": "vocab",
-  "korean": "취미",
-  "meaning": "hobby",
-  "level": 3
- },
- {
-  "id": "v3-06",
-  "kind": "vocab",
-  "korean": "건강",
-  "meaning": "health",
-  "level": 3
- },
- {
-  "id": "v3-07",
-  "kind": "vocab",
-  "korean": "운동",
-  "meaning": "exercise",
-  "level": 3
- },
- {
-  "id": "v3-08",
-  "kind": "vocab",
-  "korean": "준비하다",
-  "meaning": "to prepare",
-  "level": 3
- },
- {
-  "id": "v3-09",
-  "kind": "vocab",
-  "korean": "연락하다",
-  "meaning": "to contact",
-  "level": 3
- },
- {
-  "id": "v3-10",
-  "kind": "vocab",
-  "korean": "늦다",
-  "meaning": "to be late",
-  "level": 3
- },
- {
-  "id": "v3-11",
-  "kind": "vocab",
-  "korean": "빌리다",
-  "meaning": "to borrow",
-  "level": 3
- },
- {
-  "id": "v3-12",
-  "kind": "vocab",
-  "korean": "빌려주다",
-  "meaning": "to lend",
-  "level": 3
- },
- {
-  "id": "v3-13",
-  "kind": "vocab",
-  "korean": "잃어버리다",
-  "meaning": "to lose (an item)",
-  "level": 3
- },
- {
-  "id": "v3-14",
-  "kind": "vocab",
-  "korean": "찾다",
-  "meaning": "to look for / find",
-  "level": 3
- },
- {
-  "id": "v3-15",
-  "kind": "vocab",
-  "korean": "고장 나다",
-  "meaning": "to break down",
-  "level": 3
- },
- {
-  "id": "v3-16",
-  "kind": "vocab",
-  "korean": "이사하다",
-  "meaning": "to move (house)",
-  "level": 3
- },
- {
-  "id": "v3-17",
-  "kind": "vocab",
-  "korean": "결혼하다",
-  "meaning": "to get married",
-  "level": 3
- },
- {
-  "id": "v3-18",
-  "kind": "vocab",
-  "korean": "초대하다",
-  "meaning": "to invite",
-  "level": 3
- },
- {
-  "id": "v3-19",
-  "kind": "vocab",
-  "korean": "복잡하다",
-  "meaning": "to be crowded / complicated",
-  "level": 3
- },
- {
-  "id": "v3-20",
-  "kind": "vocab",
-  "korean": "조용하다",
-  "meaning": "to be quiet",
-  "level": 3
- },
- {
-  "id": "v3-21",
-  "kind": "vocab",
-  "korean": "편리하다",
-  "meaning": "to be convenient",
-  "level": 3
- },
- {
-  "id": "v3-22",
-  "kind": "vocab",
-  "korean": "걱정하다",
-  "meaning": "to worry",
-  "level": 3
- },
- {
-  "id": "v3-23",
-  "kind": "vocab",
-  "korean": "기억하다",
-  "meaning": "to remember",
-  "level": 3
- },
- {
-  "id": "v3-24",
-  "kind": "vocab",
-  "korean": "잊어버리다",
-  "meaning": "to forget",
-  "level": 3
- },
- {
-  "id": "v3-25",
-  "kind": "vocab",
-  "korean": "부탁하다",
-  "meaning": "to ask a favour",
-  "level": 3
- },
- {
-  "id": "v4-01",
-  "kind": "vocab",
-  "korean": "문화",
-  "meaning": "culture",
-  "level": 4
- },
- {
-  "id": "v4-02",
-  "kind": "vocab",
-  "korean": "관심",
-  "meaning": "interest",
-  "level": 4
- },
- {
-  "id": "v4-03",
-  "kind": "vocab",
-  "korean": "목표",
-  "meaning": "goal",
-  "level": 4
- },
- {
-  "id": "v4-04",
-  "kind": "vocab",
-  "korean": "계획",
-  "meaning": "plan",
-  "level": 4
- },
- {
-  "id": "v4-05",
-  "kind": "vocab",
-  "korean": "결정하다",
-  "meaning": "to decide",
-  "level": 4
- },
- {
-  "id": "v4-06",
-  "kind": "vocab",
-  "korean": "발표하다",
-  "meaning": "to present / announce",
-  "level": 4
- },
- {
-  "id": "v4-07",
-  "kind": "vocab",
-  "korean": "설명하다",
-  "meaning": "to explain",
-  "level": 4
- },
- {
-  "id": "v4-08",
-  "kind": "vocab",
-  "korean": "비교하다",
-  "meaning": "to compare",
-  "level": 4
- },
- {
-  "id": "v4-09",
-  "kind": "vocab",
-  "korean": "참여하다",
-  "meaning": "to participate",
-  "level": 4
- },
- {
-  "id": "v4-10",
-  "kind": "vocab",
-  "korean": "노력하다",
-  "meaning": "to make an effort",
-  "level": 4
- },
- {
-  "id": "v4-11",
-  "kind": "vocab",
-  "korean": "성공하다",
-  "meaning": "to succeed",
-  "level": 4
- },
- {
-  "id": "v4-12",
-  "kind": "vocab",
-  "korean": "실수",
-  "meaning": "mistake",
-  "level": 4
- },
- {
-  "id": "v4-13",
-  "kind": "vocab",
-  "korean": "습관",
-  "meaning": "habit",
-  "level": 4
- },
- {
-  "id": "v4-14",
-  "kind": "vocab",
-  "korean": "환경",
-  "meaning": "environment",
-  "level": 4
- },
- {
-  "id": "v4-15",
-  "kind": "vocab",
-  "korean": "교통",
-  "meaning": "traffic / transport",
-  "level": 4
- },
- {
-  "id": "v4-16",
-  "kind": "vocab",
-  "korean": "사고",
-  "meaning": "accident",
-  "level": 4
- },
- {
-  "id": "v4-17",
-  "kind": "vocab",
-  "korean": "소식",
-  "meaning": "news (personal)",
-  "level": 4
- },
- {
-  "id": "v4-18",
-  "kind": "vocab",
-  "korean": "기회",
-  "meaning": "opportunity",
-  "level": 4
- },
- {
-  "id": "v4-19",
-  "kind": "vocab",
-  "korean": "자신감",
-  "meaning": "self-confidence",
-  "level": 4
- },
- {
-  "id": "v4-20",
-  "kind": "vocab",
-  "korean": "스트레스",
-  "meaning": "stress",
-  "level": 4
- },
- {
-  "id": "v4-21",
-  "kind": "vocab",
-  "korean": "해결하다",
-  "meaning": "to solve",
-  "level": 4
- },
- {
-  "id": "v4-22",
-  "kind": "vocab",
-  "korean": "포기하다",
-  "meaning": "to give up",
-  "level": 4
- },
- {
-  "id": "v4-23",
-  "kind": "vocab",
-  "korean": "익숙하다",
-  "meaning": "to be familiar / used to",
-  "level": 4
- },
- {
-  "id": "v4-24",
-  "kind": "vocab",
-  "korean": "부족하다",
-  "meaning": "to be lacking",
-  "level": 4
- },
- {
-  "id": "v4-25",
-  "kind": "vocab",
-  "korean": "필요하다",
-  "meaning": "to be necessary",
-  "level": 4
- },
- {
-  "id": "g1-01",
-  "kind": "grammar",
-  "korean": "-아요/어요",
-  "meaning": "polite present ending",
-  "level": 1
- },
- {
-  "id": "g1-02",
-  "kind": "grammar",
-  "korean": "-았어요/었어요",
-  "meaning": "polite past tense",
-  "level": 1
- },
- {
-  "id": "g1-03",
-  "kind": "grammar",
-  "korean": "-고 싶다",
-  "meaning": "to want to (do)",
-  "level": 1
- },
- {
-  "id": "g1-04",
-  "kind": "grammar",
-  "korean": "-(으)세요",
-  "meaning": "please do (polite request)",
-  "level": 1
- },
- {
-  "id": "g1-05",
-  "kind": "grammar",
-  "korean": "-지 않다",
-  "meaning": "negation: not (do)",
-  "level": 1
- },
- {
-  "id": "g1-06",
-  "kind": "grammar",
-  "korean": "-(으)러 가다",
-  "meaning": "to go in order to (do)",
-  "level": 1
- },
- {
-  "id": "g2-01",
-  "kind": "grammar",
-  "korean": "-(으)ㄹ 거예요",
-  "meaning": "future / will",
-  "level": 2
- },
- {
-  "id": "g2-02",
-  "kind": "grammar",
-  "korean": "-고 있다",
-  "meaning": "be doing (progressive)",
-  "level": 2
- },
- {
-  "id": "g2-03",
-  "kind": "grammar",
-  "korean": "-(으)ㄹ 수 있다",
-  "meaning": "can / be able to",
-  "level": 2
- },
- {
-  "id": "g2-04",
-  "kind": "grammar",
-  "korean": "-아서/어서",
-  "meaning": "because / and then",
-  "level": 2
- },
- {
-  "id": "g2-05",
-  "kind": "grammar",
-  "korean": "-(으)면",
-  "meaning": "if / when",
-  "level": 2
- },
- {
-  "id": "g2-06",
-  "kind": "grammar",
-  "korean": "-지만",
-  "meaning": "but / although",
-  "level": 2
- },
- {
-  "id": "g3-01",
-  "kind": "grammar",
-  "korean": "-(으)ㄴ 적이 있다",
-  "meaning": "have experience of (doing)",
-  "level": 3
- },
- {
-  "id": "g3-02",
-  "kind": "grammar",
-  "korean": "-기 때문에",
-  "meaning": "because of (doing)",
-  "level": 3
- },
- {
-  "id": "g3-03",
-  "kind": "grammar",
-  "korean": "-아야/어야 하다",
-  "meaning": "have to / must",
-  "level": 3
- },
- {
-  "id": "g3-04",
-  "kind": "grammar",
-  "korean": "-(으)ㄹ게요",
-  "meaning": "I will (promise to listener)",
-  "level": 3
- },
- {
-  "id": "g3-05",
-  "kind": "grammar",
-  "korean": "-는데",
-  "meaning": "background: and / but (context)",
-  "level": 3
- },
- {
-  "id": "g3-06",
-  "kind": "grammar",
-  "korean": "-(으)ㄴ 후에",
-  "meaning": "after (doing)",
-  "level": 3
- },
- {
-  "id": "g4-01",
-  "kind": "grammar",
-  "korean": "-게 되다",
-  "meaning": "end up / come to (do)",
-  "level": 4
- },
- {
-  "id": "g4-02",
-  "kind": "grammar",
-  "korean": "-(으)ㄹ까 봐",
-  "meaning": "worried that ... might",
-  "level": 4
- },
- {
-  "id": "g4-03",
-  "kind": "grammar",
-  "korean": "-는 동안",
-  "meaning": "while / during",
-  "level": 4
- },
- {
-  "id": "g4-04",
-  "kind": "grammar",
-  "korean": "-아/어 보니까",
-  "meaning": "having tried it, I found",
-  "level": 4
- },
- {
-  "id": "g4-05",
-  "kind": "grammar",
-  "korean": "-(으)ㄹ 뻔하다",
-  "meaning": "almost (did)",
-  "level": 4
- },
- {
-  "id": "g4-06",
-  "kind": "grammar",
-  "korean": "-던",
-  "meaning": "retrospective: used to / was",
-  "level": 4
- }
+{
+"id": "sj1-01-v01",
+"kind": "vocab",
+"korean": "한국 사람",
+"meaning": "Korean (person)",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "국적"
+},
+{
+"id": "sj1-01-v02",
+"kind": "vocab",
+"korean": "일본 사람",
+"meaning": "Japanese (person)",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "국적"
+},
+{
+"id": "sj1-01-v03",
+"kind": "vocab",
+"korean": "몽골 사람",
+"meaning": "Mongolian (person)",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "국적"
+},
+{
+"id": "sj1-01-v04",
+"kind": "vocab",
+"korean": "중국 사람",
+"meaning": "Chinese (person)",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "국적"
+},
+{
+"id": "sj1-01-v05",
+"kind": "vocab",
+"korean": "베트남 사람",
+"meaning": "Vietnamese (person)",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "국적"
+},
+{
+"id": "sj1-01-v06",
+"kind": "vocab",
+"korean": "태국 사람",
+"meaning": "Thai (person)",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "국적"
+},
+{
+"id": "sj1-01-v07",
+"kind": "vocab",
+"korean": "학생",
+"meaning": "student",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "직업"
+},
+{
+"id": "sj1-01-v08",
+"kind": "vocab",
+"korean": "선생님",
+"meaning": "teacher",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "직업"
+},
+{
+"id": "sj1-01-v09",
+"kind": "vocab",
+"korean": "회사원",
+"meaning": "office worker",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "직업"
+},
+{
+"id": "sj1-01-v10",
+"kind": "vocab",
+"korean": "의사",
+"meaning": "doctor",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "직업"
+},
+{
+"id": "sj1-01-v11",
+"kind": "vocab",
+"korean": "경찰",
+"meaning": "police",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "직업"
+},
+{
+"id": "sj1-01-v12",
+"kind": "vocab",
+"korean": "공무원",
+"meaning": "government employee",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "직업"
+},
+{
+"id": "sj1-01-g1",
+"kind": "grammar",
+"korean": "이에요/예요",
+"meaning": "to be (polite): 학생이에요 'I'm a student'",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "문법"
+},
+{
+"id": "sj1-01-g2",
+"kind": "grammar",
+"korean": "은/는",
+"meaning": "topic marker: 저는 'as for me'",
+"level": 1,
+"lesson": 1,
+"title": "자기소개",
+"category": "문법"
+},
+{
+"id": "sj1-02-v01",
+"kind": "vocab",
+"korean": "일하다",
+"meaning": "to work",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "동작"
+},
+{
+"id": "sj1-02-v02",
+"kind": "vocab",
+"korean": "공부하다",
+"meaning": "to study",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "동작"
+},
+{
+"id": "sj1-02-v03",
+"kind": "vocab",
+"korean": "운동하다",
+"meaning": "to exercise",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "동작"
+},
+{
+"id": "sj1-02-v04",
+"kind": "vocab",
+"korean": "자다",
+"meaning": "to sleep",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "동작"
+},
+{
+"id": "sj1-02-v05",
+"kind": "vocab",
+"korean": "전화하다",
+"meaning": "to make a phone call",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "동작"
+},
+{
+"id": "sj1-02-v06",
+"kind": "vocab",
+"korean": "이야기하다",
+"meaning": "to talk; to converse",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "동작"
+},
+{
+"id": "sj1-02-v07",
+"kind": "vocab",
+"korean": "학교",
+"meaning": "school",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "장소"
+},
+{
+"id": "sj1-02-v08",
+"kind": "vocab",
+"korean": "회사",
+"meaning": "company",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "장소"
+},
+{
+"id": "sj1-02-v09",
+"kind": "vocab",
+"korean": "집",
+"meaning": "house",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "장소"
+},
+{
+"id": "sj1-02-v10",
+"kind": "vocab",
+"korean": "공원",
+"meaning": "park",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "장소"
+},
+{
+"id": "sj1-02-v11",
+"kind": "vocab",
+"korean": "식당",
+"meaning": "restaurant",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "장소"
+},
+{
+"id": "sj1-02-v12",
+"kind": "vocab",
+"korean": "시장",
+"meaning": "market",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "장소"
+},
+{
+"id": "sj1-02-g1",
+"kind": "grammar",
+"korean": "-아요/어요",
+"meaning": "polite present ending: 가요 'I go'",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "문법"
+},
+{
+"id": "sj1-02-g2",
+"kind": "grammar",
+"korean": "에 가다",
+"meaning": "to go to (a place): 학교에 가요",
+"level": 1,
+"lesson": 2,
+"title": "일상생활",
+"category": "문법"
+},
+{
+"id": "sj1-03-v01",
+"kind": "vocab",
+"korean": "책상",
+"meaning": "desk",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "물건"
+},
+{
+"id": "sj1-03-v02",
+"kind": "vocab",
+"korean": "의자",
+"meaning": "chair",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "물건"
+},
+{
+"id": "sj1-03-v03",
+"kind": "vocab",
+"korean": "펜",
+"meaning": "pen",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "물건"
+},
+{
+"id": "sj1-03-v04",
+"kind": "vocab",
+"korean": "가방",
+"meaning": "bag/backpack",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "물건"
+},
+{
+"id": "sj1-03-v05",
+"kind": "vocab",
+"korean": "앞",
+"meaning": "front",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-v06",
+"kind": "vocab",
+"korean": "뒤",
+"meaning": "behind",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-v07",
+"kind": "vocab",
+"korean": "위",
+"meaning": "the top side, above",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-v08",
+"kind": "vocab",
+"korean": "아래/밑",
+"meaning": "under, underneath, below",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-v09",
+"kind": "vocab",
+"korean": "옆",
+"meaning": "beside",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-v10",
+"kind": "vocab",
+"korean": "안",
+"meaning": "inside",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-v11",
+"kind": "vocab",
+"korean": "밖",
+"meaning": "out, outside",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "위치"
+},
+{
+"id": "sj1-03-g1",
+"kind": "grammar",
+"korean": "이/가",
+"meaning": "subject marker",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "문법"
+},
+{
+"id": "sj1-03-g2",
+"kind": "grammar",
+"korean": "에 있다/없다",
+"meaning": "to be / not be at (a place)",
+"level": 1,
+"lesson": 3,
+"title": "위치",
+"category": "문법"
+},
+{
+"id": "sj1-04-v01",
+"kind": "vocab",
+"korean": "사과",
+"meaning": "apple",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "쇼핑 물건"
+},
+{
+"id": "sj1-04-v02",
+"kind": "vocab",
+"korean": "오렌지",
+"meaning": "orange (fruit)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "쇼핑 물건"
+},
+{
+"id": "sj1-04-v03",
+"kind": "vocab",
+"korean": "빵",
+"meaning": "bread",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "쇼핑 물건"
+},
+{
+"id": "sj1-04-v04",
+"kind": "vocab",
+"korean": "우유",
+"meaning": "milk",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "쇼핑 물건"
+},
+{
+"id": "sj1-04-v05",
+"kind": "vocab",
+"korean": "주스",
+"meaning": "juice",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "쇼핑 물건"
+},
+{
+"id": "sj1-04-v06",
+"kind": "vocab",
+"korean": "물",
+"meaning": "water",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "쇼핑 물건"
+},
+{
+"id": "sj1-04-v07",
+"kind": "vocab",
+"korean": "영",
+"meaning": "zero",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v08",
+"kind": "vocab",
+"korean": "일",
+"meaning": "one (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v09",
+"kind": "vocab",
+"korean": "이",
+"meaning": "two (Sino-Korean); tooth",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v10",
+"kind": "vocab",
+"korean": "삼",
+"meaning": "three (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v11",
+"kind": "vocab",
+"korean": "사",
+"meaning": "four (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v12",
+"kind": "vocab",
+"korean": "오",
+"meaning": "five (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v13",
+"kind": "vocab",
+"korean": "육",
+"meaning": "6 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v14",
+"kind": "vocab",
+"korean": "칠",
+"meaning": "7 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v15",
+"kind": "vocab",
+"korean": "팔",
+"meaning": "eight (Sino-Korean); arm",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v16",
+"kind": "vocab",
+"korean": "구",
+"meaning": "nine (Sino-Korean)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v17",
+"kind": "vocab",
+"korean": "십",
+"meaning": "10 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v18",
+"kind": "vocab",
+"korean": "이십",
+"meaning": "20 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v19",
+"kind": "vocab",
+"korean": "백",
+"meaning": "100 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v20",
+"kind": "vocab",
+"korean": "천",
+"meaning": "1000 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-v21",
+"kind": "vocab",
+"korean": "만",
+"meaning": "10,000 (sino)",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "한자어 수"
+},
+{
+"id": "sj1-04-g1",
+"kind": "grammar",
+"korean": "을/를",
+"meaning": "object marker",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "문법"
+},
+{
+"id": "sj1-04-g2",
+"kind": "grammar",
+"korean": "-(으)세요",
+"meaning": "polite request: 주세요 'please give'",
+"level": 1,
+"lesson": 4,
+"title": "물건 사기 1",
+"category": "문법"
+},
+{
+"id": "sj1-05-v01",
+"kind": "vocab",
+"korean": "하나",
+"meaning": "1 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v02",
+"kind": "vocab",
+"korean": "둘",
+"meaning": "2 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v03",
+"kind": "vocab",
+"korean": "셋",
+"meaning": "3 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v04",
+"kind": "vocab",
+"korean": "넷",
+"meaning": "4 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v05",
+"kind": "vocab",
+"korean": "다섯",
+"meaning": "5 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v06",
+"kind": "vocab",
+"korean": "여섯",
+"meaning": "6 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v07",
+"kind": "vocab",
+"korean": "일곱",
+"meaning": "7 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v08",
+"kind": "vocab",
+"korean": "여덟",
+"meaning": "8 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v09",
+"kind": "vocab",
+"korean": "아홉",
+"meaning": "9 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v10",
+"kind": "vocab",
+"korean": "열",
+"meaning": "10 (native)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "고유어 수"
+},
+{
+"id": "sj1-05-v11",
+"kind": "vocab",
+"korean": "개",
+"meaning": "counter for things",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "단위 명사"
+},
+{
+"id": "sj1-05-v12",
+"kind": "vocab",
+"korean": "명",
+"meaning": "counter for people",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "단위 명사"
+},
+{
+"id": "sj1-05-v13",
+"kind": "vocab",
+"korean": "권",
+"meaning": "a counter for books/magazines/etc",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "단위 명사"
+},
+{
+"id": "sj1-05-v14",
+"kind": "vocab",
+"korean": "잔",
+"meaning": "a counter for a glass or cup",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "단위 명사"
+},
+{
+"id": "sj1-05-g1",
+"kind": "grammar",
+"korean": "-ㅂ니다/습니다",
+"meaning": "formal polite ending: 감사합니다",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "문법"
+},
+{
+"id": "sj1-05-g2",
+"kind": "grammar",
+"korean": "하고",
+"meaning": "and, with (between nouns)",
+"level": 1,
+"lesson": 5,
+"title": "물건 사기 2",
+"category": "문법"
+},
+{
+"id": "sj1-06-v01",
+"kind": "vocab",
+"korean": "보다",
+"meaning": "to see",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "동작"
+},
+{
+"id": "sj1-06-v02",
+"kind": "vocab",
+"korean": "읽다",
+"meaning": "to read",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "동작"
+},
+{
+"id": "sj1-06-v03",
+"kind": "vocab",
+"korean": "듣다",
+"meaning": "to listen, hear",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "동작"
+},
+{
+"id": "sj1-06-v04",
+"kind": "vocab",
+"korean": "먹다",
+"meaning": "to eat",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "동작"
+},
+{
+"id": "sj1-06-v05",
+"kind": "vocab",
+"korean": "마시다",
+"meaning": "to drink",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "동작"
+},
+{
+"id": "sj1-06-v06",
+"kind": "vocab",
+"korean": "만나다",
+"meaning": "to meet",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "동작"
+},
+{
+"id": "sj1-06-v07",
+"kind": "vocab",
+"korean": "극장",
+"meaning": "theater, cinema",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "장소"
+},
+{
+"id": "sj1-06-v08",
+"kind": "vocab",
+"korean": "도서관",
+"meaning": "library",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "장소"
+},
+{
+"id": "sj1-06-v09",
+"kind": "vocab",
+"korean": "백화점",
+"meaning": "department store",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "장소"
+},
+{
+"id": "sj1-06-v10",
+"kind": "vocab",
+"korean": "커피숍",
+"meaning": "coffee shop",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "장소"
+},
+{
+"id": "sj1-06-g1",
+"kind": "grammar",
+"korean": "-았/었-",
+"meaning": "past tense: 먹었어요 'I ate'",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "문법"
+},
+{
+"id": "sj1-06-g2",
+"kind": "grammar",
+"korean": "에서",
+"meaning": "at, in (where an action happens)",
+"level": 1,
+"lesson": 6,
+"title": "어제 일과",
+"category": "문법"
+},
+{
+"id": "sj1-07-v01",
+"kind": "vocab",
+"korean": "봄",
+"meaning": "spring (season)",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "계절"
+},
+{
+"id": "sj1-07-v02",
+"kind": "vocab",
+"korean": "여름",
+"meaning": "summer (season)",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "계절"
+},
+{
+"id": "sj1-07-v03",
+"kind": "vocab",
+"korean": "가을",
+"meaning": "autumn (season)",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "계절"
+},
+{
+"id": "sj1-07-v04",
+"kind": "vocab",
+"korean": "겨울",
+"meaning": "winter (season)",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "계절"
+},
+{
+"id": "sj1-07-v05",
+"kind": "vocab",
+"korean": "비가 오다",
+"meaning": "to rain",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v06",
+"kind": "vocab",
+"korean": "눈이 오다",
+"meaning": "to snow",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v07",
+"kind": "vocab",
+"korean": "날씨가 좋다",
+"meaning": "The weather is good",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v08",
+"kind": "vocab",
+"korean": "날씨가 나쁘다",
+"meaning": "The weather is bad",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v09",
+"kind": "vocab",
+"korean": "덥다",
+"meaning": "to be hot",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v10",
+"kind": "vocab",
+"korean": "춥다",
+"meaning": "to be cold",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v11",
+"kind": "vocab",
+"korean": "따뜻하다",
+"meaning": "to be warm",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-v12",
+"kind": "vocab",
+"korean": "시원하다",
+"meaning": "to be cool, refreshing",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "날씨"
+},
+{
+"id": "sj1-07-g1",
+"kind": "grammar",
+"korean": "그리고",
+"meaning": "and (then), between sentences",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "문법"
+},
+{
+"id": "sj1-07-g2",
+"kind": "grammar",
+"korean": "안",
+"meaning": "not (before a verb): 안 가요",
+"level": 1,
+"lesson": 7,
+"title": "날씨",
+"category": "문법"
+},
+{
+"id": "sj1-08-v01",
+"kind": "vocab",
+"korean": "일월",
+"meaning": "January",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v02",
+"kind": "vocab",
+"korean": "이월",
+"meaning": "February",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v03",
+"kind": "vocab",
+"korean": "삼월",
+"meaning": "March",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v04",
+"kind": "vocab",
+"korean": "사월",
+"meaning": "April",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v05",
+"kind": "vocab",
+"korean": "오월",
+"meaning": "May",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v06",
+"kind": "vocab",
+"korean": "유월",
+"meaning": "June",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v07",
+"kind": "vocab",
+"korean": "칠월",
+"meaning": "July",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v08",
+"kind": "vocab",
+"korean": "팔월",
+"meaning": "August",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v09",
+"kind": "vocab",
+"korean": "구월",
+"meaning": "September",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v10",
+"kind": "vocab",
+"korean": "시월",
+"meaning": "October",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v11",
+"kind": "vocab",
+"korean": "십일월",
+"meaning": "November",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v12",
+"kind": "vocab",
+"korean": "십이월",
+"meaning": "December",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v13",
+"kind": "vocab",
+"korean": "일일",
+"meaning": "1st (day of the month); one day",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v14",
+"kind": "vocab",
+"korean": "이일",
+"meaning": "2nd (day of the month); two days",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v15",
+"kind": "vocab",
+"korean": "삼일",
+"meaning": "3rd (day of the month); three days",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v16",
+"kind": "vocab",
+"korean": "육일",
+"meaning": "6th (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v17",
+"kind": "vocab",
+"korean": "칠일",
+"meaning": "7th (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v18",
+"kind": "vocab",
+"korean": "십일",
+"meaning": "10th (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v19",
+"kind": "vocab",
+"korean": "십일일",
+"meaning": "11th (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v20",
+"kind": "vocab",
+"korean": "이십구일",
+"meaning": "29th (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v21",
+"kind": "vocab",
+"korean": "삼십일",
+"meaning": "30th (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v22",
+"kind": "vocab",
+"korean": "삼십일일",
+"meaning": "31st (day of the month)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v23",
+"kind": "vocab",
+"korean": "월요일",
+"meaning": "Monday (moon)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v24",
+"kind": "vocab",
+"korean": "화요일",
+"meaning": "Tuesday (fire)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v25",
+"kind": "vocab",
+"korean": "수요일",
+"meaning": "Wednesday (water)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v26",
+"kind": "vocab",
+"korean": "목요일",
+"meaning": "Thursday (tree)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v27",
+"kind": "vocab",
+"korean": "금요일",
+"meaning": "Friday (gold, iron)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v28",
+"kind": "vocab",
+"korean": "토요일",
+"meaning": "Saturday (earth)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v29",
+"kind": "vocab",
+"korean": "일요일",
+"meaning": "Sunday (sun)",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "날짜와 요일"
+},
+{
+"id": "sj1-08-v30",
+"kind": "vocab",
+"korean": "내일",
+"meaning": "tomorrow",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "시간 표현"
+},
+{
+"id": "sj1-08-v31",
+"kind": "vocab",
+"korean": "오전",
+"meaning": "morning, AM",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "시간 표현"
+},
+{
+"id": "sj1-08-v32",
+"kind": "vocab",
+"korean": "오후",
+"meaning": "afternoon, PM",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "시간 표현"
+},
+{
+"id": "sj1-08-v33",
+"kind": "vocab",
+"korean": "아침",
+"meaning": "morning, breakfast",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "시간 표현"
+},
+{
+"id": "sj1-08-v34",
+"kind": "vocab",
+"korean": "점심",
+"meaning": "lunch",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "시간 표현"
+},
+{
+"id": "sj1-08-v35",
+"kind": "vocab",
+"korean": "저녁",
+"meaning": "evening, dinner",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "시간 표현"
+},
+{
+"id": "sj1-08-g1",
+"kind": "grammar",
+"korean": "에",
+"meaning": "at, on, in (time): 3시에",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "문법"
+},
+{
+"id": "sj1-08-g2",
+"kind": "grammar",
+"korean": "O시 O분",
+"meaning": "telling time: 세 시 십 분 '3:10'",
+"level": 1,
+"lesson": 8,
+"title": "시간",
+"category": "문법"
+},
+{
+"id": "sj1-09-v01",
+"kind": "vocab",
+"korean": "약속이 있다/없다",
+"meaning": "to have / not have an appointment",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속하기"
+},
+{
+"id": "sj1-09-v02",
+"kind": "vocab",
+"korean": "약속을 하다",
+"meaning": "to make an appointment",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속하기"
+},
+{
+"id": "sj1-09-v03",
+"kind": "vocab",
+"korean": "시간이 있다/없다",
+"meaning": "to have / not have time",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속하기"
+},
+{
+"id": "sj1-09-v04",
+"kind": "vocab",
+"korean": "바쁘다",
+"meaning": "to be busy",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속하기"
+},
+{
+"id": "sj1-09-v05",
+"kind": "vocab",
+"korean": "일이 있다",
+"meaning": "to have work, to have something to do",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속하기"
+},
+{
+"id": "sj1-09-v06",
+"kind": "vocab",
+"korean": "괜찮다",
+"meaning": "to be okay",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속하기"
+},
+{
+"id": "sj1-09-v07",
+"kind": "vocab",
+"korean": "커피/차를 마시다",
+"meaning": "to drink coffee/tea",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속의 내용"
+},
+{
+"id": "sj1-09-v08",
+"kind": "vocab",
+"korean": "점심/저녁을 먹다",
+"meaning": "to have lunch/dinner",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속의 내용"
+},
+{
+"id": "sj1-09-v09",
+"kind": "vocab",
+"korean": "놀러 가다",
+"meaning": "to go out to have fun",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속의 내용"
+},
+{
+"id": "sj1-09-v10",
+"kind": "vocab",
+"korean": "영화를 보다",
+"meaning": "to watch a movie",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속의 내용"
+},
+{
+"id": "sj1-09-v11",
+"kind": "vocab",
+"korean": "남자/여자 친구를 만나다",
+"meaning": "to meet one's boyfriend/girlfriend",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속의 내용"
+},
+{
+"id": "sj1-09-v12",
+"kind": "vocab",
+"korean": "쇼핑을 하다",
+"meaning": "to go shopping",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "약속의 내용"
+},
+{
+"id": "sj1-09-g1",
+"kind": "grammar",
+"korean": "-(으)ㄹ까요",
+"meaning": "Shall we...? / Shall I...?",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "문법"
+},
+{
+"id": "sj1-09-g2",
+"kind": "grammar",
+"korean": "-아요/어요",
+"meaning": "polite present ending: 가요 'I go'",
+"level": 1,
+"lesson": 9,
+"title": "약속",
+"category": "문법"
+},
+{
+"id": "sj1-10-v01",
+"kind": "vocab",
+"korean": "박물관",
+"meaning": "museum",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "장소"
+},
+{
+"id": "sj1-10-v02",
+"kind": "vocab",
+"korean": "미술관",
+"meaning": "art gallery",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "장소"
+},
+{
+"id": "sj1-10-v03",
+"kind": "vocab",
+"korean": "고궁",
+"meaning": "ancient palace",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "장소"
+},
+{
+"id": "sj1-10-v04",
+"kind": "vocab",
+"korean": "수영장",
+"meaning": "swimming pool",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "장소"
+},
+{
+"id": "sj1-10-v05",
+"kind": "vocab",
+"korean": "산",
+"meaning": "mountain",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "장소"
+},
+{
+"id": "sj1-10-v06",
+"kind": "vocab",
+"korean": "바다",
+"meaning": "sea, ocean",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "장소"
+},
+{
+"id": "sj1-10-v07",
+"kind": "vocab",
+"korean": "여행을 하다/가다",
+"meaning": "to take a trip, to travel",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "주말 활동"
+},
+{
+"id": "sj1-10-v08",
+"kind": "vocab",
+"korean": "구경하다",
+"meaning": "to look around; to sightsee",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "주말 활동"
+},
+{
+"id": "sj1-10-v09",
+"kind": "vocab",
+"korean": "축구를 하다",
+"meaning": "to play soccer",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "주말 활동"
+},
+{
+"id": "sj1-10-v10",
+"kind": "vocab",
+"korean": "사진을 찍다",
+"meaning": "to take a photo",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "주말 활동"
+},
+{
+"id": "sj1-10-v11",
+"kind": "vocab",
+"korean": "집에서 쉬다",
+"meaning": "to rest at home",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "주말 활동"
+},
+{
+"id": "sj1-10-v12",
+"kind": "vocab",
+"korean": "낮잠을 자다",
+"meaning": "to take a nap",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "주말 활동"
+},
+{
+"id": "sj1-10-g1",
+"kind": "grammar",
+"korean": "그래서",
+"meaning": "so, therefore",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "문법"
+},
+{
+"id": "sj1-10-g2",
+"kind": "grammar",
+"korean": "-(으)ㄹ 거예요",
+"meaning": "will (future plan / guess)",
+"level": 1,
+"lesson": 10,
+"title": "주말 활동",
+"category": "문법"
+},
+{
+"id": "sj1-11-v01",
+"kind": "vocab",
+"korean": "한국 영화를 좋아하다",
+"meaning": "to like Korean movies",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v02",
+"kind": "vocab",
+"korean": "한국 회사에서 일하다",
+"meaning": "to work at a Korean company",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v03",
+"kind": "vocab",
+"korean": "한국 친구가 있다",
+"meaning": "to have a Korean friend",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v04",
+"kind": "vocab",
+"korean": "남자/여자 친구가 한국 사람이다",
+"meaning": "one's boyfriend/girlfriend is Korean",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v05",
+"kind": "vocab",
+"korean": "한국 여행을 하다",
+"meaning": "to travel in Korea",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v06",
+"kind": "vocab",
+"korean": "쉽다",
+"meaning": "to be easy",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v07",
+"kind": "vocab",
+"korean": "어렵다",
+"meaning": "to be difficult",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v08",
+"kind": "vocab",
+"korean": "한국 음악을 듣다",
+"meaning": "to listen to Korean music",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v09",
+"kind": "vocab",
+"korean": "한국 친구를 만나다",
+"meaning": "to meet a Korean friend",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v10",
+"kind": "vocab",
+"korean": "한국 영화를 보다",
+"meaning": "to watch a Korean movie",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v11",
+"kind": "vocab",
+"korean": "한국 사람하고 이야기하다",
+"meaning": "to talk with Korean people",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v12",
+"kind": "vocab",
+"korean": "한국 음식을 먹다",
+"meaning": "to eat Korean food",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v13",
+"kind": "vocab",
+"korean": "한국 여행을 가다",
+"meaning": "to take a trip to Korea",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-11-v14",
+"kind": "vocab",
+"korean": "컴퓨터로 한국어를 공부하다",
+"meaning": "to study Korean on the computer",
+"level": 1,
+"lesson": 11,
+"title": "한국어 공부",
+"category": "종합 1"
+},
+{
+"id": "sj1-12-v01",
+"kind": "vocab",
+"korean": "영화를 많이 보다",
+"meaning": "to watch a lot of movies",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v02",
+"kind": "vocab",
+"korean": "운동을 하다",
+"meaning": "to exercise",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v03",
+"kind": "vocab",
+"korean": "여행을 하다",
+"meaning": "to travel",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v04",
+"kind": "vocab",
+"korean": "취직을 하다",
+"meaning": "to get a job",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v05",
+"kind": "vocab",
+"korean": "결혼을 하다",
+"meaning": "to get married",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v06",
+"kind": "vocab",
+"korean": "유학을 가다",
+"meaning": "to go abroad to study",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v07",
+"kind": "vocab",
+"korean": "아르바이트를 하다",
+"meaning": "to work a part-time job",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v08",
+"kind": "vocab",
+"korean": "대학교에/대학원에 가다",
+"meaning": "to go to university / graduate school",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj1-12-v09",
+"kind": "vocab",
+"korean": "졸업을 하다",
+"meaning": "to graduate",
+"level": 1,
+"lesson": 12,
+"title": "계획",
+"category": "종합 2"
+},
+{
+"id": "sj2-01-v01",
+"kind": "vocab",
+"korean": "오랜만이에요",
+"meaning": "long time no see",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "안부"
+},
+{
+"id": "sj2-01-v02",
+"kind": "vocab",
+"korean": "그동안 어떻게 지냈어요?",
+"meaning": "How have you been?",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "안부"
+},
+{
+"id": "sj2-01-v03",
+"kind": "vocab",
+"korean": "방학을 잘 보냈어요?",
+"meaning": "Did you have a good school holiday?",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "안부"
+},
+{
+"id": "sj2-01-v04",
+"kind": "vocab",
+"korean": "휴가 때 뭐 했어요?",
+"meaning": "what did you do during your vacation?",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "안부"
+},
+{
+"id": "sj2-01-v05",
+"kind": "vocab",
+"korean": "요즘 어떻게 지내요?",
+"meaning": "How are you doing these days?",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "안부"
+},
+{
+"id": "sj2-01-v06",
+"kind": "vocab",
+"korean": "잘 지내요",
+"meaning": "I'm doing well",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "안부"
+},
+{
+"id": "sj2-01-v07",
+"kind": "vocab",
+"korean": "힘들다",
+"meaning": "To be hard, difficult",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "근황"
+},
+{
+"id": "sj2-01-v08",
+"kind": "vocab",
+"korean": "즐겁다",
+"meaning": "to be enjoyable, pleasant",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "근황"
+},
+{
+"id": "sj2-01-v09",
+"kind": "vocab",
+"korean": "피곤하다",
+"meaning": "to be tired",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "근황"
+},
+{
+"id": "sj2-01-v10",
+"kind": "vocab",
+"korean": "재미있다/재미없다",
+"meaning": "to be fun / boring",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "근황"
+},
+{
+"id": "sj2-01-v11",
+"kind": "vocab",
+"korean": "정신이 없다",
+"meaning": "to not be able to think straight",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "근황"
+},
+{
+"id": "sj2-01-v12",
+"kind": "vocab",
+"korean": "그저 그렇다",
+"meaning": "to be so-so",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "근황"
+},
+{
+"id": "sj2-01-g1",
+"kind": "grammar",
+"korean": "-고",
+"meaning": "and (linking two actions/descriptions)",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "문법"
+},
+{
+"id": "sj2-01-g2",
+"kind": "grammar",
+"korean": "그런데",
+"meaning": "but, by the way",
+"level": 2,
+"lesson": 1,
+"title": "안부",
+"category": "문법"
+},
+{
+"id": "sj2-02-v01",
+"kind": "vocab",
+"korean": "배드민턴을 치다",
+"meaning": "to play badminton",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "취미"
+},
+{
+"id": "sj2-02-v02",
+"kind": "vocab",
+"korean": "자전거를 타다",
+"meaning": "to ride a bike",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "취미"
+},
+{
+"id": "sj2-02-v03",
+"kind": "vocab",
+"korean": "등산을 하다",
+"meaning": "to go hiking",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "취미"
+},
+{
+"id": "sj2-02-v04",
+"kind": "vocab",
+"korean": "낚시를 하다",
+"meaning": "to go fishing",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "취미"
+},
+{
+"id": "sj2-02-v05",
+"kind": "vocab",
+"korean": "피아노를 치다",
+"meaning": "to play the piano",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "취미"
+},
+{
+"id": "sj2-02-v06",
+"kind": "vocab",
+"korean": "게임을 하다",
+"meaning": "to play a game",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "취미"
+},
+{
+"id": "sj2-02-v07",
+"kind": "vocab",
+"korean": "언제나/항상",
+"meaning": "always",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "빈도"
+},
+{
+"id": "sj2-02-v08",
+"kind": "vocab",
+"korean": "자주",
+"meaning": "often, frequently",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "빈도"
+},
+{
+"id": "sj2-02-v09",
+"kind": "vocab",
+"korean": "가끔",
+"meaning": "sometimes",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "빈도"
+},
+{
+"id": "sj2-02-v10",
+"kind": "vocab",
+"korean": "별로",
+"meaning": "not much",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "빈도"
+},
+{
+"id": "sj2-02-v11",
+"kind": "vocab",
+"korean": "거의",
+"meaning": "almost, nearly",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "빈도"
+},
+{
+"id": "sj2-02-v12",
+"kind": "vocab",
+"korean": "전혀",
+"meaning": "never",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "빈도"
+},
+{
+"id": "sj2-02-g1",
+"kind": "grammar",
+"korean": "못",
+"meaning": "cannot (ability): 못 가요",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "문법"
+},
+{
+"id": "sj2-02-g2",
+"kind": "grammar",
+"korean": "-아서/어서",
+"meaning": "because; and then (sequence)",
+"level": 2,
+"lesson": 2,
+"title": "취미 활동",
+"category": "문법"
+},
+{
+"id": "sj2-03-v01",
+"kind": "vocab",
+"korean": "불고기",
+"meaning": "bulgogi",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v02",
+"kind": "vocab",
+"korean": "비빔밥",
+"meaning": "bibimbap",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v03",
+"kind": "vocab",
+"korean": "설렁탕",
+"meaning": "Beef soup with rice",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v04",
+"kind": "vocab",
+"korean": "삼계탕",
+"meaning": "chicken soup with ginseng",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v05",
+"kind": "vocab",
+"korean": "갈비",
+"meaning": "kalbi (barbecued spareribs)",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v06",
+"kind": "vocab",
+"korean": "김치찌개",
+"meaning": "kimchi stew",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v07",
+"kind": "vocab",
+"korean": "된장찌개",
+"meaning": "soybean-paste stew",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v08",
+"kind": "vocab",
+"korean": "냉면",
+"meaning": "cold noodles",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v09",
+"kind": "vocab",
+"korean": "김밥",
+"meaning": "gimbap (seaweed rice roll)",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v10",
+"kind": "vocab",
+"korean": "라면",
+"meaning": "ramen",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "음식"
+},
+{
+"id": "sj2-03-v11",
+"kind": "vocab",
+"korean": "맛있다/맛없다",
+"meaning": "to be tasty / not tasty",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-v12",
+"kind": "vocab",
+"korean": "맵다",
+"meaning": "to be spicy",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-v13",
+"kind": "vocab",
+"korean": "짜다",
+"meaning": "to be salty",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-v14",
+"kind": "vocab",
+"korean": "싱겁다",
+"meaning": "to be bland, not enough salt",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-v15",
+"kind": "vocab",
+"korean": "달다",
+"meaning": "to be sweet",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-v16",
+"kind": "vocab",
+"korean": "쓰다",
+"meaning": "to be bitter (taste); to write",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-v17",
+"kind": "vocab",
+"korean": "시다",
+"meaning": "to be sour",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "맛"
+},
+{
+"id": "sj2-03-g1",
+"kind": "grammar",
+"korean": "-(으)ㄹ래요",
+"meaning": "Do you want to...? / I want to... (casual intention)",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "문법"
+},
+{
+"id": "sj2-03-g2",
+"kind": "grammar",
+"korean": "무슨",
+"meaning": "what kind of...",
+"level": 2,
+"lesson": 3,
+"title": "음식",
+"category": "문법"
+},
+{
+"id": "sj2-04-v01",
+"kind": "vocab",
+"korean": "버스",
+"meaning": "bus",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단"
+},
+{
+"id": "sj2-04-v02",
+"kind": "vocab",
+"korean": "택시",
+"meaning": "taxi",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단"
+},
+{
+"id": "sj2-04-v03",
+"kind": "vocab",
+"korean": "자전거",
+"meaning": "bicycle",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단"
+},
+{
+"id": "sj2-04-v04",
+"kind": "vocab",
+"korean": "기차",
+"meaning": "train",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단"
+},
+{
+"id": "sj2-04-v05",
+"kind": "vocab",
+"korean": "비행기",
+"meaning": "airplane",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단"
+},
+{
+"id": "sj2-04-v06",
+"kind": "vocab",
+"korean": "지하철",
+"meaning": "subway",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단"
+},
+{
+"id": "sj2-04-v07",
+"kind": "vocab",
+"korean": "타다",
+"meaning": "to get in/on, ride",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단 이용"
+},
+{
+"id": "sj2-04-v08",
+"kind": "vocab",
+"korean": "내리다",
+"meaning": "to get off",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단 이용"
+},
+{
+"id": "sj2-04-v09",
+"kind": "vocab",
+"korean": "갈아타다",
+"meaning": "to transfer",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단 이용"
+},
+{
+"id": "sj2-04-v10",
+"kind": "vocab",
+"korean": "타고 가다",
+"meaning": "to go riding (in a vehicle)",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단 이용"
+},
+{
+"id": "sj2-04-v11",
+"kind": "vocab",
+"korean": "타고 오다",
+"meaning": "to come riding (in a vehicle)",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단 이용"
+},
+{
+"id": "sj2-04-v12",
+"kind": "vocab",
+"korean": "타고 다니다",
+"meaning": "to ride around",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "교통수단 이용"
+},
+{
+"id": "sj2-04-g1",
+"kind": "grammar",
+"korean": "이/가 걸리다",
+"meaning": "(time) it takes",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "문법"
+},
+{
+"id": "sj2-04-g2",
+"kind": "grammar",
+"korean": "…에서 …까지",
+"meaning": "from ... to ...",
+"level": 2,
+"lesson": 4,
+"title": "교통",
+"category": "문법"
+},
+{
+"id": "sj2-05-v01",
+"kind": "vocab",
+"korean": "오른쪽",
+"meaning": "right side",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "방향"
+},
+{
+"id": "sj2-05-v02",
+"kind": "vocab",
+"korean": "왼쪽",
+"meaning": "left side",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "방향"
+},
+{
+"id": "sj2-05-v03",
+"kind": "vocab",
+"korean": "똑바로",
+"meaning": "straight ahead",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "방향"
+},
+{
+"id": "sj2-05-v04",
+"kind": "vocab",
+"korean": "이쪽",
+"meaning": "this way",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "방향"
+},
+{
+"id": "sj2-05-v05",
+"kind": "vocab",
+"korean": "저쪽",
+"meaning": "Over there, in that direction",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "방향"
+},
+{
+"id": "sj2-05-v06",
+"kind": "vocab",
+"korean": "그쪽",
+"meaning": "in that way",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "방향"
+},
+{
+"id": "sj2-05-v07",
+"kind": "vocab",
+"korean": "올라가다",
+"meaning": "to go up",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v08",
+"kind": "vocab",
+"korean": "올라오다",
+"meaning": "to come up",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v09",
+"kind": "vocab",
+"korean": "내려가다",
+"meaning": "to go down",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v10",
+"kind": "vocab",
+"korean": "내려오다",
+"meaning": "to come down",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v11",
+"kind": "vocab",
+"korean": "나가다",
+"meaning": "to go out",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v12",
+"kind": "vocab",
+"korean": "나오다",
+"meaning": "to come out",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v13",
+"kind": "vocab",
+"korean": "들어가다",
+"meaning": "to go in",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v14",
+"kind": "vocab",
+"korean": "들어오다",
+"meaning": "to come in",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v15",
+"kind": "vocab",
+"korean": "건너다",
+"meaning": "to cross (a road, a bridge)",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-v16",
+"kind": "vocab",
+"korean": "지나다",
+"meaning": "to pass, go by",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "이동"
+},
+{
+"id": "sj2-05-g1",
+"kind": "grammar",
+"korean": "(으)로",
+"meaning": "toward; by means of; to (a direction)",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "문법"
+},
+{
+"id": "sj2-05-g2",
+"kind": "grammar",
+"korean": "-아서/어서",
+"meaning": "because; and then (sequence)",
+"level": 2,
+"lesson": 5,
+"title": "길찾기",
+"category": "문법"
+},
+{
+"id": "sj2-06-v01",
+"kind": "vocab",
+"korean": "전화를 하다/걸다",
+"meaning": "to make / place a phone call",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "전화"
+},
+{
+"id": "sj2-06-v02",
+"kind": "vocab",
+"korean": "전화를 받다/끊다",
+"meaning": "to answer / hang up the phone",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "전화"
+},
+{
+"id": "sj2-06-v03",
+"kind": "vocab",
+"korean": "문자 메시지를 보내다",
+"meaning": "to send a text message",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "전화"
+},
+{
+"id": "sj2-06-v04",
+"kind": "vocab",
+"korean": "음성 메시지를 남기다",
+"meaning": "to leave a voice message",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "전화"
+},
+{
+"id": "sj2-06-v05",
+"kind": "vocab",
+"korean": "○○ 씨 좀 바꿔 주세요.",
+"meaning": "May I speak to ○○, please?",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-v06",
+"kind": "vocab",
+"korean": "잠깐만 기다리세요.",
+"meaning": "Just a moment, please.",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-v07",
+"kind": "vocab",
+"korean": "통화 중입니다.",
+"meaning": "The line is busy.",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-v08",
+"kind": "vocab",
+"korean": "잘못 걸었습니다.",
+"meaning": "Sorry, wrong number.",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-v09",
+"kind": "vocab",
+"korean": "실례지만 어디세요?",
+"meaning": "Excuse me, but who is speaking?",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-v10",
+"kind": "vocab",
+"korean": "안 계신데요.",
+"meaning": "He/she isn't in right now.",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-v11",
+"kind": "vocab",
+"korean": "나중에 다시 하겠습니다.",
+"meaning": "I'll call again later.",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "통화 표현"
+},
+{
+"id": "sj2-06-g1",
+"kind": "grammar",
+"korean": "-아/어 주다",
+"meaning": "to do something for someone",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "문법"
+},
+{
+"id": "sj2-06-g2",
+"kind": "grammar",
+"korean": "-지요",
+"meaning": "..., right? (confirming)",
+"level": 2,
+"lesson": 6,
+"title": "전화",
+"category": "문법"
+},
+{
+"id": "sj2-07-v01",
+"kind": "vocab",
+"korean": "예쁘다",
+"meaning": "to be pretty",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v02",
+"kind": "vocab",
+"korean": "멋있다",
+"meaning": "to be stylish, cool",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v03",
+"kind": "vocab",
+"korean": "잘생기다",
+"meaning": "to be handsome",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v04",
+"kind": "vocab",
+"korean": "귀엽다",
+"meaning": "to be cute",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v05",
+"kind": "vocab",
+"korean": "키가 크다/작다",
+"meaning": "to be tall / short",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v06",
+"kind": "vocab",
+"korean": "머리가 짧다/길다",
+"meaning": "to have short / long hair",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v07",
+"kind": "vocab",
+"korean": "날씬하다",
+"meaning": "to be slim",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v08",
+"kind": "vocab",
+"korean": "뚱뚱하다",
+"meaning": "to be fat",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v09",
+"kind": "vocab",
+"korean": "마르다",
+"meaning": "to be skinny",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "외모"
+},
+{
+"id": "sj2-07-v10",
+"kind": "vocab",
+"korean": "옷을/바지를/치마를 입다",
+"meaning": "to wear clothes / pants / a skirt",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-v11",
+"kind": "vocab",
+"korean": "신발을/구두를/운동화를 신다",
+"meaning": "to wear shoes / dress shoes / sneakers",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-v12",
+"kind": "vocab",
+"korean": "모자를 쓰다",
+"meaning": "to wear a hat",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-v13",
+"kind": "vocab",
+"korean": "안경을 쓰다",
+"meaning": "to wear glasses",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-v14",
+"kind": "vocab",
+"korean": "넥타이를 매다",
+"meaning": "to wear a tie",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-v15",
+"kind": "vocab",
+"korean": "목도리를 하다",
+"meaning": "to wear a scarf",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-v16",
+"kind": "vocab",
+"korean": "가방을 들다",
+"meaning": "to hold (a bag)",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "옷차림"
+},
+{
+"id": "sj2-07-g1",
+"kind": "grammar",
+"korean": "-(으)ㄴ",
+"meaning": "modifier for adjectives (and past for verbs)",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "문법"
+},
+{
+"id": "sj2-07-g2",
+"kind": "grammar",
+"korean": "-고 있다",
+"meaning": "to be ...ing (ongoing action); to be wearing",
+"level": 2,
+"lesson": 7,
+"title": "외모",
+"category": "문법"
+},
+{
+"id": "sj2-08-v01",
+"kind": "vocab",
+"korean": "할아버지",
+"meaning": "grandfather",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v02",
+"kind": "vocab",
+"korean": "할머니",
+"meaning": "grandmother",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v03",
+"kind": "vocab",
+"korean": "아버지",
+"meaning": "father",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v04",
+"kind": "vocab",
+"korean": "어머니",
+"meaning": "mother",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v05",
+"kind": "vocab",
+"korean": "언니/누나",
+"meaning": "older sister",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v06",
+"kind": "vocab",
+"korean": "오빠/형",
+"meaning": "older brother",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v07",
+"kind": "vocab",
+"korean": "동생",
+"meaning": "younger sibling",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "가족"
+},
+{
+"id": "sj2-08-v08",
+"kind": "vocab",
+"korean": "계시다",
+"meaning": "to be, to stay (honorific)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "존대 표현"
+},
+{
+"id": "sj2-08-v09",
+"kind": "vocab",
+"korean": "드시다",
+"meaning": "to eat, to drink (honorific)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "존대 표현"
+},
+{
+"id": "sj2-08-v10",
+"kind": "vocab",
+"korean": "주무시다",
+"meaning": "to sleep (honorific)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "존대 표현"
+},
+{
+"id": "sj2-08-v11",
+"kind": "vocab",
+"korean": "말씀하시다",
+"meaning": "to speak (honorific)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "존대 표현"
+},
+{
+"id": "sj2-08-v12",
+"kind": "vocab",
+"korean": "돌아가시다",
+"meaning": "to pass away (honorific)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "존대 표현"
+},
+{
+"id": "sj2-08-v13",
+"kind": "vocab",
+"korean": "편찮으시다",
+"meaning": "to be ill (honorific)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "존대 표현"
+},
+{
+"id": "sj2-08-g1",
+"kind": "grammar",
+"korean": "의",
+"meaning": "possessive ('s): 친구의 책",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "문법"
+},
+{
+"id": "sj2-08-g2",
+"kind": "grammar",
+"korean": "-(으)시-",
+"meaning": "honorific (respect for the subject)",
+"level": 2,
+"lesson": 8,
+"title": "가족",
+"category": "문법"
+},
+{
+"id": "sj2-09-v01",
+"kind": "vocab",
+"korean": "아름답다",
+"meaning": "to be beautiful",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지 특징"
+},
+{
+"id": "sj2-09-v02",
+"kind": "vocab",
+"korean": "유명하다",
+"meaning": "to be famous",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지 특징"
+},
+{
+"id": "sj2-09-v03",
+"kind": "vocab",
+"korean": "경치가 좋다",
+"meaning": "the scenery is nice",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지 특징"
+},
+{
+"id": "sj2-09-v04",
+"kind": "vocab",
+"korean": "공기가 맑다",
+"meaning": "the air is clean",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지 특징"
+},
+{
+"id": "sj2-09-v05",
+"kind": "vocab",
+"korean": "사람들이 친절하다",
+"meaning": "the people are kind",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지 특징"
+},
+{
+"id": "sj2-09-v06",
+"kind": "vocab",
+"korean": "교통이 편리하다",
+"meaning": "transportation is convenient",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지 특징"
+},
+{
+"id": "sj2-09-v07",
+"kind": "vocab",
+"korean": "강",
+"meaning": "river",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v08",
+"kind": "vocab",
+"korean": "섬",
+"meaning": "island",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v09",
+"kind": "vocab",
+"korean": "호수",
+"meaning": "lake",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v10",
+"kind": "vocab",
+"korean": "온천",
+"meaning": "hot spring",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v11",
+"kind": "vocab",
+"korean": "폭포",
+"meaning": "waterfall",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v12",
+"kind": "vocab",
+"korean": "유적지",
+"meaning": "historical site",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v13",
+"kind": "vocab",
+"korean": "민속촌",
+"meaning": "korean folk village",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-v14",
+"kind": "vocab",
+"korean": "드라마 촬영지",
+"meaning": "drama filming location",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "여행지"
+},
+{
+"id": "sj2-09-g1",
+"kind": "grammar",
+"korean": "-아/어 보다",
+"meaning": "to try doing; to have the experience of",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "문법"
+},
+{
+"id": "sj2-09-g2",
+"kind": "grammar",
+"korean": "-고 싶다",
+"meaning": "to want to",
+"level": 2,
+"lesson": 9,
+"title": "여행",
+"category": "문법"
+},
+{
+"id": "sj2-10-v01",
+"kind": "vocab",
+"korean": "머리",
+"meaning": "head, hair, brain",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v02",
+"kind": "vocab",
+"korean": "얼굴",
+"meaning": "face",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v03",
+"kind": "vocab",
+"korean": "눈",
+"meaning": "eye; snow",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v04",
+"kind": "vocab",
+"korean": "코",
+"meaning": "nose",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v05",
+"kind": "vocab",
+"korean": "입",
+"meaning": "mouth, lips",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v06",
+"kind": "vocab",
+"korean": "귀",
+"meaning": "ear",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v07",
+"kind": "vocab",
+"korean": "목",
+"meaning": "neck, throat",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v08",
+"kind": "vocab",
+"korean": "손",
+"meaning": "hand",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v09",
+"kind": "vocab",
+"korean": "다리",
+"meaning": "leg; bridge",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v10",
+"kind": "vocab",
+"korean": "발",
+"meaning": "foot",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v11",
+"kind": "vocab",
+"korean": "배",
+"meaning": "stomach; boat; pear",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v12",
+"kind": "vocab",
+"korean": "허리",
+"meaning": "waist, lower back",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v13",
+"kind": "vocab",
+"korean": "어깨",
+"meaning": "shoulder",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "몸"
+},
+{
+"id": "sj2-10-v14",
+"kind": "vocab",
+"korean": "건강하다",
+"meaning": "to be healthy",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v15",
+"kind": "vocab",
+"korean": "낫다",
+"meaning": "to recover, get better",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v16",
+"kind": "vocab",
+"korean": "좋아지다",
+"meaning": "to become better",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v17",
+"kind": "vocab",
+"korean": "아프다",
+"meaning": "to be sick/hurt",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v18",
+"kind": "vocab",
+"korean": "몸이 안 좋다",
+"meaning": "to not feel well (physically)",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v19",
+"kind": "vocab",
+"korean": "다치다",
+"meaning": "to get sth hurt",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v20",
+"kind": "vocab",
+"korean": "감기에 걸리다",
+"meaning": "to have/catch a cold",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v21",
+"kind": "vocab",
+"korean": "열이 나다",
+"meaning": "to have a fever",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-v22",
+"kind": "vocab",
+"korean": "기침을 하다",
+"meaning": "to cough",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "건강 상태"
+},
+{
+"id": "sj2-10-g1",
+"kind": "grammar",
+"korean": "-지 말다",
+"meaning": "don't (prohibition): 가지 마세요",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "문법"
+},
+{
+"id": "sj2-10-g2",
+"kind": "grammar",
+"korean": "-(으)ㄴ 후에",
+"meaning": "after doing",
+"level": 2,
+"lesson": 10,
+"title": "건강",
+"category": "문법"
+},
+{
+"id": "sj2-11-v01",
+"kind": "vocab",
+"korean": "선물",
+"meaning": "present, gift",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v02",
+"kind": "vocab",
+"korean": "케이크",
+"meaning": "cake",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v03",
+"kind": "vocab",
+"korean": "꽃",
+"meaning": "flower",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v04",
+"kind": "vocab",
+"korean": "풍선",
+"meaning": "balloon",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v05",
+"kind": "vocab",
+"korean": "음료수",
+"meaning": "beverage",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v06",
+"kind": "vocab",
+"korean": "사진기",
+"meaning": "camera",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v07",
+"kind": "vocab",
+"korean": "초대장",
+"meaning": "invitation card",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임에 필요한 것"
+},
+{
+"id": "sj2-11-v08",
+"kind": "vocab",
+"korean": "모임을 준비하다",
+"meaning": "to prepare a gathering",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임 준비"
+},
+{
+"id": "sj2-11-v09",
+"kind": "vocab",
+"korean": "시간을 정하다",
+"meaning": "set time",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임 준비"
+},
+{
+"id": "sj2-11-v10",
+"kind": "vocab",
+"korean": "장소를 예약하다",
+"meaning": "to reserve a place",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임 준비"
+},
+{
+"id": "sj2-11-v11",
+"kind": "vocab",
+"korean": "연락을 하다",
+"meaning": "to get in contact with",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임 준비"
+},
+{
+"id": "sj2-11-v12",
+"kind": "vocab",
+"korean": "사람들을 초대하다",
+"meaning": "to invite people",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임 준비"
+},
+{
+"id": "sj2-11-v13",
+"kind": "vocab",
+"korean": "회비를 모으다",
+"meaning": "to collect dues",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "모임 준비"
+},
+{
+"id": "sj2-11-g1",
+"kind": "grammar",
+"korean": "-아야/어야 하다",
+"meaning": "to have to, must",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "문법"
+},
+{
+"id": "sj2-11-g2",
+"kind": "grammar",
+"korean": "-(으)ㄹ게요",
+"meaning": "I'll (promise / intention to the listener)",
+"level": 2,
+"lesson": 11,
+"title": "모임",
+"category": "문법"
+},
+{
+"id": "sj2-12-v01",
+"kind": "vocab",
+"korean": "크다/작다",
+"meaning": "to be big / small",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소 묘사1"
+},
+{
+"id": "sj2-12-v02",
+"kind": "vocab",
+"korean": "넓다/좁다",
+"meaning": "to be wide / narrow",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소 묘사1"
+},
+{
+"id": "sj2-12-v03",
+"kind": "vocab",
+"korean": "멀다/가깝다",
+"meaning": "to be far / near",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소 묘사1"
+},
+{
+"id": "sj2-12-v04",
+"kind": "vocab",
+"korean": "조용하다/시끄럽다",
+"meaning": "to be quiet / noisy",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소 묘사1"
+},
+{
+"id": "sj2-12-v05",
+"kind": "vocab",
+"korean": "복잡하다/단순하다",
+"meaning": "to be complicated (crowded) / simple",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소 묘사1"
+},
+{
+"id": "sj2-12-v06",
+"kind": "vocab",
+"korean": "깨끗하다/더럽다",
+"meaning": "to be clean / dirty",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소 묘사1"
+},
+{
+"id": "sj2-12-v07",
+"kind": "vocab",
+"korean": "살기 좋다",
+"meaning": "to be a good place to live",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소묘사 2"
+},
+{
+"id": "sj2-12-v08",
+"kind": "vocab",
+"korean": "분위기가 좋다",
+"meaning": "to have a good atmosphere",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소묘사 2"
+},
+{
+"id": "sj2-12-v09",
+"kind": "vocab",
+"korean": "높은 건물이 많다",
+"meaning": "to have many tall buildings",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소묘사 2"
+},
+{
+"id": "sj2-12-v10",
+"kind": "vocab",
+"korean": "전통적인 도시다",
+"meaning": "to be a traditional city",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소묘사 2"
+},
+{
+"id": "sj2-12-v11",
+"kind": "vocab",
+"korean": "현대적인 도시다",
+"meaning": "to be a modern city",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소묘사 2"
+},
+{
+"id": "sj2-12-v12",
+"kind": "vocab",
+"korean": "인기가 많다",
+"meaning": "to be popular",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "장소묘사 2"
+},
+{
+"id": "sj2-12-g1",
+"kind": "grammar",
+"korean": "-지만",
+"meaning": "but, although",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "문법"
+},
+{
+"id": "sj2-12-g2",
+"kind": "grammar",
+"korean": "보다",
+"meaning": "than (comparison): 서울보다 커요",
+"level": 2,
+"lesson": 12,
+"title": "고향",
+"category": "문법"
+},
+{
+"id": "sj2-13-v01",
+"kind": "vocab",
+"korean": "기분이 좋다",
+"meaning": "to be in a good mood",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v02",
+"kind": "vocab",
+"korean": "기분이 나쁘다",
+"meaning": "to be in a bad mood",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v03",
+"kind": "vocab",
+"korean": "기쁘다",
+"meaning": "to be glad/happy",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v04",
+"kind": "vocab",
+"korean": "슬프다",
+"meaning": "to be sad",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v05",
+"kind": "vocab",
+"korean": "행복하다",
+"meaning": "to be happy",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v06",
+"kind": "vocab",
+"korean": "외롭다",
+"meaning": "to be lonely",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v07",
+"kind": "vocab",
+"korean": "화가 나다",
+"meaning": "to be angry",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "감정"
+},
+{
+"id": "sj2-13-v08",
+"kind": "vocab",
+"korean": "기분 전환을 하다",
+"meaning": "to change your mood (for the better)",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "기분 전환"
+},
+{
+"id": "sj2-13-v09",
+"kind": "vocab",
+"korean": "수다를 떨다",
+"meaning": "to have a chat",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "기분 전환"
+},
+{
+"id": "sj2-13-v10",
+"kind": "vocab",
+"korean": "바람을 쐬다",
+"meaning": "to get some fresh air",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "기분 전환"
+},
+{
+"id": "sj2-13-v11",
+"kind": "vocab",
+"korean": "공연을 보다",
+"meaning": "to watch a performance",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "기분 전환"
+},
+{
+"id": "sj2-13-v12",
+"kind": "vocab",
+"korean": "맛있는 것을 먹다",
+"meaning": "to eat something delicious",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "기분 전환"
+},
+{
+"id": "sj2-13-v13",
+"kind": "vocab",
+"korean": "노래방에 가다",
+"meaning": "to go to karaoke",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "기분 전환"
+},
+{
+"id": "sj2-13-g1",
+"kind": "grammar",
+"korean": "-(으)ㄹ 때",
+"meaning": "when, at the time of",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "문법"
+},
+{
+"id": "sj2-13-g2",
+"kind": "grammar",
+"korean": "-(으)러 가다",
+"meaning": "to go in order to",
+"level": 2,
+"lesson": 13,
+"title": "기분과 감정",
+"category": "문법"
+},
+{
+"id": "sj2-14-v01",
+"kind": "vocab",
+"korean": "한국 친구를 사귀다",
+"meaning": "to make Korean friends",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v02",
+"kind": "vocab",
+"korean": "한국으로 여행을 가다",
+"meaning": "to take a trip to Korea",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v03",
+"kind": "vocab",
+"korean": "한국 회사에 취직하다",
+"meaning": "to get a job at a Korean company",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v04",
+"kind": "vocab",
+"korean": "한국과 무역을 하다",
+"meaning": "to trade with Korea",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v05",
+"kind": "vocab",
+"korean": "한국 문화에 관심이 있다",
+"meaning": "to be interested in korean culture",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v06",
+"kind": "vocab",
+"korean": "한국으로 유학을 가다",
+"meaning": "to go to Korea to study",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v07",
+"kind": "vocab",
+"korean": "번역가가 되다",
+"meaning": "to become a translator",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v08",
+"kind": "vocab",
+"korean": "통역가가 되다",
+"meaning": "to become an interpreter",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "한국어를 배우는 이유"
+},
+{
+"id": "sj2-14-v09",
+"kind": "vocab",
+"korean": "선생님이 되다",
+"meaning": "to become a teacher",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "희망 사항"
+},
+{
+"id": "sj2-14-v10",
+"kind": "vocab",
+"korean": "성공하다",
+"meaning": "to succeed, to be successful",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "희망 사항"
+},
+{
+"id": "sj2-14-v11",
+"kind": "vocab",
+"korean": "꿈을 이루다",
+"meaning": "To achieve one's dreams",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "희망 사항"
+},
+{
+"id": "sj2-14-v12",
+"kind": "vocab",
+"korean": "돈을 많이 벌다",
+"meaning": "to earn a lot of money",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "희망 사항"
+},
+{
+"id": "sj2-14-v13",
+"kind": "vocab",
+"korean": "좋은 사람과 결혼하다",
+"meaning": "to marry a good person",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "희망 사항"
+},
+{
+"id": "sj2-14-v14",
+"kind": "vocab",
+"korean": "외국 여행을 가다",
+"meaning": "to travel abroad",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "희망 사항"
+},
+{
+"id": "sj2-14-g1",
+"kind": "grammar",
+"korean": "-(으)려고",
+"meaning": "in order to, intending to",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "문법"
+},
+{
+"id": "sj2-14-g2",
+"kind": "grammar",
+"korean": "-(으)면",
+"meaning": "if, when",
+"level": 2,
+"lesson": 14,
+"title": "미래",
+"category": "문법"
+},
+{
+"id": "sj3-01-v01",
+"kind": "vocab",
+"korean": "요리사",
+"meaning": "chef",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v02",
+"kind": "vocab",
+"korean": "사업가",
+"meaning": "businessman, entrepreneur",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v03",
+"kind": "vocab",
+"korean": "약사",
+"meaning": "pharmacist",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v04",
+"kind": "vocab",
+"korean": "간호사",
+"meaning": "nurse",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v05",
+"kind": "vocab",
+"korean": "관광 안내원",
+"meaning": "tourist guide",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v06",
+"kind": "vocab",
+"korean": "영화배우",
+"meaning": "movie actor (actress)",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v07",
+"kind": "vocab",
+"korean": "가수",
+"meaning": "singer",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v08",
+"kind": "vocab",
+"korean": "미용사",
+"meaning": "hairstylist",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "직업"
+},
+{
+"id": "sj3-01-v09",
+"kind": "vocab",
+"korean": "은행에/회사에 다니다",
+"meaning": "to work at a bank / company",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "하는 일"
+},
+{
+"id": "sj3-01-v10",
+"kind": "vocab",
+"korean": "은행에서/회사에서 일하다",
+"meaning": "to work at a bank / company",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "하는 일"
+},
+{
+"id": "sj3-01-v11",
+"kind": "vocab",
+"korean": "한국 요리를/구두를/가방을/옷을 만들다",
+"meaning": "to make Korean food / shoes / bags / clothes",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "하는 일"
+},
+{
+"id": "sj3-01-v12",
+"kind": "vocab",
+"korean": "대학교에서/대학원에서 한국어를/경영학을/법학을 전공하다",
+"meaning": "to major in Korean / business / law at university / graduate school",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "하는 일"
+},
+{
+"id": "sj3-01-v13",
+"kind": "vocab",
+"korean": "초등학교에서/중학교에서/고등학교에서/대학교에서 영어를/수학을 가르치다",
+"meaning": "to teach English / math at an elementary / middle / high school / university",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "하는 일"
+},
+{
+"id": "sj3-01-g1",
+"kind": "grammar",
+"korean": "이/가 아니다",
+"meaning": "to not be (negative of 이다)",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "문법"
+},
+{
+"id": "sj3-01-g2",
+"kind": "grammar",
+"korean": "-는",
+"meaning": "modifier for verbs (present)",
+"level": 3,
+"lesson": 1,
+"title": "직업",
+"category": "문법"
+},
+{
+"id": "sj3-02-v01",
+"kind": "vocab",
+"korean": "축구",
+"meaning": "soccer",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v02",
+"kind": "vocab",
+"korean": "야구",
+"meaning": "baseball",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v03",
+"kind": "vocab",
+"korean": "농구",
+"meaning": "basketball",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v04",
+"kind": "vocab",
+"korean": "배구",
+"meaning": "volleyball",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v05",
+"kind": "vocab",
+"korean": "수영",
+"meaning": "swimming",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v06",
+"kind": "vocab",
+"korean": "조깅",
+"meaning": "jogging",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v07",
+"kind": "vocab",
+"korean": "태권도",
+"meaning": "Taekwondo",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v08",
+"kind": "vocab",
+"korean": "탁구",
+"meaning": "table tennis",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "운동"
+},
+{
+"id": "sj3-02-v09",
+"kind": "vocab",
+"korean": "사람을 만나다",
+"meaning": "to meet people",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v10",
+"kind": "vocab",
+"korean": "사람들과 어울리다",
+"meaning": "to socialize",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v11",
+"kind": "vocab",
+"korean": "친구를 사귀다",
+"meaning": "to make friends",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v12",
+"kind": "vocab",
+"korean": "밖에 나가다",
+"meaning": "to go out",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v13",
+"kind": "vocab",
+"korean": "집에 있다",
+"meaning": "to stay at home",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v14",
+"kind": "vocab",
+"korean": "혼자 시간을 보내다",
+"meaning": "to spend time alone",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v15",
+"kind": "vocab",
+"korean": "책을 읽다",
+"meaning": "to read a book",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-v16",
+"kind": "vocab",
+"korean": "노래를 부르다",
+"meaning": "to sing a song",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "시간이 있을 때 하는 일"
+},
+{
+"id": "sj3-02-g1",
+"kind": "grammar",
+"korean": "(이)나",
+"meaning": "or; as many as",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "문법"
+},
+{
+"id": "sj3-02-g2",
+"kind": "grammar",
+"korean": "-는 것",
+"meaning": "nominalizer: doing (something)",
+"level": 3,
+"lesson": 2,
+"title": "좋아하는 것",
+"category": "문법"
+},
+{
+"id": "sj3-03-v01",
+"kind": "vocab",
+"korean": "축하하다/축하드리다",
+"meaning": "to congratulate",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 때 하는 일"
+},
+{
+"id": "sj3-03-v02",
+"kind": "vocab",
+"korean": "인사하다/인사드리다",
+"meaning": "to greet / to greet (humble)",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 때 하는 일"
+},
+{
+"id": "sj3-03-v03",
+"kind": "vocab",
+"korean": "꽃을/지갑을 선물로 주다/드리다",
+"meaning": "to give flowers / a wallet as a gift",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 때 하는 일"
+},
+{
+"id": "sj3-03-v04",
+"kind": "vocab",
+"korean": "파티에 가다/참석하다",
+"meaning": "to go to / attend a party",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 때 하는 일"
+},
+{
+"id": "sj3-03-v05",
+"kind": "vocab",
+"korean": "축하 카드를 쓰다/보내다",
+"meaning": "to write / send a congratulations card",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 때 하는 일"
+},
+{
+"id": "sj3-03-v06",
+"kind": "vocab",
+"korean": "축하 노래를 하다/부르다",
+"meaning": "to sing a birthday song",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 때 하는 일"
+},
+{
+"id": "sj3-03-v07",
+"kind": "vocab",
+"korean": "생일/생신",
+"meaning": "birthday",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v08",
+"kind": "vocab",
+"korean": "돌",
+"meaning": "the first birthday",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v09",
+"kind": "vocab",
+"korean": "결혼",
+"meaning": "marriage",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v10",
+"kind": "vocab",
+"korean": "이사",
+"meaning": "House-moving",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v11",
+"kind": "vocab",
+"korean": "입학",
+"meaning": "Admission into school",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v12",
+"kind": "vocab",
+"korean": "졸업",
+"meaning": "graduation",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v13",
+"kind": "vocab",
+"korean": "취직",
+"meaning": "getting a job",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-v14",
+"kind": "vocab",
+"korean": "승진",
+"meaning": "promotion",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "축하할 일"
+},
+{
+"id": "sj3-03-g1",
+"kind": "grammar",
+"korean": "-(으)니까",
+"meaning": "because, since (reason)",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "문법"
+},
+{
+"id": "sj3-03-g2",
+"kind": "grammar",
+"korean": "에게",
+"meaning": "to (a person)",
+"level": 3,
+"lesson": 3,
+"title": "축하",
+"category": "문법"
+},
+{
+"id": "sj3-04-v01",
+"kind": "vocab",
+"korean": "집안일을 하다",
+"meaning": "to do the housework",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v02",
+"kind": "vocab",
+"korean": "방을 치우다",
+"meaning": "to clean up the room",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v03",
+"kind": "vocab",
+"korean": "물건을 정리하다",
+"meaning": "organize stuff",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v04",
+"kind": "vocab",
+"korean": "설거지를 하다",
+"meaning": "to do the dishes",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v05",
+"kind": "vocab",
+"korean": "빨래를 하다",
+"meaning": "to do the laundry",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v06",
+"kind": "vocab",
+"korean": "옷을 세탁소에 맡기다",
+"meaning": "take clothes to the dry cleaning",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v07",
+"kind": "vocab",
+"korean": "세탁소에서 옷을 찾다",
+"meaning": "pick up clothes from the dry cleaning",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v08",
+"kind": "vocab",
+"korean": "옷을 다리다",
+"meaning": "to iron the clothes",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v09",
+"kind": "vocab",
+"korean": "장을 보다",
+"meaning": "to go grocery shopping",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v10",
+"kind": "vocab",
+"korean": "화분에 물을 주다",
+"meaning": "to water the plants",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v11",
+"kind": "vocab",
+"korean": "강아지에게/고양이에게 밥을 주다",
+"meaning": "to feed the dog/cat",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v12",
+"kind": "vocab",
+"korean": "쓰레기를 버리다",
+"meaning": "to throw away trash",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "집안일"
+},
+{
+"id": "sj3-04-v13",
+"kind": "vocab",
+"korean": "숙제를 하다",
+"meaning": "to do homework",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "해야 할 일"
+},
+{
+"id": "sj3-04-v14",
+"kind": "vocab",
+"korean": "보고서를 쓰다",
+"meaning": "to write a report, paper",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "해야 할 일"
+},
+{
+"id": "sj3-04-v15",
+"kind": "vocab",
+"korean": "발표를 하다",
+"meaning": "to give a presentation",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "해야 할 일"
+},
+{
+"id": "sj3-04-v16",
+"kind": "vocab",
+"korean": "회의를 하다",
+"meaning": "to have a meeting",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "해야 할 일"
+},
+{
+"id": "sj3-04-v17",
+"kind": "vocab",
+"korean": "출장을 가다",
+"meaning": "to go on a business trip",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "해야 할 일"
+},
+{
+"id": "sj3-04-v18",
+"kind": "vocab",
+"korean": "시험공부를 하다",
+"meaning": "to study for an exam",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "해야 할 일"
+},
+{
+"id": "sj3-04-g1",
+"kind": "grammar",
+"korean": "-고 있다",
+"meaning": "to be ...ing (ongoing action); to be wearing",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "문법"
+},
+{
+"id": "sj3-04-g2",
+"kind": "grammar",
+"korean": "-기가 싫다/힘들다/쉽다/어렵다",
+"meaning": "to dislike / find it hard / easy / difficult to do",
+"level": 3,
+"lesson": 4,
+"title": "할일",
+"category": "문법"
+},
+{
+"id": "sj3-05-v01",
+"kind": "vocab",
+"korean": "한 시간",
+"meaning": "one hour",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v02",
+"kind": "vocab",
+"korean": "두 시간",
+"meaning": "two hours",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v03",
+"kind": "vocab",
+"korean": "세 시간",
+"meaning": "three hours",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v04",
+"kind": "vocab",
+"korean": "사일",
+"meaning": "four days",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v05",
+"kind": "vocab",
+"korean": "오일",
+"meaning": "five days",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v06",
+"kind": "vocab",
+"korean": "하루",
+"meaning": "one day",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v07",
+"kind": "vocab",
+"korean": "이틀",
+"meaning": "two days",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v08",
+"kind": "vocab",
+"korean": "사흘",
+"meaning": "three days",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v09",
+"kind": "vocab",
+"korean": "열흘",
+"meaning": "ten days",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v10",
+"kind": "vocab",
+"korean": "일주일",
+"meaning": "one week",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v11",
+"kind": "vocab",
+"korean": "이 주일",
+"meaning": "two weeks",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v12",
+"kind": "vocab",
+"korean": "삼 주일",
+"meaning": "three weeks",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v13",
+"kind": "vocab",
+"korean": "한 달",
+"meaning": "one month",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v14",
+"kind": "vocab",
+"korean": "두 달",
+"meaning": "two months",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v15",
+"kind": "vocab",
+"korean": "세 달",
+"meaning": "three months",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v16",
+"kind": "vocab",
+"korean": "일 개월",
+"meaning": "one month",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v17",
+"kind": "vocab",
+"korean": "이 개월",
+"meaning": "two months",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v18",
+"kind": "vocab",
+"korean": "삼 개월",
+"meaning": "three months",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "기간"
+},
+{
+"id": "sj3-05-v19",
+"kind": "vocab",
+"korean": "고향에 내려가다",
+"meaning": "Go to hometown",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v20",
+"kind": "vocab",
+"korean": "가족들이 다 같이 모이다",
+"meaning": "the family gathers",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v21",
+"kind": "vocab",
+"korean": "친척 집을 방문하다",
+"meaning": "to visit a relative's house",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v22",
+"kind": "vocab",
+"korean": "부모님 일을 돕다",
+"meaning": "to help parents out",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v23",
+"kind": "vocab",
+"korean": "밀린 일을 하다",
+"meaning": "to catch up on work",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v24",
+"kind": "vocab",
+"korean": "봉사 활동을 하다",
+"meaning": "to do volunteer work",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v25",
+"kind": "vocab",
+"korean": "집에서 푹 쉬다",
+"meaning": "to rest a lot at home",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v26",
+"kind": "vocab",
+"korean": "실컷 잠을 자다",
+"meaning": "to get as much sleep as one wants",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v27",
+"kind": "vocab",
+"korean": "교외에 나가다",
+"meaning": "to go out to the suburbs",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v28",
+"kind": "vocab",
+"korean": "바닷가에 놀러 가다",
+"meaning": "go play at the beach",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-v29",
+"kind": "vocab",
+"korean": "캠핑을 하러 가다",
+"meaning": "to go camping",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "휴가 때 하는 일"
+},
+{
+"id": "sj3-05-g1",
+"kind": "grammar",
+"korean": "동안",
+"meaning": "during, for (a period)",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "문법"
+},
+{
+"id": "sj3-05-g2",
+"kind": "grammar",
+"korean": "-기로 하다",
+"meaning": "to decide to",
+"level": 3,
+"lesson": 5,
+"title": "휴가 계획",
+"category": "문법"
+},
+{
+"id": "sj3-06-v01",
+"kind": "vocab",
+"korean": "빨간색",
+"meaning": "red color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v02",
+"kind": "vocab",
+"korean": "주황색",
+"meaning": "orange (color)",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v03",
+"kind": "vocab",
+"korean": "노란색",
+"meaning": "yellow color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v04",
+"kind": "vocab",
+"korean": "초록색",
+"meaning": "green color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v05",
+"kind": "vocab",
+"korean": "파란색",
+"meaning": "blue color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v06",
+"kind": "vocab",
+"korean": "남색",
+"meaning": "navy blue",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v07",
+"kind": "vocab",
+"korean": "보라색",
+"meaning": "purple color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v08",
+"kind": "vocab",
+"korean": "흰색",
+"meaning": "white color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v09",
+"kind": "vocab",
+"korean": "검은색",
+"meaning": "black color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v10",
+"kind": "vocab",
+"korean": "회색",
+"meaning": "gray color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v11",
+"kind": "vocab",
+"korean": "분홍색",
+"meaning": "pink color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v12",
+"kind": "vocab",
+"korean": "갈색",
+"meaning": "brown color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v13",
+"kind": "vocab",
+"korean": "하늘색",
+"meaning": "light blue",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v14",
+"kind": "vocab",
+"korean": "연두색",
+"meaning": "light green",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v15",
+"kind": "vocab",
+"korean": "베이지색",
+"meaning": "beige color",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v16",
+"kind": "vocab",
+"korean": "줄무늬",
+"meaning": "striped pattern",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v17",
+"kind": "vocab",
+"korean": "물방울무늬",
+"meaning": "polka dot pattern",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v18",
+"kind": "vocab",
+"korean": "꽃무늬",
+"meaning": "flower pattern",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v19",
+"kind": "vocab",
+"korean": "체크무늬",
+"meaning": "checkered pattern",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "색깔과 무늬"
+},
+{
+"id": "sj3-06-v20",
+"kind": "vocab",
+"korean": "맞다",
+"meaning": "to be correct",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v21",
+"kind": "vocab",
+"korean": "꽉 끼다",
+"meaning": "to be tight",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v22",
+"kind": "vocab",
+"korean": "편하다",
+"meaning": "comfortable",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v23",
+"kind": "vocab",
+"korean": "불편하다",
+"meaning": "uncomfortable",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v24",
+"kind": "vocab",
+"korean": "어울리다",
+"meaning": "to suit, to look good on",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v25",
+"kind": "vocab",
+"korean": "마음에 들다",
+"meaning": "to like something, to be of one's taste",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v26",
+"kind": "vocab",
+"korean": "세련되다",
+"meaning": "refined, sophisticated",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v27",
+"kind": "vocab",
+"korean": "촌스럽다",
+"meaning": "to be out of fashion",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v28",
+"kind": "vocab",
+"korean": "화려하다",
+"meaning": "to be extravagant",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-v29",
+"kind": "vocab",
+"korean": "유행하다",
+"meaning": "To be in fashion, to be popular",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "물건에 대한 평가"
+},
+{
+"id": "sj3-06-g1",
+"kind": "grammar",
+"korean": "말고",
+"meaning": "not ... but (instead)",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "문법"
+},
+{
+"id": "sj3-06-g2",
+"kind": "grammar",
+"korean": "-는/(으)ㄴ 것 같다",
+"meaning": "it seems / I think that",
+"level": 3,
+"lesson": 6,
+"title": "쇼핑",
+"category": "문법"
+},
+{
+"id": "sj3-07-v01",
+"kind": "vocab",
+"korean": "유적지를/영화 촬영지를 방문하다",
+"meaning": "to visit historic sites / film locations",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v02",
+"kind": "vocab",
+"korean": "야경을/해돋이를 보다",
+"meaning": "to see the night view / the sunrise",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v03",
+"kind": "vocab",
+"korean": "콘서트장에/공연장에 가다",
+"meaning": "to go to a concert hall / theater",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v04",
+"kind": "vocab",
+"korean": "물건을 싸게 사다/구입하다",
+"meaning": "to buy things cheaply / to purchase",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v05",
+"kind": "vocab",
+"korean": "기념 촬영을 하다",
+"meaning": "to take a commemorative photo",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v06",
+"kind": "vocab",
+"korean": "축제에/행사에 참가하다",
+"meaning": "to take part in a festival / an event",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v07",
+"kind": "vocab",
+"korean": "차를/자전거를 빌리다",
+"meaning": "to rent a car / bicycle",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v08",
+"kind": "vocab",
+"korean": "해양 스포츠를 즐기다",
+"meaning": "to enjoy water sports",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행에서 하는 일"
+},
+{
+"id": "sj3-07-v09",
+"kind": "vocab",
+"korean": "계획을 세우다",
+"meaning": "to make a plan",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-v10",
+"kind": "vocab",
+"korean": "여권을 준비하다",
+"meaning": "Prepare passport",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-v11",
+"kind": "vocab",
+"korean": "비자를 받다",
+"meaning": "to get a visa",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-v12",
+"kind": "vocab",
+"korean": "숙소를 예약하다",
+"meaning": "to book accommodations",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-v13",
+"kind": "vocab",
+"korean": "비행기표를/기차표를 사다",
+"meaning": "to buy a plane / train ticket",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-v14",
+"kind": "vocab",
+"korean": "가방을/짐을 싸다",
+"meaning": "to pack a bag / luggage",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-v15",
+"kind": "vocab",
+"korean": "환전을 하다",
+"meaning": "to exchange money",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "여행 준비"
+},
+{
+"id": "sj3-07-g1",
+"kind": "grammar",
+"korean": "-(으)ㄹ 수 있다/없다",
+"meaning": "can / cannot",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "문법"
+},
+{
+"id": "sj3-07-g2",
+"kind": "grammar",
+"korean": "-(으)ㄴ",
+"meaning": "modifier for adjectives (and past for verbs)",
+"level": 3,
+"lesson": 7,
+"title": "여행과 방문",
+"category": "문법"
+},
+{
+"id": "sj3-08-v01",
+"kind": "vocab",
+"korean": "휴대 전화를 사용하다",
+"meaning": "to use a mobile phone",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v02",
+"kind": "vocab",
+"korean": "음식을 가지고 들어가다",
+"meaning": "to bring the food",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v03",
+"kind": "vocab",
+"korean": "작품을 만지다",
+"meaning": "touch work of art",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v04",
+"kind": "vocab",
+"korean": "음악을 크게 틀다",
+"meaning": "to play music loudly",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v05",
+"kind": "vocab",
+"korean": "잔디밭에 들어가다",
+"meaning": "walk on the lawn",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v06",
+"kind": "vocab",
+"korean": "담배를 피우다",
+"meaning": "to smoke",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v07",
+"kind": "vocab",
+"korean": "큰 소리로 떠들다",
+"meaning": "to talk in a loud voice",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서 하면 안 되는 일"
+},
+{
+"id": "sj3-08-v08",
+"kind": "vocab",
+"korean": "음식을 시켜 먹다",
+"meaning": "to order (food)",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v09",
+"kind": "vocab",
+"korean": "밤에 세탁기를 사용하다",
+"meaning": "to use the washing machine at night",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v10",
+"kind": "vocab",
+"korean": "물건을 복도에 내놓다",
+"meaning": "to bring things out to the hallway",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v11",
+"kind": "vocab",
+"korean": "손님을 데려오다",
+"meaning": "To bring a guest",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v12",
+"kind": "vocab",
+"korean": "건물 앞에 주차하다",
+"meaning": "to park in front of the building",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v13",
+"kind": "vocab",
+"korean": "애완동물을 기르다",
+"meaning": "to raise a pet",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v14",
+"kind": "vocab",
+"korean": "이웃에게 불편을 주다",
+"meaning": "to inconvenience the neighbors",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-v15",
+"kind": "vocab",
+"korean": "밤에 피아노를 치다",
+"meaning": "to play the piano at night",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "공공장소에서주의할일"
+},
+{
+"id": "sj3-08-g1",
+"kind": "grammar",
+"korean": "-(으)면 안 되다",
+"meaning": "must not",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "문법"
+},
+{
+"id": "sj3-08-g2",
+"kind": "grammar",
+"korean": "-아도/어도 되다",
+"meaning": "may, it's okay to",
+"level": 3,
+"lesson": 8,
+"title": "공공 예절",
+"category": "문법"
+},
+{
+"id": "sj3-09-v01",
+"kind": "vocab",
+"korean": "일찍 자다",
+"meaning": "sleep early",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v02",
+"kind": "vocab",
+"korean": "식사를 규칙적으로 하다",
+"meaning": "to eat regularly",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v03",
+"kind": "vocab",
+"korean": "음식을 천천히 씹어 먹다",
+"meaning": "slowly chew food",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v04",
+"kind": "vocab",
+"korean": "스트레칭을 하다",
+"meaning": "to do stretching",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v05",
+"kind": "vocab",
+"korean": "계단을 이용하다",
+"meaning": "to use the stairs",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v06",
+"kind": "vocab",
+"korean": "자세를 바르게 하다",
+"meaning": "to have good posture",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v07",
+"kind": "vocab",
+"korean": "충분히 쉬다",
+"meaning": "get enough rest",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v08",
+"kind": "vocab",
+"korean": "물을 많이 마시다",
+"meaning": "to drink a lot of water",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v09",
+"kind": "vocab",
+"korean": "크게 웃다",
+"meaning": "to laugh out loud",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "건강에 좋은 습관"
+},
+{
+"id": "sj3-09-v10",
+"kind": "vocab",
+"korean": "할 일을 미루다",
+"meaning": "postpone work",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-v11",
+"kind": "vocab",
+"korean": "약속에 늦다",
+"meaning": "to be late (for an appointment)",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-v12",
+"kind": "vocab",
+"korean": "군것질을 하다",
+"meaning": "to eat junk food",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-v13",
+"kind": "vocab",
+"korean": "단것을 많이 먹다",
+"meaning": "to eat a lot of sweets",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-v14",
+"kind": "vocab",
+"korean": "과식을 하다",
+"meaning": "to overeat",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-v15",
+"kind": "vocab",
+"korean": "늦잠을 자다",
+"meaning": "to sleep late",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-v16",
+"kind": "vocab",
+"korean": "손을 안 씻다",
+"meaning": "to not wash hands",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "나쁜 습관"
+},
+{
+"id": "sj3-09-g1",
+"kind": "grammar",
+"korean": "마다",
+"meaning": "every, each",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "문법"
+},
+{
+"id": "sj3-09-g2",
+"kind": "grammar",
+"korean": "-기 전에",
+"meaning": "before doing",
+"level": 3,
+"lesson": 9,
+"title": "생활 습관",
+"category": "문법"
+},
+{
+"id": "sj3-10-v01",
+"kind": "vocab",
+"korean": "길다",
+"meaning": "to be long",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v02",
+"kind": "vocab",
+"korean": "짧다",
+"meaning": "to be short",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v03",
+"kind": "vocab",
+"korean": "얇다",
+"meaning": "to be thin",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v04",
+"kind": "vocab",
+"korean": "두껍다",
+"meaning": "to be thick",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v05",
+"kind": "vocab",
+"korean": "둥글다",
+"meaning": "to be round",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v06",
+"kind": "vocab",
+"korean": "세모나다",
+"meaning": "to be triangular",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v07",
+"kind": "vocab",
+"korean": "네모나다",
+"meaning": "to be rectangular",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 모양"
+},
+{
+"id": "sj3-10-v08",
+"kind": "vocab",
+"korean": "열리다",
+"meaning": "to be opened",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v09",
+"kind": "vocab",
+"korean": "닫히다",
+"meaning": "to be closed",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v10",
+"kind": "vocab",
+"korean": "놓이다",
+"meaning": "to be placed",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v11",
+"kind": "vocab",
+"korean": "쌓이다",
+"meaning": "to be piled up",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v12",
+"kind": "vocab",
+"korean": "켜지다",
+"meaning": "to turn on",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v13",
+"kind": "vocab",
+"korean": "꺼지다",
+"meaning": "to turn off",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v14",
+"kind": "vocab",
+"korean": "걸리다",
+"meaning": "to be hung; to take (time)",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-v15",
+"kind": "vocab",
+"korean": "잠기다",
+"meaning": "to be locked",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "물건의 상태 묘사"
+},
+{
+"id": "sj3-10-g1",
+"kind": "grammar",
+"korean": "-(으)ㄹ 거예요",
+"meaning": "will (future plan / guess)",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "문법"
+},
+{
+"id": "sj3-10-g2",
+"kind": "grammar",
+"korean": "-아/어 있다",
+"meaning": "to be in a state (resulting state): 열려 있다 'is open'",
+"level": 3,
+"lesson": 10,
+"title": "물건 찾기",
+"category": "문법"
+},
+{
+"id": "sj3-11-v01",
+"kind": "vocab",
+"korean": "맑다",
+"meaning": "to be clear",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v02",
+"kind": "vocab",
+"korean": "흐리다",
+"meaning": "to be cloudy",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v03",
+"kind": "vocab",
+"korean": "쌀쌀하다",
+"meaning": "to be chilly",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v04",
+"kind": "vocab",
+"korean": "무덥다",
+"meaning": "to be humid and hot",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v05",
+"kind": "vocab",
+"korean": "습기가 많다",
+"meaning": "to be very humid",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v06",
+"kind": "vocab",
+"korean": "건조하다",
+"meaning": "to be dry",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v07",
+"kind": "vocab",
+"korean": "기온이 높다",
+"meaning": "the temperature is high",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v08",
+"kind": "vocab",
+"korean": "기온이 낮다",
+"meaning": "the temperature is low",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨1"
+},
+{
+"id": "sj3-11-v09",
+"kind": "vocab",
+"korean": "바람이 불다",
+"meaning": "to be windy",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v10",
+"kind": "vocab",
+"korean": "구름이 끼다",
+"meaning": "to get cloudy",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v11",
+"kind": "vocab",
+"korean": "비가 그치다",
+"meaning": "to stop raining",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v12",
+"kind": "vocab",
+"korean": "햇빛이 강하다",
+"meaning": "to be very sunny",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v13",
+"kind": "vocab",
+"korean": "천둥이 치다",
+"meaning": "to have thunder",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v14",
+"kind": "vocab",
+"korean": "번개가 치다",
+"meaning": "lightening flash",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v15",
+"kind": "vocab",
+"korean": "태풍이 오다",
+"meaning": "the typhoon is coming",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-v16",
+"kind": "vocab",
+"korean": "소나기가 내리다",
+"meaning": "there is a sudden shower",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "날씨2"
+},
+{
+"id": "sj3-11-g1",
+"kind": "grammar",
+"korean": "-아지다/어지다",
+"meaning": "to become (change of state)",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "문법"
+},
+{
+"id": "sj3-11-g2",
+"kind": "grammar",
+"korean": "-네요",
+"meaning": "oh, ...! (surprise/realization)",
+"level": 3,
+"lesson": 11,
+"title": "날씨",
+"category": "문법"
+},
+{
+"id": "sj3-12-v01",
+"kind": "vocab",
+"korean": "책을 반납하다",
+"meaning": "to return a book",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁하는 일"
+},
+{
+"id": "sj3-12-v02",
+"kind": "vocab",
+"korean": "우편물을 받다",
+"meaning": "to receive a courrier",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁하는 일"
+},
+{
+"id": "sj3-12-v03",
+"kind": "vocab",
+"korean": "서류를/편지를 전하다",
+"meaning": "to deliver documents / a letter",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁하는 일"
+},
+{
+"id": "sj3-12-v04",
+"kind": "vocab",
+"korean": "짐을/가구를 옮기다",
+"meaning": "to move luggage / furniture",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁하는 일"
+},
+{
+"id": "sj3-12-v05",
+"kind": "vocab",
+"korean": "쉬운 말로 설명하다",
+"meaning": "explain easily",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁하는 일"
+},
+{
+"id": "sj3-12-v06",
+"kind": "vocab",
+"korean": "한국어로 번역하다",
+"meaning": "to translate into Korean",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁하는 일"
+},
+{
+"id": "sj3-12-v07",
+"kind": "vocab",
+"korean": "팔을/다리를 다치다",
+"meaning": "to hurt one's arm / leg",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-v08",
+"kind": "vocab",
+"korean": "혼자 하기 힘들다",
+"meaning": "to be difficult to do something alone",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-v09",
+"kind": "vocab",
+"korean": "휴대 전화가/노트북이/프린터가 고장 나다",
+"meaning": "the phone / laptop / printer breaks down",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-v10",
+"kind": "vocab",
+"korean": "인터넷이 잘 안 되다",
+"meaning": "Internet is not working",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-v11",
+"kind": "vocab",
+"korean": "어떻게 하는지 모르다",
+"meaning": "to not know how to do it",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-v12",
+"kind": "vocab",
+"korean": "사용 방법을 잘 모르다",
+"meaning": "don't know how to use",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-v13",
+"kind": "vocab",
+"korean": "갑자기 일이 생기다",
+"meaning": "to come up suddenly",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "부탁해야 하는 상황"
+},
+{
+"id": "sj3-12-g1",
+"kind": "grammar",
+"korean": "-아/어 줄래요",
+"meaning": "Would you do ... for me?",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "문법"
+},
+{
+"id": "sj3-12-g2",
+"kind": "grammar",
+"korean": "-는데/(으)ㄴ데",
+"meaning": "background, contrast: ..., and/but",
+"level": 3,
+"lesson": 12,
+"title": "부탁",
+"category": "문법"
+},
+{
+"id": "sj3-13-v01",
+"kind": "vocab",
+"korean": "지은 지 얼마 안 되다",
+"meaning": "to just have been built",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 조건"
+},
+{
+"id": "sj3-13-v02",
+"kind": "vocab",
+"korean": "버스 정류장이 가깝다/멀다",
+"meaning": "the bus stop is near / far",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 조건"
+},
+{
+"id": "sj3-13-v03",
+"kind": "vocab",
+"korean": "주변의 편의 시설이 많다/적다",
+"meaning": "there are many / few amenities nearby",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 조건"
+},
+{
+"id": "sj3-13-v04",
+"kind": "vocab",
+"korean": "교통이 편리하다/불편하다",
+"meaning": "transportation is convenient / inconvenient",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 조건"
+},
+{
+"id": "sj3-13-v05",
+"kind": "vocab",
+"korean": "동네가 조용하다/시끄럽다",
+"meaning": "the neighborhood is quiet / noisy",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 조건"
+},
+{
+"id": "sj3-13-v06",
+"kind": "vocab",
+"korean": "집값이 싸다/비싸다",
+"meaning": "housing is cheap / expensive",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 조건"
+},
+{
+"id": "sj3-13-v07",
+"kind": "vocab",
+"korean": "집이 크다/작다",
+"meaning": "the house is big / small",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 상태"
+},
+{
+"id": "sj3-13-v08",
+"kind": "vocab",
+"korean": "방이 넓다/좁다",
+"meaning": "the room is spacious / small",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 상태"
+},
+{
+"id": "sj3-13-v09",
+"kind": "vocab",
+"korean": "방이 밝다/어둡다",
+"meaning": "the room is bright / dark",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 상태"
+},
+{
+"id": "sj3-13-v10",
+"kind": "vocab",
+"korean": "창문이 크다/작다",
+"meaning": "the window is big / small",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 상태"
+},
+{
+"id": "sj3-13-v11",
+"kind": "vocab",
+"korean": "마당이 있다/없다",
+"meaning": "there is / isn't a yard",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 상태"
+},
+{
+"id": "sj3-13-v12",
+"kind": "vocab",
+"korean": "시설이 좋다/나쁘다",
+"meaning": "the facilities are good / bad",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "집의 상태"
+},
+{
+"id": "sj3-13-g1",
+"kind": "grammar",
+"korean": "-았으면/었으면 좋겠다",
+"meaning": "I wish, it would be nice if",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "문법"
+},
+{
+"id": "sj3-13-g2",
+"kind": "grammar",
+"korean": "-거나",
+"meaning": "or (between actions)",
+"level": 3,
+"lesson": 13,
+"title": "살고 싶은 집",
+"category": "문법"
+},
+{
+"id": "sj3-14-v01",
+"kind": "vocab",
+"korean": "관심이 많다",
+"meaning": "to have a great interest",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v02",
+"kind": "vocab",
+"korean": "흥미가 있다",
+"meaning": "to be interested",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v03",
+"kind": "vocab",
+"korean": "적성에 맞다",
+"meaning": "to have an aptitude for",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v04",
+"kind": "vocab",
+"korean": "소질이 있다",
+"meaning": "to have predisposition for",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v05",
+"kind": "vocab",
+"korean": "재능이 있다",
+"meaning": "to be talented",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v06",
+"kind": "vocab",
+"korean": "경험이 있다",
+"meaning": "to have experience",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v07",
+"kind": "vocab",
+"korean": "보람을 느끼다",
+"meaning": "to find something worth doing",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v08",
+"kind": "vocab",
+"korean": "전공하다",
+"meaning": "to major in",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "꿈을 갖게 된 이유"
+},
+{
+"id": "sj3-14-v09",
+"kind": "vocab",
+"korean": "노력하다",
+"meaning": "to make an effort, to try hard",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-v10",
+"kind": "vocab",
+"korean": "준비하다",
+"meaning": "to prepare",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-v11",
+"kind": "vocab",
+"korean": "최선을 다하다",
+"meaning": "to do one's best",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-v12",
+"kind": "vocab",
+"korean": "열심히 하다",
+"meaning": "to do/try hard",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-v13",
+"kind": "vocab",
+"korean": "포기하지 않다",
+"meaning": "to (not) give up",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-v14",
+"kind": "vocab",
+"korean": "배우다",
+"meaning": "to learn",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-v15",
+"kind": "vocab",
+"korean": "연습하다",
+"meaning": "to practice",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "각오"
+},
+{
+"id": "sj3-14-g1",
+"kind": "grammar",
+"korean": "-기 때문에",
+"meaning": "because",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "문법"
+},
+{
+"id": "sj3-14-g2",
+"kind": "grammar",
+"korean": "-겠-",
+"meaning": "will; must be (guess, intention)",
+"level": 3,
+"lesson": 14,
+"title": "꿈",
+"category": "문법"
+},
+{
+"id": "sj4-01-v01",
+"kind": "vocab",
+"korean": "(공부/취직 준비)는 잘돼요?",
+"meaning": "Is (your study / job hunt) going well?",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v02",
+"kind": "vocab",
+"korean": "네, 그럭저럭요",
+"meaning": "it's going ok",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v03",
+"kind": "vocab",
+"korean": "요즘 신나요",
+"meaning": "to be excited lately",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v04",
+"kind": "vocab",
+"korean": "특별한 일 없어요?",
+"meaning": "anything special?",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v05",
+"kind": "vocab",
+"korean": "정신없이 지내고 있어요",
+"meaning": "to be so busy (out of one's head)",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v06",
+"kind": "vocab",
+"korean": "별일 없어요",
+"meaning": "nothing special, not much",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v07",
+"kind": "vocab",
+"korean": "늘 똑같지요, 뭐",
+"meaning": "the same as always, blah",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v08",
+"kind": "vocab",
+"korean": "지루해요",
+"meaning": "It's boring.",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v09",
+"kind": "vocab",
+"korean": "심심해요",
+"meaning": "I'm bored.",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "근황"
+},
+{
+"id": "sj4-01-v10",
+"kind": "vocab",
+"korean": "성실하다",
+"meaning": "to be sincere",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v11",
+"kind": "vocab",
+"korean": "불성실하다",
+"meaning": "to be insincere",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v12",
+"kind": "vocab",
+"korean": "착하다",
+"meaning": "to be good-natured, kind-hearted",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v13",
+"kind": "vocab",
+"korean": "믿음직하다",
+"meaning": "to be trustworthy",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v14",
+"kind": "vocab",
+"korean": "똑똑하다",
+"meaning": "to be smart",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v15",
+"kind": "vocab",
+"korean": "책임감 있다",
+"meaning": "to have a sense of responsibility",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v16",
+"kind": "vocab",
+"korean": "부지런하다",
+"meaning": "to be diligent, hard-working",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-v17",
+"kind": "vocab",
+"korean": "게으르다",
+"meaning": "to be lazy",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "인물 묘사"
+},
+{
+"id": "sj4-01-g1",
+"kind": "grammar",
+"korean": "-(으)면서",
+"meaning": "while doing",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "문법"
+},
+{
+"id": "sj4-01-g2",
+"kind": "grammar",
+"korean": "-게",
+"meaning": "so that, -ly (adverbial)",
+"level": 4,
+"lesson": 1,
+"title": "근황",
+"category": "문법"
+},
+{
+"id": "sj4-02-v01",
+"kind": "vocab",
+"korean": "외국에서 생활하다",
+"meaning": "to live abroad",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v02",
+"kind": "vocab",
+"korean": "외국에서 근무하다",
+"meaning": "to work abroad",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v03",
+"kind": "vocab",
+"korean": "외국계 회사에 취직하다",
+"meaning": "to get a job in a foreign company",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v04",
+"kind": "vocab",
+"korean": "어학연수를 가다",
+"meaning": "to go abroad for language training",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v05",
+"kind": "vocab",
+"korean": "외국 대학에 입학하다",
+"meaning": "to get into a university abroad",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v06",
+"kind": "vocab",
+"korean": "이민을 가다",
+"meaning": "to emigrate",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v07",
+"kind": "vocab",
+"korean": "고향으로 돌아가다",
+"meaning": "return to hometown",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v08",
+"kind": "vocab",
+"korean": "귀국하다",
+"meaning": "to return to one's home country",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "외국 생활"
+},
+{
+"id": "sj4-02-v09",
+"kind": "vocab",
+"korean": "적응하다",
+"meaning": "to adapt (life)",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-v10",
+"kind": "vocab",
+"korean": "익숙해지다",
+"meaning": "to get used to",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-v11",
+"kind": "vocab",
+"korean": "낯설다",
+"meaning": "to be unfamiliar",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-v12",
+"kind": "vocab",
+"korean": "잘 지내다",
+"meaning": "to get along well, to be doing well",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-v13",
+"kind": "vocab",
+"korean": "이해하다",
+"meaning": "to understand, comprehend",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-v14",
+"kind": "vocab",
+"korean": "즐기다",
+"meaning": "to enjoy, to have fun",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-v15",
+"kind": "vocab",
+"korean": "긴장하다",
+"meaning": "to be nervous",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "생활과 느낌"
+},
+{
+"id": "sj4-02-g1",
+"kind": "grammar",
+"korean": "-(으)ㄴ 지",
+"meaning": "since (time passed): 온 지 1년",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "문법"
+},
+{
+"id": "sj4-02-g2",
+"kind": "grammar",
+"korean": "-게 되다",
+"meaning": "to end up, come to",
+"level": 4,
+"lesson": 2,
+"title": "외국 생활",
+"category": "문법"
+},
+{
+"id": "sj4-03-v01",
+"kind": "vocab",
+"korean": "초대하다",
+"meaning": "to invite",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v02",
+"kind": "vocab",
+"korean": "초대를 받다",
+"meaning": "to be invited",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v03",
+"kind": "vocab",
+"korean": "모임을 가지다",
+"meaning": "to have a meeting, gathering",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v04",
+"kind": "vocab",
+"korean": "식사를 함께 하다",
+"meaning": "have a meal together",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v05",
+"kind": "vocab",
+"korean": "부르다",
+"meaning": "to call",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v06",
+"kind": "vocab",
+"korean": "방문하다",
+"meaning": "to visit",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v07",
+"kind": "vocab",
+"korean": "파티를 하다/열다",
+"meaning": "to have / throw a party",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v08",
+"kind": "vocab",
+"korean": "음식을 대접하다",
+"meaning": "to serve food",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "초대"
+},
+{
+"id": "sj4-03-v09",
+"kind": "vocab",
+"korean": "초대해 줘서 고마워요",
+"meaning": "Thanks for inviting me",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v10",
+"kind": "vocab",
+"korean": "저는 못 갈 것 같아요",
+"meaning": "I don't think I can make it",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v11",
+"kind": "vocab",
+"korean": "일정 확인해 보고 다시 연락드릴게요",
+"meaning": "I will check my agenda and get back to you",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v12",
+"kind": "vocab",
+"korean": "아쉽지만 어쩔 수 없네요",
+"meaning": "what a pity, it can't be helped",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v13",
+"kind": "vocab",
+"korean": "꼭 갈게요/ 참석할게요",
+"meaning": "I'll definitely go / attend.",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v14",
+"kind": "vocab",
+"korean": "일이 있어서 참석하기 어려워요",
+"meaning": "I have sth to do so it's difficult to attend",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v15",
+"kind": "vocab",
+"korean": "바쁘실 텐데 와 주셔서 감사해요",
+"meaning": "I know you are busy so thanks for coming",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-v16",
+"kind": "vocab",
+"korean": "다음에 봐요/ 만나요",
+"meaning": "See you / Let's meet next time.",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "승낙과 거절"
+},
+{
+"id": "sj4-03-g1",
+"kind": "grammar",
+"korean": "-(으)ㄹ까 하다",
+"meaning": "to be thinking of doing",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "문법"
+},
+{
+"id": "sj4-03-g2",
+"kind": "grammar",
+"korean": "-거든요",
+"meaning": "because, you see (giving a reason)",
+"level": 4,
+"lesson": 3,
+"title": "초대",
+"category": "문법"
+},
+{
+"id": "sj4-04-v01",
+"kind": "vocab",
+"korean": "건강을 유지하다",
+"meaning": "to stay healthy",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "결심과 목적"
+},
+{
+"id": "sj4-04-v02",
+"kind": "vocab",
+"korean": "나쁜 습관을 고치다",
+"meaning": "to break a bad habit",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "결심과 목적"
+},
+{
+"id": "sj4-04-v03",
+"kind": "vocab",
+"korean": "좋은 성적을 받다",
+"meaning": "to get good grades",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "결심과 목적"
+},
+{
+"id": "sj4-04-v04",
+"kind": "vocab",
+"korean": "규칙적으로 생활하다",
+"meaning": "to live regularly",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "결심과 목적"
+},
+{
+"id": "sj4-04-v05",
+"kind": "vocab",
+"korean": "실력을 높이다",
+"meaning": "improve skills",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "결심과 목적"
+},
+{
+"id": "sj4-04-v06",
+"kind": "vocab",
+"korean": "돈을 모으다",
+"meaning": "to save up, to save money",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "결심과 목적"
+},
+{
+"id": "sj4-04-v07",
+"kind": "vocab",
+"korean": "꾸준히 운동하다",
+"meaning": "exercise regularly",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-v08",
+"kind": "vocab",
+"korean": "커피를 줄이다",
+"meaning": "to reduce coffee",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-v09",
+"kind": "vocab",
+"korean": "독서를 하다",
+"meaning": "to read books",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-v10",
+"kind": "vocab",
+"korean": "할 일을 미루지 않다",
+"meaning": "to not put off what one has to do",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-v11",
+"kind": "vocab",
+"korean": "술을/담배를 끊다",
+"meaning": "to quit drinking / smoking",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-v12",
+"kind": "vocab",
+"korean": "채소를 많이 먹다",
+"meaning": "to eat a lot of vegetables",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-v13",
+"kind": "vocab",
+"korean": "돈을 아껴 쓰다",
+"meaning": "to use one's money (save and spend wisely)",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "실천할 일"
+},
+{
+"id": "sj4-04-g1",
+"kind": "grammar",
+"korean": "-기 위해서",
+"meaning": "in order to",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "문법"
+},
+{
+"id": "sj4-04-g2",
+"kind": "grammar",
+"korean": "에",
+"meaning": "at, on, in (time): 3시에",
+"level": 4,
+"lesson": 4,
+"title": "결심",
+"category": "문법"
+},
+{
+"id": "sj4-05-v01",
+"kind": "vocab",
+"korean": "숟가락/젓가락/포크/나이프를 사용하다",
+"meaning": "to use a spoon / chopsticks / fork / knife",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v02",
+"kind": "vocab",
+"korean": "그릇을 손에 들고 먹다",
+"meaning": "to hold the plate on hand to eat",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v03",
+"kind": "vocab",
+"korean": "소리를 내면서 음식을 먹다",
+"meaning": "to make noise while eating",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v04",
+"kind": "vocab",
+"korean": "어른이 식사를 먼저 시작하다",
+"meaning": "an elderly person starts to eat first",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v05",
+"kind": "vocab",
+"korean": "찌개를 같이 떠먹다",
+"meaning": "to eat soup together",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v06",
+"kind": "vocab",
+"korean": "식탁에서 코를 풀다",
+"meaning": "to blow one's nose at the table",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v07",
+"kind": "vocab",
+"korean": "식당에서 팁을 주다",
+"meaning": "tip at a restaurant",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "식사 문화"
+},
+{
+"id": "sj4-05-v08",
+"kind": "vocab",
+"korean": "결혼식",
+"meaning": "wedding ceremony",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v09",
+"kind": "vocab",
+"korean": "장례식",
+"meaning": "funeral ceremony",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v10",
+"kind": "vocab",
+"korean": "축의금을/조의금을 내다",
+"meaning": "to give congratulatory / condolence money",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v11",
+"kind": "vocab",
+"korean": "선배가 후배에게 밥을 사 주다",
+"meaning": "a senior buys a meal for a junior",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v12",
+"kind": "vocab",
+"korean": "음식 값을 각자 내다",
+"meaning": "pay separately for one's meal",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v13",
+"kind": "vocab",
+"korean": "한턱내다",
+"meaning": "to treat (someone) to a meal or a drink",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v14",
+"kind": "vocab",
+"korean": "존댓말을 하다",
+"meaning": "to speak with honorifics",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v15",
+"kind": "vocab",
+"korean": "반말을 하다",
+"meaning": "to speak informally",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-v16",
+"kind": "vocab",
+"korean": "말을 놓다",
+"meaning": "to speak in a casual way",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "생활 문화"
+},
+{
+"id": "sj4-05-g1",
+"kind": "grammar",
+"korean": "은/는",
+"meaning": "topic marker: 저는 'as for me'",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "문법"
+},
+{
+"id": "sj4-05-g2",
+"kind": "grammar",
+"korean": "-는데/(으)ㄴ데",
+"meaning": "background, contrast: ..., and/but",
+"level": 4,
+"lesson": 5,
+"title": "문화 차이",
+"category": "문법"
+},
+{
+"id": "sj4-06-v01",
+"kind": "vocab",
+"korean": "도와주다",
+"meaning": "to give help",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v02",
+"kind": "vocab",
+"korean": "도움을 주다",
+"meaning": "to help",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v03",
+"kind": "vocab",
+"korean": "도움을 받다",
+"meaning": "to receive help",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v04",
+"kind": "vocab",
+"korean": "신경을 써 주다",
+"meaning": "to show concern",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v05",
+"kind": "vocab",
+"korean": "용기를 주다",
+"meaning": "to give courage, to boost one's spirits",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v06",
+"kind": "vocab",
+"korean": "일을 나누어서 하다",
+"meaning": "share one's work",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v07",
+"kind": "vocab",
+"korean": "가르쳐 주다",
+"meaning": "to teach",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v08",
+"kind": "vocab",
+"korean": "일을 대신하다",
+"meaning": "take over someone's work",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v09",
+"kind": "vocab",
+"korean": "부탁을 들어주다",
+"meaning": "to do a favor",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사의 이유"
+},
+{
+"id": "sj4-06-v10",
+"kind": "vocab",
+"korean": "얼마나 고마운지 몰라요",
+"meaning": "I can't thank you enough",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v11",
+"kind": "vocab",
+"korean": "어떻게 감사해야 할지 모르겠어요",
+"meaning": "I don't know how to thank you",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v12",
+"kind": "vocab",
+"korean": "고맙기도 하고 미안하기도 해요",
+"meaning": "Thank you and I'm sorry",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v13",
+"kind": "vocab",
+"korean": "진심으로 감사드립니다",
+"meaning": "I heartily thank you",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v14",
+"kind": "vocab",
+"korean": "고맙기는요/감사하기는요",
+"meaning": "Don't mention it. (reply to thanks)",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v15",
+"kind": "vocab",
+"korean": "별말씀을요",
+"meaning": "Don't mention it",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v16",
+"kind": "vocab",
+"korean": "오히려 제가 감사하지요",
+"meaning": "I'm the one who is grateful",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-v17",
+"kind": "vocab",
+"korean": "제가 한 일도 별로 없는데요",
+"meaning": "I haven't done much",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "감사 표현"
+},
+{
+"id": "sj4-06-g1",
+"kind": "grammar",
+"korean": "-(으)ㄴ 덕분에",
+"meaning": "thanks to",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "문법"
+},
+{
+"id": "sj4-06-g2",
+"kind": "grammar",
+"korean": "밖에",
+"meaning": "only (with a negative): 하나밖에 없어요",
+"level": 4,
+"lesson": 6,
+"title": "감사",
+"category": "문법"
+},
+{
+"id": "sj4-07-v01",
+"kind": "vocab",
+"korean": "문을 열다",
+"meaning": "open the door",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v02",
+"kind": "vocab",
+"korean": "문을 닫다",
+"meaning": "close the door",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v03",
+"kind": "vocab",
+"korean": "표를 사다/구입하다",
+"meaning": "to buy / purchase a ticket",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v04",
+"kind": "vocab",
+"korean": "들어가다/입장하다",
+"meaning": "to go in / enter",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v05",
+"kind": "vocab",
+"korean": "입장료를 내다",
+"meaning": "to pay admission fee",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v06",
+"kind": "vocab",
+"korean": "안내 책자를 받다",
+"meaning": "to receive a brochure",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v07",
+"kind": "vocab",
+"korean": "외국어로 안내를 받다",
+"meaning": "to be guided in a foreign language",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v08",
+"kind": "vocab",
+"korean": "고궁/박물관을 관람하다",
+"meaning": "to tour a palace / museum",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용1"
+},
+{
+"id": "sj4-07-v09",
+"kind": "vocab",
+"korean": "예매하다",
+"meaning": "Reserve, buy in advance",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v10",
+"kind": "vocab",
+"korean": "표를 발급 받다",
+"meaning": "to be issued a ticket",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v11",
+"kind": "vocab",
+"korean": "표를 교환하다",
+"meaning": "to exchange tickets",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v12",
+"kind": "vocab",
+"korean": "짐을 맡기다",
+"meaning": "to check in one's baggage",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v13",
+"kind": "vocab",
+"korean": "짐을 찾다",
+"meaning": "to claim one's baggage",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v14",
+"kind": "vocab",
+"korean": "무료로 이용하다",
+"meaning": "to use (a facility) free of charge",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v15",
+"kind": "vocab",
+"korean": "인터넷을 하다/사용하다",
+"meaning": "to use the internet",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-v16",
+"kind": "vocab",
+"korean": "휴게실/흡연실을 이용하다",
+"meaning": "to use the lounge / smoking room",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "공공시설 이용2"
+},
+{
+"id": "sj4-07-g1",
+"kind": "grammar",
+"korean": "-는지/(으)ㄴ지 알다/모르다",
+"meaning": "to know / not know whether / what",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "문법"
+},
+{
+"id": "sj4-07-g2",
+"kind": "grammar",
+"korean": "-(으)려면",
+"meaning": "if you intend to",
+"level": 4,
+"lesson": 7,
+"title": "공공시설 이용",
+"category": "문법"
+},
+{
+"id": "sj4-08-v01",
+"kind": "vocab",
+"korean": "성함/성명",
+"meaning": "full name (hon.)",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v02",
+"kind": "vocab",
+"korean": "연락처",
+"meaning": "contact info",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v03",
+"kind": "vocab",
+"korean": "주소",
+"meaning": "address",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v04",
+"kind": "vocab",
+"korean": "인원",
+"meaning": "number of people",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v05",
+"kind": "vocab",
+"korean": "이용 일시",
+"meaning": "date and time of use",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v06",
+"kind": "vocab",
+"korean": "이용 기간",
+"meaning": "period of use",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v07",
+"kind": "vocab",
+"korean": "요금",
+"meaning": "fee, fare",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v08",
+"kind": "vocab",
+"korean": "단체/개인",
+"meaning": "group / individual",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v09",
+"kind": "vocab",
+"korean": "성인/어린이/청소년",
+"meaning": "adult / child / teenager",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v10",
+"kind": "vocab",
+"korean": "카드/현금",
+"meaning": "card/cash",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약에 필요한 정보"
+},
+{
+"id": "sj4-08-v11",
+"kind": "vocab",
+"korean": "예약하다",
+"meaning": "to make a reservation",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-v12",
+"kind": "vocab",
+"korean": "취소하다",
+"meaning": "to cancel",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-v13",
+"kind": "vocab",
+"korean": "연기하다",
+"meaning": "to delay, postpone",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-v14",
+"kind": "vocab",
+"korean": "선택하다",
+"meaning": "to choose, select",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-v15",
+"kind": "vocab",
+"korean": "확인하다",
+"meaning": "to confirm, to check",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-v16",
+"kind": "vocab",
+"korean": "표를 구하다",
+"meaning": "to get a ticket",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-v17",
+"kind": "vocab",
+"korean": "날짜를 바꾸다",
+"meaning": "change the date",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "예약 관련 표현"
+},
+{
+"id": "sj4-08-g1",
+"kind": "grammar",
+"korean": "-(으)시겠습니까",
+"meaning": "Would you...? (very polite)",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "문법"
+},
+{
+"id": "sj4-08-g2",
+"kind": "grammar",
+"korean": "-(으)려고 하다",
+"meaning": "to intend to, be about to",
+"level": 4,
+"lesson": 8,
+"title": "예약",
+"category": "문법"
+},
+{
+"id": "sj4-09-v01",
+"kind": "vocab",
+"korean": "버스를 잘못 타다",
+"meaning": "take the wrong bus",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v02",
+"kind": "vocab",
+"korean": "버스를 놓치다",
+"meaning": "to miss the bus",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v03",
+"kind": "vocab",
+"korean": "길이 막히다",
+"meaning": "traffic jam",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v04",
+"kind": "vocab",
+"korean": "교통사고가 나다",
+"meaning": "to have a traffic accident",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v05",
+"kind": "vocab",
+"korean": "배탈이 나다",
+"meaning": "to have an upset stomach",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v06",
+"kind": "vocab",
+"korean": "길을/물건을 잃어버리다",
+"meaning": "to get lost / to lose something",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v07",
+"kind": "vocab",
+"korean": "친구를 우연히 만나다",
+"meaning": "to meet a friend by chance",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "사건"
+},
+{
+"id": "sj4-09-v08",
+"kind": "vocab",
+"korean": "속상하다",
+"meaning": "to be upset, to be distressed",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v09",
+"kind": "vocab",
+"korean": "당황하다",
+"meaning": "to be embarrassed, confused",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v10",
+"kind": "vocab",
+"korean": "창피하다",
+"meaning": "to be ashamed",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v11",
+"kind": "vocab",
+"korean": "아쉽다",
+"meaning": "to be sorry for sth",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v12",
+"kind": "vocab",
+"korean": "무섭다",
+"meaning": "to be scared",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v13",
+"kind": "vocab",
+"korean": "섭섭하다",
+"meaning": "To be sad and disappointed",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v14",
+"kind": "vocab",
+"korean": "짜증이 나다",
+"meaning": "to be irritated, annoyed",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v15",
+"kind": "vocab",
+"korean": "신나다",
+"meaning": "to be excited",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v16",
+"kind": "vocab",
+"korean": "유쾌하다",
+"meaning": "cheerful",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-v17",
+"kind": "vocab",
+"korean": "마음이 편안하다",
+"meaning": "to feel at ease",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "감정과 심리"
+},
+{
+"id": "sj4-09-g1",
+"kind": "grammar",
+"korean": "-(으)ㄴ 적이 있다/없다",
+"meaning": "to have / never have done",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "문법"
+},
+{
+"id": "sj4-09-g2",
+"kind": "grammar",
+"korean": "-는 동안에",
+"meaning": "while, during",
+"level": 4,
+"lesson": 9,
+"title": "경험",
+"category": "문법"
+},
+{
+"id": "sj4-10-v01",
+"kind": "vocab",
+"korean": "채소",
+"meaning": "vegetable",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v02",
+"kind": "vocab",
+"korean": "양파",
+"meaning": "onion",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v03",
+"kind": "vocab",
+"korean": "당근",
+"meaning": "carrot",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v04",
+"kind": "vocab",
+"korean": "호박",
+"meaning": "pumpkin",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v05",
+"kind": "vocab",
+"korean": "감자",
+"meaning": "potato",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v06",
+"kind": "vocab",
+"korean": "해산물",
+"meaning": "seafood",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v07",
+"kind": "vocab",
+"korean": "생선",
+"meaning": "fish",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v08",
+"kind": "vocab",
+"korean": "조개",
+"meaning": "clam",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v09",
+"kind": "vocab",
+"korean": "새우",
+"meaning": "shrimp",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v10",
+"kind": "vocab",
+"korean": "게",
+"meaning": "crab",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v11",
+"kind": "vocab",
+"korean": "고기",
+"meaning": "meat",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v12",
+"kind": "vocab",
+"korean": "소고기",
+"meaning": "beef (cow meat)",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v13",
+"kind": "vocab",
+"korean": "돼지고기",
+"meaning": "pork meat",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v14",
+"kind": "vocab",
+"korean": "닭고기",
+"meaning": "chicken meat",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v15",
+"kind": "vocab",
+"korean": "양고기",
+"meaning": "lamb",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리의 재료"
+},
+{
+"id": "sj4-10-v16",
+"kind": "vocab",
+"korean": "다듬다",
+"meaning": "trim",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v17",
+"kind": "vocab",
+"korean": "썰다",
+"meaning": "to chop, slice (with knife)",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v18",
+"kind": "vocab",
+"korean": "자르다",
+"meaning": "cut with scissors",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v19",
+"kind": "vocab",
+"korean": "깎다",
+"meaning": "to peel",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v20",
+"kind": "vocab",
+"korean": "다지다",
+"meaning": "to chop",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v21",
+"kind": "vocab",
+"korean": "굽다",
+"meaning": "bake/toast/grill",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v22",
+"kind": "vocab",
+"korean": "볶다",
+"meaning": "to fry",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v23",
+"kind": "vocab",
+"korean": "튀기다",
+"meaning": "to deep fry",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v24",
+"kind": "vocab",
+"korean": "끓이다",
+"meaning": "to boil",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-v25",
+"kind": "vocab",
+"korean": "찌다",
+"meaning": "to steam",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "요리 방법"
+},
+{
+"id": "sj4-10-g1",
+"kind": "grammar",
+"korean": "(으)로",
+"meaning": "toward; by means of; to (a direction)",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "문법"
+},
+{
+"id": "sj4-10-g2",
+"kind": "grammar",
+"korean": "-고 나서",
+"meaning": "after doing (and then)",
+"level": 4,
+"lesson": 10,
+"title": "요리",
+"category": "문법"
+},
+{
+"id": "sj4-11-v01",
+"kind": "vocab",
+"korean": "제목",
+"meaning": "title, heading",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v02",
+"kind": "vocab",
+"korean": "내용",
+"meaning": "content",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v03",
+"kind": "vocab",
+"korean": "줄거리",
+"meaning": "plot, synopsis, outline",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v04",
+"kind": "vocab",
+"korean": "배경",
+"meaning": "background, setting",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v05",
+"kind": "vocab",
+"korean": "감독",
+"meaning": "director (of a movie)",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v06",
+"kind": "vocab",
+"korean": "배우",
+"meaning": "actor/actress",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v07",
+"kind": "vocab",
+"korean": "연기자",
+"meaning": "A performer, an actor",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v08",
+"kind": "vocab",
+"korean": "주인공",
+"meaning": "protagonist, hero",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v09",
+"kind": "vocab",
+"korean": "시청자",
+"meaning": "TV viewer",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v10",
+"kind": "vocab",
+"korean": "관객",
+"meaning": "audience",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v11",
+"kind": "vocab",
+"korean": "영화 감상",
+"meaning": "to enjoy/appreciate a movie",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v12",
+"kind": "vocab",
+"korean": "영화 음악",
+"meaning": "OST",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "영화와 드라마"
+},
+{
+"id": "sj4-11-v13",
+"kind": "vocab",
+"korean": "감동적이다",
+"meaning": "to be touching, to be moving",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-v14",
+"kind": "vocab",
+"korean": "인상적이다",
+"meaning": "to be impressive",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-v15",
+"kind": "vocab",
+"korean": "흥미롭다",
+"meaning": "to be interesting",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-v16",
+"kind": "vocab",
+"korean": "새롭다",
+"meaning": "to be new",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-v17",
+"kind": "vocab",
+"korean": "연기를 잘하다",
+"meaning": "to be good at acting",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-v18",
+"kind": "vocab",
+"korean": "영상이 아름답다",
+"meaning": "a beautiful image",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-v19",
+"kind": "vocab",
+"korean": "기억에 오래 남다",
+"meaning": "to remain in memory for a long time",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "인기의 이유"
+},
+{
+"id": "sj4-11-g1",
+"kind": "grammar",
+"korean": "같이",
+"meaning": "like, as",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "문법"
+},
+{
+"id": "sj4-11-g2",
+"kind": "grammar",
+"korean": "-잖아요",
+"meaning": "you know, ... (shared knowledge)",
+"level": 4,
+"lesson": 11,
+"title": "영화와 드라마",
+"category": "문법"
+},
+{
+"id": "sj4-12-v01",
+"kind": "vocab",
+"korean": "입다",
+"meaning": "to wear (clothes)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v02",
+"kind": "vocab",
+"korean": "벗다",
+"meaning": "to take off (clothes, shoes)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v03",
+"kind": "vocab",
+"korean": "하다",
+"meaning": "to wear (accessories)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v04",
+"kind": "vocab",
+"korean": "풀다",
+"meaning": "to take off, untie (a tie, scarf)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v05",
+"kind": "vocab",
+"korean": "빼다",
+"meaning": "to take off (a ring)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v06",
+"kind": "vocab",
+"korean": "끼다",
+"meaning": "to put on (a ring, gloves)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v07",
+"kind": "vocab",
+"korean": "정장",
+"meaning": "suit, formal dress",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v08",
+"kind": "vocab",
+"korean": "양복",
+"meaning": "a suit (western style for men)",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v09",
+"kind": "vocab",
+"korean": "한복",
+"meaning": "Hanbok",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v10",
+"kind": "vocab",
+"korean": "운동복",
+"meaning": "sports clothes",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v11",
+"kind": "vocab",
+"korean": "셔츠",
+"meaning": "shirt",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v12",
+"kind": "vocab",
+"korean": "티셔츠",
+"meaning": "t-shirt",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v13",
+"kind": "vocab",
+"korean": "청바지",
+"meaning": "jeans",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v14",
+"kind": "vocab",
+"korean": "면바지",
+"meaning": "cotton pants",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v15",
+"kind": "vocab",
+"korean": "스웨터",
+"meaning": "sweater",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v16",
+"kind": "vocab",
+"korean": "재킷",
+"meaning": "jacket",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v17",
+"kind": "vocab",
+"korean": "잠바",
+"meaning": "jumper",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v18",
+"kind": "vocab",
+"korean": "코트",
+"meaning": "coat",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v19",
+"kind": "vocab",
+"korean": "목도리",
+"meaning": "scarf",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v20",
+"kind": "vocab",
+"korean": "스카프",
+"meaning": "silk scarf",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v21",
+"kind": "vocab",
+"korean": "넥타이",
+"meaning": "necktie, tie",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v22",
+"kind": "vocab",
+"korean": "허리띠",
+"meaning": "belt",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v23",
+"kind": "vocab",
+"korean": "반지",
+"meaning": "ring",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v24",
+"kind": "vocab",
+"korean": "목걸이",
+"meaning": "necklace",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v25",
+"kind": "vocab",
+"korean": "귀걸이",
+"meaning": "earrings",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v26",
+"kind": "vocab",
+"korean": "팔찌",
+"meaning": "bracelet",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "옷과 액세서리"
+},
+{
+"id": "sj4-12-v27",
+"kind": "vocab",
+"korean": "옷을 잘 입다",
+"meaning": "dress well",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v28",
+"kind": "vocab",
+"korean": "옷을 못 입다",
+"meaning": "to dress bad; to have bad taste in clothing",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v29",
+"kind": "vocab",
+"korean": "즐겨 입다",
+"meaning": "To enjoy wearing",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v30",
+"kind": "vocab",
+"korean": "유행을 따르다",
+"meaning": "to follow fashion",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v31",
+"kind": "vocab",
+"korean": "유행에 뒤처지다",
+"meaning": "to not follow fashion",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v32",
+"kind": "vocab",
+"korean": "개성이 있다",
+"meaning": "to have personality",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v33",
+"kind": "vocab",
+"korean": "패션에 관심이 많다",
+"meaning": "to be interested in fashion",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v34",
+"kind": "vocab",
+"korean": "옷에 신경 쓰지 않다",
+"meaning": "to not care about clothes",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-v35",
+"kind": "vocab",
+"korean": "상황에 맞게 옷을 입다",
+"meaning": "to dress according to circumstances",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "패션과 관련된 성향"
+},
+{
+"id": "sj4-12-g1",
+"kind": "grammar",
+"korean": "에다가",
+"meaning": "in addition to, on top of",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "문법"
+},
+{
+"id": "sj4-12-g2",
+"kind": "grammar",
+"korean": "-는/(으)ㄴ 편이 좋다",
+"meaning": "it's better to; tend to",
+"level": 4,
+"lesson": 12,
+"title": "패션",
+"category": "문법"
+},
+{
+"id": "sj4-13-v01",
+"kind": "vocab",
+"korean": "성격이 좋다/나쁘다",
+"meaning": "to have a good / bad personality",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v02",
+"kind": "vocab",
+"korean": "활발하다",
+"meaning": "to be lively, active",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v03",
+"kind": "vocab",
+"korean": "조용하다",
+"meaning": "to be quiet",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v04",
+"kind": "vocab",
+"korean": "성격이 급하다",
+"meaning": "to be impatient",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v05",
+"kind": "vocab",
+"korean": "여유가 있다",
+"meaning": "To have (time/money) to spare",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v06",
+"kind": "vocab",
+"korean": "꼼꼼하다",
+"meaning": "to be meticulous",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v07",
+"kind": "vocab",
+"korean": "덤벙대다",
+"meaning": "to be careless",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v08",
+"kind": "vocab",
+"korean": "적극적이다",
+"meaning": "to be active; to be positive",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v09",
+"kind": "vocab",
+"korean": "소극적이다",
+"meaning": "to be passive",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v10",
+"kind": "vocab",
+"korean": "내성적이다",
+"meaning": "to be introverted",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v11",
+"kind": "vocab",
+"korean": "외향적이다",
+"meaning": "to be extroverted",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성격"
+},
+{
+"id": "sj4-13-v12",
+"kind": "vocab",
+"korean": "친구를 잘 사귀다",
+"meaning": "to make friends easily",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v13",
+"kind": "vocab",
+"korean": "사람들하고 잘 어울리다",
+"meaning": "to get along with people",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v14",
+"kind": "vocab",
+"korean": "이해심이 많다",
+"meaning": "to be understanding",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v15",
+"kind": "vocab",
+"korean": "말을 잘 안 하다",
+"meaning": "to be a poor speaker",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v16",
+"kind": "vocab",
+"korean": "말을 많이 하다",
+"meaning": "to talk a lot",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v17",
+"kind": "vocab",
+"korean": "부끄러움을 타다",
+"meaning": "to be shy",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v18",
+"kind": "vocab",
+"korean": "고집이 세다",
+"meaning": "to be stubborn",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-v19",
+"kind": "vocab",
+"korean": "남의 말을 잘 듣다",
+"meaning": "to listen to someone else's advice",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "성향"
+},
+{
+"id": "sj4-13-g1",
+"kind": "grammar",
+"korean": "-아/어 보이다",
+"meaning": "to look, seem",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "문법"
+},
+{
+"id": "sj4-13-g2",
+"kind": "grammar",
+"korean": "-(으)ㄹ 것 같다",
+"meaning": "it seems like it will, I think it will",
+"level": 4,
+"lesson": 13,
+"title": "성격",
+"category": "문법"
+},
+{
+"id": "sj4-14-v01",
+"kind": "vocab",
+"korean": "외우다",
+"meaning": "to memorize",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v02",
+"kind": "vocab",
+"korean": "반복하다",
+"meaning": "to repeat",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v03",
+"kind": "vocab",
+"korean": "따라 하다",
+"meaning": "to follow, imitate, copy",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v04",
+"kind": "vocab",
+"korean": "실력이 늘다",
+"meaning": "to improve ability",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v05",
+"kind": "vocab",
+"korean": "자신감이 생기다",
+"meaning": "to gain confidence",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v06",
+"kind": "vocab",
+"korean": "시간이 부족하다",
+"meaning": "to not have enough time",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v07",
+"kind": "vocab",
+"korean": "관심을 가지다",
+"meaning": "to have an interest in",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v08",
+"kind": "vocab",
+"korean": "방법을 찾다",
+"meaning": "to find a way to do something",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "공부"
+},
+{
+"id": "sj4-14-v09",
+"kind": "vocab",
+"korean": "발음이 좋다/정확하다",
+"meaning": "to have good / accurate pronunciation",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v10",
+"kind": "vocab",
+"korean": "머리가 좋다",
+"meaning": "to be smart",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v11",
+"kind": "vocab",
+"korean": "자신감이 있다",
+"meaning": "to be confident",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v12",
+"kind": "vocab",
+"korean": "유머 감각이 있다",
+"meaning": "to have a sense of humor",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v13",
+"kind": "vocab",
+"korean": "마음이 넓다",
+"meaning": "to have a big heart",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v14",
+"kind": "vocab",
+"korean": "마음이 따뜻하다",
+"meaning": "to be warm-hearted",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v15",
+"kind": "vocab",
+"korean": "친절하다",
+"meaning": "to be kind, considerate",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v16",
+"kind": "vocab",
+"korean": "예의가 바르다",
+"meaning": "to have good manners",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-v17",
+"kind": "vocab",
+"korean": "목소리가 좋다/예쁘다",
+"meaning": "to have a good / pretty voice",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "칭찬"
+},
+{
+"id": "sj4-14-g1",
+"kind": "grammar",
+"korean": "얼마나 –는지/(으)ㄴ지 모르다",
+"meaning": "you don't know how (very) ...",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "문법"
+},
+{
+"id": "sj4-14-g2",
+"kind": "grammar",
+"korean": "-기는요",
+"meaning": "Not at all (modest denial)",
+"level": 4,
+"lesson": 14,
+"title": "소감",
+"category": "문법"
+}
 ]

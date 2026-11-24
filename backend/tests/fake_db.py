@@ -15,6 +15,9 @@ def _match(row: dict, key: str, cond: str) -> bool:
         return v is not None and str(v) <= val
     if op == "in":
         return str(v) in val.strip("()").split(",")
+    if op == "like":
+        import fnmatch
+        return v is not None and fnmatch.fnmatchcase(str(v), val)
     if op == "is":
         return v is None if val == "null" else True
     raise NotImplementedError(op)

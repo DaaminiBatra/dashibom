@@ -48,6 +48,9 @@ class Item:
     korean: str
     meaning: str
     level: int
+    lesson: int = 0      # lesson number within the book (old Sejong Korean edition)
+    title: str = ""      # lesson title, e.g. 위치
+    category: str = ""   # vocabulary group within the lesson, e.g. 직업
     a: float = 1.2
     b: float | None = None
     c: float = GUESS

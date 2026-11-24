@@ -60,6 +60,20 @@ Limitations (to state honestly): small pilot (the author plus a handful of teste
 life sentences are personally chosen and may differ in difficulty from textbook items;
 recall is self-graded.
 
+## Textbook data
+
+The rust check and the textbook review bundles use the core vocabulary and grammar
+of the **old-edition Sejong Korean 1–4** (National Institute of Korean Language,
+2013–2014), the books the author studied at KCCI. They were extracted from the
+lesson summary pages of the four companion workbooks (익힘책): 54 lessons,
+866 vocabulary items and 104 grammar points, each tagged with book, lesson and
+topic (`backend/data/item_bank.json`). English glosses come from a learner-made
+flashcard list, corrected by hand; layout and spelling errors in the source
+were fixed during extraction (e.g. 방이 밟다 → 밝다).
+
+Before making this repository public, check whether the vocabulary list may be
+redistributed; if not, keep `item_bank.json` private and ship a small sample.
+
 ## Privacy
 
 * Audio is transcribed and deleted immediately; only text is stored.

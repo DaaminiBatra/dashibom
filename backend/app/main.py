@@ -212,38 +212,64 @@ def rust_answer(session_id: str, body: AnswerIn, user_id: str = Depends(current_
             "theta": round(theta, 2), "se": round(se, 2)}
 
 
+TEXTBOOK_PREFIX = "sj"      # item ids from the Sejong Korean 1-4 workbooks (old edition)
+SPREAD_DAYS = 60            # rusty cards are re-introduced gradually, ~15-20 a day
+
+
+def lesson_label(it: irt.Item) -> str:
+    if not it.lesson:
+        return irt.LEVEL_NAMES[it.level]
+    return f"{irt.LEVEL_NAMES[it.level]} · Lesson {it.lesson}" + (f" · {it.title}" if it.title else "")
+
+
 def seed_textbook_cards(db: DB, user_id: str, bank: list[irt.Item],
                         responses: list[tuple[irt.Item, bool]], result: dict,
                         completed_level: int) -> int:
-    """Turn the bank into flashcards.
-    Books already completed -> prior_known (rusty) cards.
-      Missed in the check  -> due now (relearn first).
-      Likely still known   -> spread over the next week.
-    Next level up            -> new cards, introduced over two weeks."""
+    """Turn the workbook vocabulary and grammar into flashcards.
+    Books already completed -> prior_known (rusty) cards, in book/lesson order:
+      missed in the rust check      -> due now (relearn first)
+      not tested / probably rusty   -> spread over the first half of SPREAD_DAYS
+      probably still known          -> spread over the second half
+    The next book up -> new cards, introduced after that."""
     now = now_utc()
     answered = {it.id: ok for it, ok in responses}
-    known = set(result["likely_known_item_ids"])
+    known = set(result.get("likely_known_item_ids") or [])
+    prior_items = [it for it in bank if it.level <= completed_level]
+    rusty = [it for it in prior_items if answered.get(it.id) is not False and it.id not in known]
+    fine = [it for it in prior_items if it.id in known and answered.get(it.id) is not False]
+    half = SPREAD_DAYS / 2
+    due_at = {}
+    for it in prior_items:
+        if answered.get(it.id) is False:
+            due_at[it.id] = now
+    for group, start in ((rusty, 0.0), (fine, half)):
+        for i, it in enumerate(group):
+            due_at[it.id] = now + timedelta(days=start + half * i / max(len(group), 1), hours=1)
+    nxt = [it for it in bank if it.level == completed_level + 1]
+    for i, it in enumerate(nxt):
+        due_at[it.id] = now + timedelta(days=SPREAD_DAYS + 30 * i / max(len(nxt), 1))
     rows = []
-    for i, it in enumerate(bank):
-        prior = it.level <= completed_level
-        if not prior and it.level > completed_level + 1:
+    for it in bank:
+        if it.id not in due_at:
             continue
-        if prior and answered.get(it.id) is False:
-            due = now
-        elif prior and it.id not in known:
-            due = now + timedelta(hours=i % 24)
-        elif prior:
-            due = now + timedelta(days=1 + i % 7)
-        else:
-            due = now + timedelta(days=3 + i % 14)
         rows.append({"user_id": user_id, "source": "textbook", "item_id": it.id,
-                     "front": it.korean, "back": it.meaning, "prior_known": prior,
-                     "extra": {"kind": it.kind, "level": it.level,
-                               "level_name": irt.LEVEL_NAMES[it.level]},
-                     "due_at": due.isoformat()})
-    if rows:
-        db.insert("cards", rows, upsert_on="user_id,item_id", ignore_duplicates=True)
+                     "front": it.korean, "back": it.meaning, "prior_known": it.level <= completed_level,
+                     "extra": {"kind": it.kind, "level": it.level, "lesson": it.lesson,
+                               "title": it.title, "category": it.category,
+                               "level_name": lesson_label(it)},
+                     "due_at": due_at[it.id].isoformat()})
+    for i in range(0, len(rows), 500):
+        db.insert("cards", rows[i:i + 500], upsert_on="user_id,item_id", ignore_duplicates=True)
     return len(rows)
+
+
+def sync_textbook(db: DB, user_id: str) -> None:
+    """Accounts created before the workbook vocabulary existed get the real
+    Sejong cards once; their old placeholder textbook cards are retired."""
+    if db.one("cards", {"user_id": eq(user_id), "item_id": f"like.{TEXTBOOK_PREFIX}*"}):
+        return
+    profile = ensure_profile(db, user_id)
+    seed_textbook_cards(db, user_id, get_bank(), [], {}, _level(profile))
 
 
 # ---------------------------------------------------------------- moments
@@ -258,8 +284,19 @@ class ShortcutIn(BaseModel):
     relationship: str | None = None
 
 
+@lru_cache(maxsize=8)
+def textbook_lemmas(completed_level: int) -> frozenset[str]:
+    """Content words of every workbook vocabulary item up to the learner's book."""
+    out = set()
+    for it in get_bank():
+        if it.kind == "vocab" and it.level <= completed_level:
+            for part in it.korean.split("/"):
+                out.update(nlp.content_lemmas(part))
+    return frozenset(out)
+
+
 def known_lemmas_for(db: DB, user_id: str, completed_level: int) -> set[str]:
-    known = {it.korean for it in get_bank() if it.level <= completed_level and it.kind == "vocab"}
+    known = set(textbook_lemmas(completed_level))
     for c in db.select("cards", {"user_id": eq(user_id), "source": "in.(life,webtoon)",
                                  "select": "extra"}):
         known.update((c.get("extra") or {}).get("lemmas") or [])
@@ -615,9 +652,12 @@ DECK_NAMES = {"life": "From my day", "webtoon": "Webtoon",
 
 
 def retired(card: dict) -> bool:
-    """Cards from the removed 'Intermediate' level stay in the database (with their
-    review history) but are no longer shown."""
-    return card.get("source") == "textbook" and (card.get("extra") or {}).get("level") not in irt.LEVEL_NAMES
+    """Placeholder textbook cards (before the workbook vocabulary) and the removed
+    'Intermediate' level stay in the database with their history, but are hidden."""
+    if card.get("source") != "textbook":
+        return False
+    return not str(card.get("item_id") or "").startswith(TEXTBOOK_PREFIX) \
+        or (card.get("extra") or {}).get("level") not in irt.LEVEL_NAMES
 
 
 def deck_of(card: dict) -> str:
@@ -629,9 +669,10 @@ def deck_of(card: dict) -> str:
 @app.get("/cards/decks")
 def card_decks(user_id: str = Depends(current_user), db: DB = Depends(get_db)):
     """Bundles the learner can pick in Review, with how many cards are due now."""
+    sync_textbook(db, user_id)
     now = now_utc().isoformat()
     counts: dict[str, dict] = {}
-    for c in db.select("cards", {"user_id": eq(user_id), "select": "source,extra,due_at", "limit": "5000"}):
+    for c in db.select("cards", {"user_id": eq(user_id), "select": "source,item_id,extra,due_at", "limit": "5000"}):
         if retired(c):
             continue
         d = counts.setdefault(deck_of(c), {"due": 0, "total": 0})
@@ -649,6 +690,7 @@ def due_cards(limit: int = 20, deck: str | None = None, ahead: bool = False,
     its soonest-due cards. Reviews are still logged and scheduled normally
     (FSRS accounts for the shorter gap), so the study data stays honest."""
     limit = min(limit, 100)
+    sync_textbook(db, user_id)
     if not deck:
         rows = db.select("cards", {"user_id": eq(user_id), "due_at": f"lte.{now_utc().isoformat()}",
                                    "order": "due_at", "limit": str(limit + 60)})
